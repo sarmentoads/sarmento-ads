@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://sarmentoads.vercel.app/sitemap.xml
+Sitemap: https://sarmentoads.com.br/sitemap.xml
