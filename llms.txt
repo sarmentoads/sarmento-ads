@@ -4,7 +4,7 @@
 
 ## Serviços
 
-- **Landing page de alta conversão**: direção de arte e UI/UX exclusivos (sem templates), copywriting para tomadores de decisão, desenvolvimento em código com abertura em menos de 1 segundo no celular, configuração de Meta Pixel e Google Tag Manager, otimização mobile com foco na zona do polegar.
+- **Landing page de alta conversão**: direção de arte e UI/UX exclusivos (sem templates), copywriting para tomadores de decisão, desenvolvimento em código leve e rápido, configuração de Meta Pixel e Google Tag Manager, otimização mobile com foco na zona do polegar.
 - **Gestão técnica e infraestrutura**: hospedagem em nuvem, SSL, monitoramento 24/7, backups automáticos e suporte para alterações de contato e texto.
 - **Tráfego pago e posicionamento digital**: estrutura de captação para negócios que anunciam ou recebem clientes por indicação e prospecção.
 
@@ -24,10 +24,14 @@
 
 Não atende: lojas de dropshipping, e-commerce de varejo com catálogos grandes, nem projetos sem proposta de valor definida.
 
-## Cases
+## Modelos de demonstração
 
-- **4Tires Centro Automotivo**: landing page para cotação de pneus de alta performance via WhatsApp. Taxa de conversão de 18,4% e carregamento de 0,9 s.
-- **Boutique Jurídica & Compliance**: site institucional editorial para direito empresarial, com tipografia sóbria e conformidade com a OAB.
+Modelos criados pela Sarmento Ads para mostrar o padrão de entrega (não são clientes):
+
+- **Clínica odontológica**: visual claro, procedimentos explicados sem jargão e agendamento direto pelo WhatsApp.
+- **Escritório de advocacia**: site editorial para direito empresarial, com tipografia sóbria e conformidade com o Provimento da OAB.
+
+O próprio site sarmentoads.com.br tem nota 91 de desempenho no celular e 100 de SEO no Google PageSpeed (medição de dezembro de 2026).
 
 ## Diferenciais
 
