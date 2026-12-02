@@ -624,9 +624,11 @@ label.f span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-t
 
   function ligarPresenca(){
     if (presenca) return;
-    presenca = db.channel('site-online');
-    const contar = () => { $('m-online').textContent = Object.keys(presenca.presenceState()).length; };
-    presenca.on('presence', { event:'sync' }, contar).on('presence', { event:'join' }, contar).on('presence', { event:'leave' }, contar).subscribe();
+    const meuId = 'crm-' + Math.random().toString(36).slice(2);
+    presenca = db.channel('site-online', { config: { presence: { key: meuId } } });
+    const contar = () => { $('m-online').textContent = Object.keys(presenca.presenceState()).filter(k => !k.startsWith('crm-')).length; };
+    presenca.on('presence', { event:'sync' }, contar).on('presence', { event:'join' }, contar).on('presence', { event:'leave' }, contar)
+      .subscribe(status => { if (status === 'SUBSCRIBED') presenca.track({ crm: true }); });
   }
 
   function inicioPeriodo(){
