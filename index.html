@@ -15,6 +15,68 @@
 <meta property="og:title" content="Sarmento Ads — Landing pages premium e tráfego pago">
 <meta property="og:description" content="Landing pages em código sob medida para advocacia, clínicas, contabilidade e B2B. Abertura em menos de 1 segundo e contato direto no WhatsApp.">
 <meta property="og:image" content="https://sarmentoads.com.br/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://sarmentoads.com.br/#empresa",
+      "name": "Sarmento Ads",
+      "url": "https://sarmentoads.com.br/",
+      "logo": "https://sarmentoads.com.br/logo.png",
+      "image": "https://sarmentoads.com.br/logo.png",
+      "description": "Estúdio de engenharia de UI/UX e tráfego pago. Landing pages de alta conversão em código sob medida para advocacia, clínicas, contabilidade e empresas B2B.",
+      "telephone": "+55 51 98021-1154",
+      "priceRange": "R$ 997 - R$ 2.500",
+      "address": { "@type": "PostalAddress", "addressLocality": "Gravataí", "addressRegion": "RS", "addressCountry": "BR" },
+      "areaServed": [
+        { "@type": "State", "name": "Rio Grande do Sul" },
+        { "@type": "Country", "name": "Brasil" }
+      ],
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+        "opens": "08:00", "closes": "18:30"
+      }],
+      "contactPoint": { "@type": "ContactPoint", "telephone": "+55 51 98021-1154", "contactType": "sales", "availableLanguage": "Portuguese", "url": "https://wa.me/5551980211154" },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Serviços",
+        "itemListElement": [
+          { "@type": "Offer", "price": "997", "priceCurrency": "BRL",
+            "itemOffered": { "@type": "Service", "name": "Landing page de alta conversão", "description": "Direção de arte exclusiva, copywriting, código sob medida com abertura em menos de 1 segundo, Meta Pixel e Google Tag Manager. Entrega em 5 a 7 dias úteis." } },
+          { "@type": "Offer", "price": "99.90", "priceCurrency": "BRL",
+            "itemOffered": { "@type": "Service", "name": "Gestão técnica e hospedagem (mensal)", "description": "Hospedagem, SSL, monitoramento 24/7, backups e alterações de contato e texto." } },
+          { "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Tráfego pago (Meta Ads e Google Ads)", "description": "Campanhas para gerar contatos qualificados no WhatsApp." } }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sarmentoads.com.br/#site",
+      "url": "https://sarmentoads.com.br/",
+      "name": "Sarmento Ads",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://sarmentoads.com.br/#empresa" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Qual é o prazo médio de entrega da página?",
+          "acceptedAnswer": { "@type": "Answer", "text": "O prazo padrão é de 5 a 7 dias úteis após o alinhamento das informações do negócio no briefing inicial." } },
+        { "@type": "Question", "name": "Por que o site é feito em código em vez de WordPress?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sites em WordPress costumam acumular plugins pesados, vulnerabilidades e abertura acima de 4 segundos no celular. O código sob medida carrega em menos de 1 segundo e garante pontuação alta nos testes do Google." } },
+        { "@type": "Question", "name": "E se eu precisar trocar textos ou telefones no futuro?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A gestão contínua (R$ 99,90/mês) cobre atualizações de contatos, horários, fotos e alterações pontuais de texto sem custo adicional de mão de obra." } },
+        { "@type": "Question", "name": "Não invisto em tráfego pago hoje. Serve para mim?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sim. Se você fecha contratos por indicação ou prospecção ativa, o cliente pesquisa o seu nome no Google antes de assinar. Uma presença premium evita perder negócios por parecer amador." } }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 185 168'%3E%3Cpath fill='%2300C46A' fill-rule='evenodd' d='M96 0H165V25L107 62H165V86L71 148H0V124L57 86H0V62ZM40 62L97 25H126L68 62ZM39 124L97 86H126L68 124Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1003,6 +1065,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <div class="wordmark" id="wordmark-box" aria-hidden="true"><span class="wordmark-in" id="wordmark">SARMENTO</span></div>
     <div class="foot-bottom"><span>Engenharia UI/UX & Conversão</span><span>© 2026 Sarmento Ads. Todos os direitos reservados.</span></div>
+    <p class="foot-bottom" style="margin-top:10px;font-size:12px;opacity:.75">Privacidade: este site registra apenas dados anônimos de navegação (páginas vistas e cliques, sem nome, IP ou cookies de terceiros) para melhorar a experiência. Dados enviados no formulário são usados só para responder ao seu contato.</p>
   </div>
 </footer>
 
@@ -1330,6 +1393,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     if (anim) gsap.fromTo('#etapa-' + etapa, { x: 40 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: .55, ease: 'power3.out' });
     [1,2,3].forEach(n => $('dot-' + n).classList.toggle('on', n <= etapa));
     atual = etapa;
+    if (window.saTrack) window.saTrack('form_etapa', String(etapa));
   }
 
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => irParaEtapa(+b.dataset.go)));
@@ -1376,11 +1440,89 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     }
 
     aviso('✓ Diagnóstico enviado! Abrindo o WhatsApp…', 'ok');
+    if (window.saTrack) window.saTrack('lead', leadData.segmento || '');
     setTimeout(() => {
       const zapMsg = encodeURIComponent(`Olá, sou ${leadData.nome} da ${leadData.nome_negocio}. Preenchi o formulário de diagnóstico da Sarmento Ads para o segmento de ${leadData.segmento}.`);
       window.location.href = `https://wa.me/5551980211154?text=${zapMsg}`;
     }, 1200);
   });
+})();
+</script>
+<!-- MÉTRICAS ANÔNIMAS (sem cookies de terceiros, sem IP, sem dados pessoais) -->
+<script>
+(function(){
+  try {
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('nao-contar') === '1') localStorage.setItem('sa_ignorar', '1');
+    if (qs.get('nao-contar') === '0') localStorage.removeItem('sa_ignorar');
+    if (localStorage.getItem('sa_ignorar') === '1' || !window.supabase) { window.saTrack = function(){}; return; }
+  } catch (e) {}
+
+  const db = window.supabase.createClient("https://yqiunyrpkljtgenjeyev.supabase.co", "sb_publishable_6YnqMemgF07N1YwoTxVCkg_utecUki8");
+  const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+  let visitante, sessao;
+  try {
+    visitante = localStorage.getItem('sa_vid') || rid(); localStorage.setItem('sa_vid', visitante);
+    sessao = sessionStorage.getItem('sa_sid') || rid(); sessionStorage.setItem('sa_sid', sessao);
+  } catch (e) { visitante = rid(); sessao = rid(); }
+
+  const dispositivo = matchMedia('(max-width: 820px)').matches ? 'celular' : 'computador';
+  function origemAtual(){
+    const qs = new URLSearchParams(location.search);
+    const utm = qs.get('utm_source');
+    if (utm) return utm.toLowerCase().slice(0, 60);
+    if (qs.get('gclid')) return 'google ads';
+    if (qs.get('fbclid')) return 'facebook/instagram';
+    const r = document.referrer;
+    if (!r) return 'direto';
+    try {
+      const h = new URL(r).hostname.replace(/^www\./, '');
+      if (h.includes('sarmentoads')) return 'interno';
+      if (h.includes('google')) return 'google';
+      if (h.includes('instagram')) return 'instagram';
+      if (h.includes('facebook') || h === 'l.facebook.com' || h === 'm.facebook.com') return 'facebook';
+      if (h.includes('wa.me') || h.includes('whatsapp')) return 'whatsapp';
+      if (h.includes('chatgpt') || h.includes('openai')) return 'chatgpt';
+      if (h.includes('bing')) return 'bing';
+      return h.slice(0, 60);
+    } catch (e) { return 'outro'; }
+  }
+  const origem = origemAtual();
+
+  function track(tipo, alvo){
+    db.from('eventos').insert([{ visitante, sessao, tipo, alvo: alvo ? String(alvo).slice(0, 120) : null, pagina: location.pathname, origem, dispositivo }]).then(() => {}, () => {});
+  }
+  window.saTrack = track;
+
+  track('visita', document.title.slice(0, 60));
+
+  // até onde a pessoa rolou: registra cada seção uma vez por sessão
+  const secoes = [['hero','Topo'],['experiencia','Experiência'],['detalhe','Engenharia'],['portfolio','Cases'],['investimento','Preço'],['faq','Dúvidas'],['contato','Formulário']];
+  const vistas = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const nome = e.target.dataset.saSecao;
+    if (vistas.has(nome)) return;
+    vistas.add(nome); track('secao', nome); io.unobserve(e.target);
+  }), { threshold: 0.35 });
+  secoes.forEach(([id, nome]) => { const el = document.getElementById(id); if (el) { el.dataset.saSecao = nome; io.observe(el); } });
+
+  // cliques em botões e links importantes
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a, button');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    let rotulo = null;
+    if (href.includes('wa.me')) rotulo = 'WhatsApp · ' + (a.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) || 'botão flutuante');
+    else if (a.matches('.btn-primary, .btn-ghost, .magnetic')) rotulo = a.textContent.trim().replace(/\s+/g, ' ').slice(0, 50);
+    if (rotulo) track('clique', rotulo);
+  }, true);
+
+  // "online agora": presença em tempo real
+  try {
+    const canal = db.channel('site-online', { config: { presence: { key: visitante } } });
+    canal.subscribe(status => { if (status === 'SUBSCRIBED') canal.track({ desde: Date.now(), dispositivo, origem }); });
+  } catch (e) {}
 })();
 </script>
 </body>

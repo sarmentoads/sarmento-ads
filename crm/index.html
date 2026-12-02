@@ -58,7 +58,8 @@ label.f span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-t
 .msg.err{color:var(--red)}
 
 /* app */
-.app{display:grid;grid-template-rows:auto auto auto 1fr;height:100%}
+.app{display:flex;flex-direction:column;height:100%}
+.app > .board,.app > .met{flex:1;min-height:0}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:rgba(11,26,19,.8)}
 .top-actions{display:flex;gap:8px;align-items:center}
 .user{font-size:12px;color:var(--muted);display:none}
@@ -120,6 +121,40 @@ label.f span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-t
 .note-add .input{flex:1}
 .confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--red)}
 
+/* abas */
+.tabs{display:flex;gap:4px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tab{padding:8px 14px;border-radius:9px;font-weight:600;font-size:13px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--card-hi);color:var(--fg)}
+.top-left{display:flex;align-items:center;gap:18px;min-width:0}
+@media (max-width:640px){.top{flex-wrap:wrap}.top-left{width:100%;justify-content:space-between}}
+
+/* métricas */
+.met{overflow-y:auto;padding:14px max(16px,env(safe-area-inset-left,0px)) 28px;display:grid;gap:14px;align-content:start}
+.met-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.met-kpis{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.met-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi.live b{color:var(--green);display:flex;align-items:center;gap:8px}
+.kpi.live b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(0,196,106,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(0,196,106,0)}100%{box-shadow:0 0 0 0 rgba(0,196,106,0)}}
+.met-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.met-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:12px;align-content:start;min-width:0}
+.panel h3{margin:0;font-size:14px}
+.panel .sub{color:var(--muted);font-size:12px;margin-top:-6px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:170px;padding-top:18px;overflow-x:auto}
+.chart .c{flex:1 0 14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;min-width:14px}
+.chart .bar{width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--green);min-height:2px;position:relative}
+.chart .bar span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--fg)}
+.chart .lbl{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap}
+.hlist{display:grid;gap:9px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13px}
+.hrow .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow .v{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hrow .t{grid-column:1/-1;height:7px;border-radius:9px;background:rgba(234,243,238,.06);overflow:hidden}
+.hrow .t i{display:block;height:100%;border-radius:inherit;background:var(--green)}
+.hrow.alt .t i{background:var(--blue)}
+.muted{color:var(--muted);font-size:13px}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);background:var(--card-hi);border:1px solid rgba(0,196,106,.4);padding:12px 18px;border-radius:12px;z-index:60;transition:transform .35s cubic-bezier(.22,1,.36,1);max-width:calc(100% - 32px)}
 .toast.show{transform:translate(-50%,0)}
@@ -145,7 +180,13 @@ label.f span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-t
 <!-- APP -->
 <div class="app" id="view-app" hidden>
   <header class="top">
-    <div class="brand"><svg viewBox="0 0 165 148"><use href="#mark"/></svg><b>SARMENTO</b><small>CRM</small></div>
+    <div class="top-left">
+      <div class="brand"><svg viewBox="0 0 165 148"><use href="#mark"/></svg><b>SARMENTO</b><small>CRM</small></div>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-funil" aria-selected="true">Funil</button>
+        <button class="tab" role="tab" id="tab-met" aria-selected="false">Métricas</button>
+      </div>
+    </div>
     <div class="top-actions">
       <span class="user" id="user-email"></span>
       <button class="btn btn-ghost" id="btn-csv" title="Baixar planilha com os leads filtrados">Exportar CSV</button>
@@ -154,7 +195,7 @@ label.f span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-t
     </div>
   </header>
 
-  <section class="kpis" aria-label="Resumo">
+  <section class="kpis funil-only" aria-label="Resumo">
     <div class="kpi"><b id="k-ativos">0</b><span>Leads ativos</span></div>
     <div class="kpi"><b id="k-novos">0</b><span>Novos nos últimos 7 dias</span></div>
     <div class="kpi"><b id="k-pipe">R$ 0</b><span>Em negociação</span></div>
@@ -162,7 +203,7 @@ label.f span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-t
     <div class="kpi"><b id="k-conv">0%</b><span>Taxa de fechamento</span></div>
   </section>
 
-  <section class="tools" aria-label="Filtros">
+  <section class="tools funil-only" aria-label="Filtros">
     <input class="input" type="search" id="q" placeholder="Buscar por nome, negócio, e-mail ou WhatsApp">
     <select class="select" id="f-seg"><option value="">Todos os segmentos</option></select>
     <select class="select" id="f-periodo">
@@ -173,7 +214,37 @@ label.f span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-t
     </select>
   </section>
 
-  <section class="board" id="board" aria-label="Funil de vendas"></section>
+  <section class="board funil-only" id="board" aria-label="Funil de vendas"></section>
+
+  <section class="met" id="view-met" hidden aria-label="Métricas do site">
+    <div class="met-bar">
+      <select class="select" id="m-periodo" style="width:auto">
+        <option value="hoje">Hoje</option>
+        <option value="7" selected>Últimos 7 dias</option>
+        <option value="15">Últimos 15 dias</option>
+        <option value="30">Últimos 30 dias</option>
+      </select>
+      <span class="muted" id="m-atualizado"></span>
+      <button class="btn btn-ghost" id="m-refresh">Atualizar</button>
+    </div>
+    <div class="met-kpis">
+      <div class="kpi live"><b id="m-online">0</b><span>Online agora (sem contar você)</span></div>
+      <div class="kpi"><b id="m-visitantes">0</b><span>Visitantes únicos</span></div>
+      <div class="kpi"><b id="m-visitas">0</b><span>Visitas</span></div>
+      <div class="kpi"><b id="m-leads">0</b><span>Leads no período</span></div>
+      <div class="kpi"><b id="m-conv">—</b><span>Conversão (leads ÷ visitantes)</span></div>
+    </div>
+    <div class="panel">
+      <h3>Visitantes por dia</h3>
+      <div class="chart" id="m-chart"></div>
+    </div>
+    <div class="met-grid">
+      <div class="panel"><h3>Até onde as pessoas rolaram</h3><p class="sub">% das visitas que chegaram em cada parte do site</p><div class="hlist" id="m-secoes"></div></div>
+      <div class="panel"><h3>Cliques nos botões</h3><p class="sub">Quantas vezes cada botão foi clicado</p><div class="hlist" id="m-cliques"></div></div>
+      <div class="panel"><h3>De onde vieram</h3><p class="sub">Visitas por origem</p><div class="hlist" id="m-origens"></div></div>
+      <div class="panel"><h3>Formulário e dispositivos</h3><div class="hlist" id="m-form"></div><div class="hlist" id="m-disp"></div></div>
+    </div>
+  </section>
 </div>
 
 <!-- GAVETA DE EDIÇÃO -->
@@ -530,6 +601,113 @@ label.f span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-t
     a.download = `leads-sarmento-${new Date().toISOString().slice(0,10)}.csv`;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
+
+  /* =================== MÉTRICAS =================== */
+  // este aparelho não é contado nas métricas do site (mesmo domínio do site)
+  try { localStorage.setItem('sa_ignorar', '1'); } catch (e) {}
+
+  let abaMet = false, metTimer = null, presenca = null;
+  function trocarAba(met){
+    abaMet = met;
+    $('tab-funil').setAttribute('aria-selected', String(!met));
+    $('tab-met').setAttribute('aria-selected', String(met));
+    document.querySelectorAll('.funil-only').forEach(el => el.hidden = met);
+    $('view-met').hidden = !met;
+    $('btn-new').hidden = met; $('btn-csv').hidden = met;
+    if (met) { carregarMetricas(); ligarPresenca(); clearInterval(metTimer); metTimer = setInterval(() => { if (!document.hidden) carregarMetricas(); }, 60000); }
+    else clearInterval(metTimer);
+  }
+  $('tab-funil').addEventListener('click', () => trocarAba(false));
+  $('tab-met').addEventListener('click', () => trocarAba(true));
+  $('m-periodo').addEventListener('change', carregarMetricas);
+  $('m-refresh').addEventListener('click', carregarMetricas);
+
+  function ligarPresenca(){
+    if (presenca) return;
+    presenca = db.channel('site-online');
+    const contar = () => { $('m-online').textContent = Object.keys(presenca.presenceState()).length; };
+    presenca.on('presence', { event:'sync' }, contar).on('presence', { event:'join' }, contar).on('presence', { event:'leave' }, contar).subscribe();
+  }
+
+  function inicioPeriodo(){
+    const v = $('m-periodo').value, d = new Date();
+    if (v === 'hoje') { d.setHours(0,0,0,0); return d; }
+    d.setHours(0,0,0,0); d.setDate(d.getDate() - (+v - 1)); return d;
+  }
+
+  async function buscarEventos(desde){
+    const todos = []; const passo = 1000;
+    for (let i = 0; i < 50; i++) {
+      const { data, error } = await db.from('eventos').select('created_at,visitante,sessao,tipo,alvo,origem,dispositivo')
+        .gte('created_at', desde.toISOString()).order('created_at', { ascending:true }).range(i*passo, i*passo + passo - 1);
+      if (error) throw error;
+      todos.push(...data);
+      if (data.length < passo) break;
+    }
+    return todos;
+  }
+
+  function lista(el, pares, total, alt){
+    if (!pares.length) { el.innerHTML = '<p class="muted">Sem dados ainda neste período.</p>'; return; }
+    const max = Math.max(...pares.map(p => p[1]), 1);
+    el.innerHTML = pares.map(([n, v, txt]) => `<div class="hrow${alt ? ' alt' : ''}"><span class="n" title="${esc(n)}">${esc(n)}</span><span class="v">${txt ?? v}</span><span class="t"><i style="width:${Math.max(2, Math.round(v / (total || max) * 100))}%"></i></span></div>`).join('');
+  }
+
+  async function carregarMetricas(){
+    const desde = inicioPeriodo();
+    let ev;
+    try { ev = await buscarEventos(desde); }
+    catch (e) { toast('Não consegui carregar as métricas: ' + e.message); return; }
+
+    const visitas = ev.filter(e => e.tipo === 'visita');
+    const visitantes = new Set(visitas.map(e => e.visitante));
+    const sessoes = new Set(visitas.map(e => e.sessao));
+    const leadsPeriodo = leads.filter(l => new Date(l.created_at) >= desde).length;
+
+    $('m-visitantes').textContent = visitantes.size;
+    $('m-visitas').textContent = sessoes.size;
+    $('m-leads').textContent = leadsPeriodo;
+    $('m-conv').textContent = visitantes.size ? (leadsPeriodo / visitantes.size * 100).toFixed(1).replace('.', ',') + '%' : '—';
+    $('m-atualizado').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+
+    // gráfico: visitantes únicos por dia (ou por hora, se "Hoje")
+    const hojeSo = $('m-periodo').value === 'hoje';
+    const baldes = new Map();
+    if (hojeSo) { for (let h = 0; h <= new Date().getHours(); h++) baldes.set(String(h).padStart(2,'0') + 'h', new Set()); }
+    else { const d = new Date(desde); while (d <= new Date()) { baldes.set(d.toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' }), new Set()); d.setDate(d.getDate() + 1); } }
+    visitas.forEach(e => {
+      const t = new Date(e.created_at);
+      const k = hojeSo ? String(t.getHours()).padStart(2,'0') + 'h' : t.toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' });
+      if (baldes.has(k)) baldes.get(k).add(e.visitante);
+    });
+    const vals = [...baldes.entries()].map(([k, s]) => [k, s.size]);
+    const max = Math.max(1, ...vals.map(v => v[1]));
+    $('m-chart').innerHTML = vals.map(([k, v]) => `<div class="c"><div class="bar" style="height:${Math.round(v / max * 100)}%">${v ? `<span>${v}</span>` : ''}</div><div class="lbl">${k}</div></div>`).join('');
+
+    // seções alcançadas (% das sessões)
+    const ordem = ['Topo','Experiência','Engenharia','Cases','Preço','Dúvidas','Formulário'];
+    const porSecao = {}; ordem.forEach(s => porSecao[s] = new Set());
+    ev.filter(e => e.tipo === 'secao' && porSecao[e.alvo]).forEach(e => porSecao[e.alvo].add(e.sessao));
+    const base = sessoes.size || 1;
+    lista($('m-secoes'), sessoes.size ? ordem.map(s => [s, porSecao[s].size, Math.round(porSecao[s].size / base * 100) + '%']) : [], base);
+
+    // cliques
+    const cl = {}; ev.filter(e => e.tipo === 'clique').forEach(e => cl[e.alvo] = (cl[e.alvo] || 0) + 1);
+    lista($('m-cliques'), Object.entries(cl).sort((a,b) => b[1] - a[1]).slice(0, 10), 0, true);
+
+    // origens (por visita)
+    const og = {}; visitas.forEach(e => { const o = e.origem || 'direto'; og[o] = (og[o] || 0) + 1; });
+    lista($('m-origens'), Object.entries(og).filter(([o]) => o !== 'interno').sort((a,b) => b[1] - a[1]).slice(0, 8), 0);
+
+    // formulário e dispositivos
+    const etapa2 = new Set(ev.filter(e => e.tipo === 'form_etapa' && e.alvo === '2').map(e => e.sessao)).size;
+    const etapa3 = new Set(ev.filter(e => e.tipo === 'form_etapa' && e.alvo === '3').map(e => e.sessao)).size;
+    const enviou = new Set(ev.filter(e => e.tipo === 'lead').map(e => e.sessao)).size;
+    const chegaram = porSecao['Formulário'].size;
+    lista($('m-form'), sessoes.size ? [['Viram o formulário', chegaram], ['Passaram da etapa 1', etapa2], ['Passaram da etapa 2', etapa3], ['Enviaram', enviou]] : [], Math.max(chegaram, 1), true);
+    const dp = {}; visitas.forEach(e => { const d = e.dispositivo || 'outro'; dp[d] = (dp[d] || 0) + 1; });
+    lista($('m-disp'), Object.entries(dp).map(([d, v]) => [d === 'celular' ? '📱 Celular' : '💻 Computador', v, Math.round(v / (visitas.length || 1) * 100) + '%']), visitas.length || 1);
+  }
 
   iniciar();
 })();
