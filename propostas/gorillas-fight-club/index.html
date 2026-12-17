@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gorillas Fight Club</title>
+<meta name="claude:search" content="Site de academia de lutas em Cachoeirinha/RS com Boxe, Muay Thai, MMA, Grappling No-Gi e Luta Livre. O visitante acompanha como é uma aula por um relógio de round que avança com a rolagem, filtra a grade de aulas por dia e modalidade e vê os planos. Visual escuro de ringue, com cordas que balançam, golpes animados e fotos reais da equipe.">
+<meta name="description" content="Gorillas Fight Club: academia de lutas em Cachoeirinha/RS. Boxe, Muay Thai, MMA, Grappling No-Gi e Luta Livre. Nota 4,9 no Google. Planos a partir de R$ 8 por aula.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proposta de site: Gorillas Fight Club">
+<meta property="og:description" content="Gorillas Fight Club: academia de lutas em Cachoeirinha/RS. Boxe, Muay Thai, MMA, Grappling No-Gi e Luta Livre. Nota 4,9 no Google. Planos a partir de R$ 8 por aula.">
+<!-- Proposta: trocar pelo domínio do cliente depois da compra -->
+<meta property="og:image" content="https://sarmentoads.com.br/propostas/gorillas-fight-club/muaythai.jpg">
+<meta property="og:url" content="https://sarmentoads.com.br/propostas/gorillas-fight-club/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--bg2:#111114;--card:#17171b;--line:#27272d;--ink:#f5f5f6;--mut:#a3a3ad;--blue:#1f6bff;--blue2:#0b4fe0;--red:#e3122b;--yel:#ffc400}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+h2{font-size:clamp(40px,6.5vw,76px)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:var(--red);margin-bottom:14px}
+.kick:before{content:"";width:28px;height:3px;background:currentColor}
+section{padding:110px 0;position:relative}
+.head{max-width:780px;margin-bottom:48px}
+.head p{color:var(--mut);font-size:17px;margin-top:16px;max-width:620px}
+.note{color:var(--mut);font-size:14px;margin-top:18px}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font-weight:800;font-size:15px;border-radius:6px;transition:transform .15s,background .2s,box-shadow .2s,color .2s;white-space:nowrap}
+.btn:active{transform:scale(.93)}
+.btn:disabled{opacity:.6;cursor:default}
+.bp{background:var(--blue);color:#fff;box-shadow:0 14px 34px -14px var(--blue)}
+.bp:hover{background:var(--blue2);transform:translateY(-2px)}
+.bo{border:2px solid rgba(255,255,255,.75)}
+.bo:hover{background:#fff;color:#000}
+.br{background:var(--red);color:#fff;box-shadow:0 14px 34px -14px var(--red)}
+.br:hover{background:#c00d22;transform:translateY(-2px)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:60}
+#nav{position:fixed;inset:0 0 auto;z-index:50;padding:16px 0;transition:background .3s,padding .3s,box-shadow .3s}
+#nav.s{background:rgba(9,9,11,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px 0;box-shadow:0 1px 0 var(--line)}
+#nav .wrap{display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:8px;margin-right:auto;position:relative;z-index:2}
+.brand b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:27px;letter-spacing:.02em;line-height:1}
+.brand span{background:var(--blue);font-size:10px;font-weight:900;padding:5px 7px;line-height:1;border-radius:2px}
+.links{display:flex;gap:26px;font-size:14px;font-weight:600}
+.links a{color:#d4d4d8;position:relative;padding:6px 0;transition:color .2s}
+.links a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:hover,.links a.act{color:#fff}
+.links a:hover:after,.links a.act:after{transform:none}
+.navcta{min-height:44px;padding:0 18px;font-size:14px}
+.burger{display:none;width:44px;height:44px;place-items:center;position:relative;z-index:2}
+.burger i{display:block;width:24px;height:2px;background:#fff;position:relative;transition:.3s}
+.burger i:before,.burger i:after{content:"";position:absolute;left:0;width:24px;height:2px;background:#fff;transition:.3s}
+.burger i:before{top:-8px}.burger i:after{top:8px}
+#nav.open .burger i{background:transparent}
+#nav.open .burger i:before{top:0;transform:rotate(45deg)}
+#nav.open .burger i:after{top:0;transform:rotate(-45deg)}
+@media(max-width:900px){
+ .links{position:fixed;inset:0;background:rgba(9,9,11,.97);flex-direction:column;justify-content:center;align-items:center;gap:18px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:42px;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s}
+ .links a{transform:translateY(20px);transition:transform .4s,color .2s}
+ #nav.open .links{opacity:1;pointer-events:auto}
+ #nav.open .links a{transform:none}
+ .burger{display:grid}
+ .navcta{display:none}
+}
+
+#intro{position:fixed;inset:0;z-index:100;cursor:pointer}
+#intro .h{position:absolute;left:0;right:0;height:50.5%;background:#050506;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+#intro .t{top:0;border-bottom:3px solid var(--red)}
+#intro .b{bottom:0;border-top:3px solid var(--blue)}
+#intro .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;transition:opacity .25s,transform .4s}
+#intro .c small{font-weight:800;font-size:15px;color:var(--mut)}
+#intro .c b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(80px,20vw,210px);line-height:.95;text-transform:uppercase;animation:slam .55s cubic-bezier(.2,1.3,.4,1) both}
+#intro .c span{font-family:Anton,Impact,sans-serif;font-size:clamp(22px,4vw,34px);color:var(--yel);text-transform:uppercase;animation:ding .9s .45s both}
+@keyframes ding{0%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1.15)}45%{transform:scale(1)}60%{transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+#intro.go .t{transform:translateY(-102%)}
+#intro.go .b{transform:translateY(102%)}
+#intro.go .c{opacity:0;transform:scale(1.3)}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 170px;overflow:hidden;isolation:isolate}
+.bgw{position:absolute;inset:-6% 0 0;z-index:-2;will-change:transform}
+.bgp{position:absolute;inset:0;background:url(muaythai.jpg) 68% 30%/cover;transform:scale(1.12)}
+.live .bgp{transform:scale(1);transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#09090b 0%,rgba(9,9,11,.9) 38%,rgba(9,9,11,.45) 100%),linear-gradient(0deg,#09090b 3%,transparent 50%)}
+.hero .wrap{width:100%}
+.next{display:inline-flex;align-items:center;gap:10px;background:rgba(23,23,27,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:40px;padding:8px 16px 8px 12px;font-size:14px;margin-bottom:24px;max-width:100%}
+.next b{font-weight:700}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--yel);animation:pl 1.6s infinite}
+.next.on .dot{background:var(--red)}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,196,0,.6)}70%{box-shadow:0 0 0 10px rgba(255,196,0,0)}100%{box-shadow:0 0 0 0 rgba(255,196,0,0)}}
+.hero h1{font-size:clamp(54px,10.5vw,146px);line-height:.88}
+.hero h1 .w{display:block;opacity:0}
+.hero h1 .w:nth-child(2){color:transparent;-webkit-text-stroke:2px #fff}
+.hero h1 .w:nth-child(3){color:var(--blue)}
+.live h1 .w{animation:slam .5s cubic-bezier(.2,1.3,.4,1) forwards}
+.live h1 .w:nth-child(2){animation-delay:.25s}
+.live h1 .w:nth-child(3){animation-delay:.5s}
+@keyframes slam{0%{opacity:0;transform:scale(2.6) rotate(-4deg);filter:blur(8px)}55%{opacity:1;filter:blur(0);transform:scale(.95)}100%{opacity:1;transform:none}}
+.shake{animation:shk .28s}
+@keyframes shk{20%{transform:translate(-7px,3px) rotate(-.4deg)}40%{transform:translate(6px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#dcdce0;max-width:560px;margin:26px 0 30px}
+.up{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.live .up{opacity:1;transform:none}
+.live .u0{transition-delay:.1s}.live .u1{transition-delay:.8s}.live .u2{transition-delay:.95s}.live .u3{transition-delay:1.1s}
+.stats{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:46px}
+.stats b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;line-height:1}
+.stats small{color:var(--mut);font-size:13px}
+.ropes{position:absolute;left:0;width:100%;height:110px;pointer-events:none;overflow:visible}
+.hero .ropes{bottom:26px}
+.rp{fill:none;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+.r1{stroke:var(--red)}.r2{stroke:#ececef}.r3{stroke:var(--blue)}
+.scrollhint{position:absolute;right:24px;bottom:150px;writing-mode:vertical-rl;font-size:12px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:10px}
+.scrollhint:after{content:"";width:2px;height:60px;background:linear-gradient(var(--red),transparent);animation:sh 1.6s infinite}
+@keyframes sh{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:700px){.scrollhint{display:none}.hero{padding-bottom:150px}.stats b{font-size:36px}}
+
+.tape{position:relative;height:150px;overflow:hidden;margin-top:-50px;z-index:3;pointer-events:none}
+.tape div{position:absolute;left:-5%;width:110%;white-space:nowrap;font-family:Anton,Impact,sans-serif;font-size:28px;text-transform:uppercase;padding:10px 0;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.tape .t1{background:var(--red);top:28px;transform:rotate(-3deg)}
+.tape .t2{background:var(--blue);top:74px;transform:rotate(2deg)}
+.tape span{display:inline-block;animation:mq 38s linear infinite}
+.tape .t2 span{animation-direction:reverse;animation-duration:44s}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.rv{opacity:0;transform:translateX(-46px) skewX(-6deg);transition:opacity .7s,transform .7s cubic-bezier(.2,1.35,.4,1);transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+
+.mods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:1060px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.mods .mod:last-child{grid-column:span 2}}
+@media(max-width:560px){.mods{grid-template-columns:1fr}.mods .mod:last-child{grid-column:auto}}
+.mod{position:relative;height:460px;border-radius:10px;overflow:hidden;background:#000;isolation:isolate;border:1px solid var(--line);cursor:pointer;user-select:none;-webkit-user-select:none}
+@media(max-width:1060px){.mod{height:360px}}
+.mod img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(.65) contrast(1.1);transition:transform .7s,filter .4s}
+.mod:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09090b 10%,rgba(9,9,11,.45) 58%,rgba(9,9,11,.05))}
+.mod:hover img{transform:scale(1.08);filter:none}
+.mod .in{position:absolute;inset:auto 0 0;padding:22px}
+.rd{display:inline-block;font-weight:800;font-size:12px;background:var(--red);padding:4px 9px;border-radius:3px;margin-bottom:12px}
+.mod h3{font-size:31px;margin-bottom:8px}
+.mod p{color:#d4d4d8;font-size:14px;line-height:1.5}
+.mod .go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:800;color:var(--yel);min-height:32px;text-align:left}
+.mod .go:hover{text-decoration:underline}
+.mod .fl{position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.55),transparent 38%);opacity:0;pointer-events:none}
+.mod.hit{animation:hit .35s}
+.mod.hit .fl{animation:fl .35s}
+@keyframes hit{25%{transform:translateX(-8px) rotate(-1deg) scale(.98)}55%{transform:translateX(5px) rotate(.6deg)}}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+
+.acad{background:var(--bg2)}
+.gal{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:280px 280px;gap:14px}
+.gal figure{position:relative;overflow:hidden;border-radius:10px;margin:0}
+.gal .g1{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;font-family:Anton,Impact,sans-serif;font-size:26px;text-transform:uppercase;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}
+@media(max-width:760px){.gal{grid-template-columns:1fr;grid-template-rows:none}.gal figure{height:240px}.gal .g1{grid-row:auto;height:300px}}
+.acgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:70px}
+@media(max-width:900px){.acgrid{grid-template-columns:1fr;gap:40px}}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.feats{grid-template-columns:1fr}}
+.ft{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;transition:border-color .3s,transform .3s}
+.ft:hover{border-color:var(--blue);transform:translateY(-4px)}
+.ft svg{width:30px;height:30px;color:var(--blue);margin-bottom:12px}
+.ft b{display:block;font-size:17px;margin-bottom:4px}
+.ft p{color:var(--mut);font-size:14px}
+.qt{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(30px,4vw,50px);line-height:1.05}
+.qt em{font-style:normal;color:var(--blue)}
+.qt cite{display:block;font-family:Inter,sans-serif;text-transform:none;font-style:normal;font-size:15px;color:var(--mut);margin-top:18px;font-weight:600}
+
+.aula{background:var(--bg2)}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.panel{position:sticky;top:90px;height:calc(100vh - 130px);max-height:680px;min-height:460px;border-radius:14px;overflow:hidden;isolation:isolate;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.6s cubic-bezier(.2,.8,.2,1);filter:grayscale(.35) contrast(1.08)}
+.panel img.on{opacity:1;transform:none}
+.panel:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(9,9,11,.97) 8%,rgba(9,9,11,.55) 50%,rgba(9,9,11,.15))}
+.clock{display:flex;align-items:center;gap:20px}
+.ringc{flex:none;width:92px;height:92px;transform:rotate(-90deg)}
+.ringc circle{fill:none;stroke-width:6}
+.ringc .bgc{stroke:rgba(255,255,255,.15)}
+.ringc .fgc{stroke:var(--red);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264}
+.clock b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(56px,7vw,92px);line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.clock small{display:block;color:var(--mut);font-weight:700;font-size:14px;margin-top:6px}
+.clock .ph{color:#fff}
+.clock.pulse b{animation:pulse .5s}
+@keyframes pulse{30%{color:var(--yel);transform:scale(1.06)}}
+.segs{display:grid;grid-template-columns:10fr 15fr 15fr 10fr 10fr;gap:6px;margin-top:22px}
+.segs i{height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
+.segs i:after{content:"";position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(var(--f,0))}
+.steps{display:grid}
+.step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:30px 0 30px 28px;border-left:3px solid var(--line);opacity:.32;transition:opacity .5s,border-color .5s}
+.step.on{opacity:1;border-color:var(--red)}
+.step .tt{font-weight:800;font-size:14px;color:var(--red);margin-bottom:10px}
+.step h3{font-size:clamp(36px,4.4vw,56px);margin-bottom:14px}
+.step p{color:#d4d4d8;font-size:17px;max-width:460px}
+.step ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.step li{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:30px;padding:6px 12px;color:#d4d4d8}
+@media(max-width:900px){
+ .agrid{grid-template-columns:1fr;gap:0}
+ .panel{top:62px;height:170px;min-height:0;padding:16px 18px;z-index:5;border-radius:12px}
+ .ringc{width:58px;height:58px}
+ .clock{gap:14px}
+ .clock b{font-size:46px}
+ .clock small{font-size:13px;margin-top:2px}
+ .segs{margin-top:12px}
+ .step{min-height:62vh;padding-left:20px}
+}
+
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:1 0 auto;min-width:84px;min-height:64px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;text-align:left;transition:background .2s,border-color .2s}
+.day b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
+.day small{color:var(--mut);font-size:12px;font-weight:600}
+.day:hover{border-color:#55555f}
+.day[aria-selected=true]{background:var(--blue);border-color:var(--blue)}
+.day[aria-selected=true] small{color:#dfe8ff}
+.day .hj{display:inline-block;margin-left:6px;font-family:Inter,sans-serif;font-size:10px;font-weight:900;background:var(--yel);color:#000;padding:2px 5px;border-radius:3px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.chip{min-height:40px;padding:0 14px;border-radius:40px;border:1px solid var(--line);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:background .2s,border-color .2s,color .2s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip:hover{border-color:#66666f}
+.chip[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:16px 20px;animation:sin .45s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*60ms)}
+.slot.still{animation:none}
+@keyframes sin{from{opacity:0;transform:translateX(-30px)}}
+.slot .tm b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;line-height:1}
+.slot .tm small{display:block;color:var(--mut);font-size:12px}
+.slot .nm b{font-size:17px;display:block}
+.slot .nm span{font-size:13px;color:var(--mut)}
+.slot .st{font-size:12px;font-weight:900;padding:5px 10px;border-radius:4px;background:#2a2a30}
+.slot.now{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 10px 40px -10px rgba(227,18,43,.6)}
+.slot.now .st{background:var(--red)}
+.slot.nx .st{background:var(--yel);color:#000}
+.slot.past{opacity:.45}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:26px;color:var(--mut)}
+@media(max-width:560px){.slot{grid-template-columns:76px minmax(0,1fr);padding:14px 16px;gap:12px}.slot .st{grid-column:2;justify-self:start}.slot .tm b{font-size:24px}}
+
+.plansec{background:var(--bg2)}
+.news{background:linear-gradient(90deg,rgba(227,18,43,.18),transparent);border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:18px 22px;margin-bottom:34px;max-width:820px}
+.news b{display:block}
+.news p{color:#d4d4d8;font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+.pl{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column}
+.pl.on:hover{transform:translateY(-6px);border-color:#55555f;transition:transform .3s,border-color .3s}
+.pl.top{background:linear-gradient(180deg,rgba(227,18,43,.22),var(--card) 60%);border:2px solid var(--red)}
+.pl .badge{position:absolute;top:-13px;left:24px;background:var(--red);font-size:12px;font-weight:900;padding:5px 10px;border-radius:4px}
+.pl h3{font-size:26px}
+.pl .sub{color:var(--mut);font-size:14px}
+.price{font-family:Anton,Impact,sans-serif;font-size:58px;line-height:1;margin:22px 0 4px}
+.price small{font-family:Inter,sans-serif;font-size:14px;color:var(--mut);font-weight:600}
+.per{margin:18px 0 24px}
+.per span{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px}
+.per span b{color:#fff}
+.bar{height:8px;background:#2a2a30;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:8px;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.pl.top .bar i{background:var(--red)}
+.on .bar i{width:var(--w)}
+.pl .btn{margin-top:auto;width:100%}
+.passes{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px;color:var(--mut);font-size:15px}
+.passes b{color:#fff;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+
+.revg{display:grid;grid-template-columns:320px minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:900px){.revg{grid-template-columns:1fr}}
+.score>b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:120px;line-height:.9;display:block}
+.stars{color:var(--yel);font-size:26px;letter-spacing:3px;margin:8px 0}
+.score p{color:var(--mut);margin-bottom:22px}
+.revs{display:grid;gap:14px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px}
+.rev p{font-size:18px;line-height:1.5;margin-bottom:14px}
+.rev footer{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+.rev footer b{color:#fff;display:block}
+
+.faq{max-width:840px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:none;width:12px;height:12px;border-right:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(45deg);transition:transform .3s;margin-top:-6px}
+details[open] summary:after{transform:rotate(225deg);margin-top:6px}
+details p{color:var(--mut);padding:0 0 22px;max-width:700px}
+
+.final{background:linear-gradient(135deg,#0b2a7a,#06102b 60%,#2a0610);text-align:center;overflow:hidden;padding:160px 0}
+.final .ropes{height:90px}
+.final .ropes.top{top:24px}
+.final .ropes.bot{bottom:24px}
+.final h2{font-size:clamp(44px,8vw,100px);margin:0 auto 20px;max-width:960px}
+.final p{font-size:18px;color:#dfe3ee;max-width:560px;margin:0 auto 34px}
+.final .row{justify-content:center}
+.final .kick{color:var(--yel)}
+.final .btn.bp{background:#fff;color:#000;box-shadow:0 14px 40px -12px rgba(255,255,255,.5)}
+.final .btn.bp:hover{background:var(--yel)}
+
+.ctg{display:grid;grid-template-columns:1fr 1.15fr;gap:30px}
+@media(max-width:900px){.ctg{grid-template-columns:1fr}}
+.info{display:grid;gap:22px;align-content:start}
+.info small{display:block;color:var(--red);font-weight:800;font-size:13px;margin-bottom:4px}
+.info p{font-size:18px;line-height:1.45}
+.info p span{color:var(--mut);font-size:15px}
+.info p a{border-bottom:1px solid #55555f}
+.info p a:hover{border-color:#fff}
+.map{position:relative;min-height:380px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;padding:28px;isolation:isolate;border:1px solid var(--line)}
+.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.map:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(9,9,11,.95),rgba(9,9,11,.15))}
+.map:hover img{transform:scale(1.05)}
+.map b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:36px;text-transform:uppercase;display:block;line-height:1.1}
+.map span{color:#d4d4d8}
+
+.ft2{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--mut);font-size:14px}
+.ft2 .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:45;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:wr 2s infinite}
+@keyframes wr{to{transform:scale(1.6);opacity:0}}
+
+
+.proposta{position:fixed;left:16px;bottom:20px;z-index:44;max-width:calc(100% - 112px);display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(23,23,27,.94);border:1px solid var(--line);color:#d4d4d8;font-size:12.5px;line-height:1.3;box-shadow:0 12px 30px -12px rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s}
+.proposta:hover{border-color:var(--red)}
+.proposta b{color:#fff}
+.proposta i{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+@media(max-width:560px){.proposta{left:12px;bottom:24px;padding:9px 13px;font-size:11.5px;border-radius:14px}}
+.proposta{transition:border-color .2s,opacity .25s,transform .25s}
+.proposta.away{opacity:0;transform:translateY(12px);pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rv,.up,.hero h1 .w{opacity:1!important;transform:none!important}
+ .bar i{width:var(--w)!important}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<div id="intro" aria-hidden="true"><div class="h t"></div><div class="h b"></div><div class="c"><small>Gorillas Fight Club apresenta</small><b>Round 1</b><span>Ding · Ding</span></div></div>
+
+<nav id="nav" aria-label="Principal"><div class="wrap">
+  <a href="#topo" class="brand" aria-label="Gorillas Fight Club, voltar ao topo"><b>GORILLAS</b><span>FIGHT CLUB</span></a>
+  <div class="links" id="links">
+    <a href="#modalidades">Modalidades</a><a href="#aula">A aula</a><a href="#horarios">Horários</a><a href="#planos">Planos</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a>
+  </div>
+  <a href="https://wa.me/5551995555256?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20na%20Gorillas%20Fight%20Club." target="_blank" rel="noopener" class="btn bp navcta">Aula experimental</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="links"><i></i></button>
+</div></nav>
+
+<header class="hero" id="topo">
+  <div class="bgw" id="bgw"><div class="bgp" role="img" aria-label="Turma de Muay Thai da Gorillas Fight Club em frente ao letreiro da academia"></div></div>
+  <div class="wrap">
+    <div class="next up u0" id="next"><i class="dot"></i><span id="nextTxt">Seg a sex 18h30 às 22h30 · Sáb 10h às 12h30</span></div>
+    <h1><span class="w">Disciplina.</span><span class="w">Respeito.</span><span class="w">Evolução.</span></h1>
+    <p class="lead up u1">Boxe, Muay Thai, MMA, Grappling No-Gi e Luta Livre em Cachoeirinha/RS. Treino de verdade, comandado pelo Mestre Freitas, num time que te puxa pra cima do primeiro dia ao ringue.</p>
+    <div class="row up u2">
+      <a href="https://wa.me/5551995555256?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20na%20Gorillas%20Fight%20Club." target="_blank" rel="noopener" class="btn br">Agendar aula experimental</a>
+      <a href="#aula" class="btn bo">Como é uma aula</a>
+    </div>
+    <div class="stats up u3">
+      <div><b class="cnt" data-to="4.9" data-dec="1" data-suf="★">4,9★</b><small>115 avaliações no Google</small></div>
+      <div><b class="cnt" data-to="5">5</b><small>modalidades de luta</small></div>
+      <div><b class="cnt" data-to="8" data-pre="R$ ">R$ 8</b><small>por aula no plano livre</small></div>
+    </div>
+  </div>
+  <svg class="ropes" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path class="rp r1" d="M0 18 Q500 18 1000 18"/><path class="rp r2" d="M0 55 Q500 55 1000 55"/><path class="rp r3" d="M0 92 Q500 92 1000 92"/></svg>
+  <div class="scrollhint">Role para o próximo round</div>
+</header>
+
+<div class="tape" aria-hidden="true">
+  <div class="t1"><span>Disciplina ★ Respeito ★ Evolução ★ Aqui é guerra ★ Disciplina ★ Respeito ★ Evolução ★ Aqui é guerra ★ Disciplina ★ Respeito ★ Evolução ★ Aqui é guerra ★ Disciplina ★ Respeito ★ Evolução ★ Aqui é guerra ★&nbsp;</span></div>
+  <div class="t2"><span>Boxe ★ Muay Thai ★ MMA ★ Grappling No-Gi ★ Luta Livre ★ Boxe ★ Muay Thai ★ MMA ★ Grappling No-Gi ★ Luta Livre ★ Boxe ★ Muay Thai ★ MMA ★ Grappling No-Gi ★ Luta Livre ★ Boxe ★ Muay Thai ★ MMA ★ Grappling No-Gi ★ Luta Livre ★&nbsp;</span></div>
+</div>
+
+<section id="modalidades"><div class="wrap">
+  <div class="head rv"><span class="kick">Round 1 · Modalidades</span><h2>Escolha sua arma.</h2><p>Cinco lutas, um só time. Treine uma ou misture várias: no plano por dia você faz todas as aulas do dia que escolher. Toque num card para sentir o impacto.</p></div>
+  <div class="mods" id="mods">
+    <article class="mod rv"><img src="boxe.jpg" alt="Turma de boxe da Gorillas Fight Club" style="object-position:45% 30%" loading="lazy"><div class="fl"></div><div class="in"><span class="rd">Trocação</span><h3>Boxe</h3><p>Jab, direto, esquiva e footwork. Condicionamento brutal, do iniciante ao avançado.</p><button class="go" data-cat="boxe">Seg a sex · ver horários →</button></div></article>
+    <article class="mod rv"><img src="muaythai.jpg" alt="Turma de muay thai da Gorillas Fight Club" style="object-position:55% 70%" loading="lazy"><div class="fl"></div><div class="in"><span class="rd">8 armas</span><h3>Muay Thai</h3><p>Socos, chutes, joelhadas e cotoveladas. Força, resistência e confiança.</p><button class="go" data-cat="muay">Seg, qui e sex · ver horários →</button></div></article>
+    <article class="mod rv"><img src="wrestling.jpg" alt="Treino de MMA" style="object-position:20% 35%" loading="lazy"><div class="fl"></div><div class="in"><span class="rd">Completo</span><h3>MMA</h3><p>Trocação, quedas e chão integrados. O treino mais completo da casa.</p><button class="go" data-cat="mma">Ter e qui 21h30 · ver horários →</button></div></article>
+    <article class="mod rv"><img src="wrestling.jpg" alt="Tatame de grappling da Gorillas" style="object-position:85% 55%" loading="lazy"><div class="fl"></div><div class="in"><span class="rd">Sem kimono</span><h3>Grappling No-Gi</h3><p>Controle, raspagens e finalizações. Alavanca vence força.</p><button class="go" data-cat="grap">Ter, sex e sáb · ver horários →</button></div></article>
+    <article class="mod rv"><img src="wrestling.jpg" alt="Treino de luta livre e wrestling no tatame" style="object-position:55% 25%" loading="lazy"><div class="fl"></div><div class="in"><span class="rd">Quedas</span><h3>Luta Livre</h3><p>Quedas, pegada e ritmo intenso. A base que faz diferença no MMA.</p><button class="go" data-cat="mma">Consulte a grade →</button></div></article>
+  </div>
+</div></section>
+
+<section class="acad" id="academia"><div class="wrap">
+  <div class="head rv"><span class="kick">A academia</span><h2>Sem ego. Só treino.</h2><p>Estrutura completa em Cachoeirinha: sacos, tatame de wrestling, área de trocação e um time que recebe bem quem está chegando.</p></div>
+  <div class="gal">
+    <figure class="g1 rv"><img src="boxe.jpg" alt="Turma de boxe reunida no tatame" loading="lazy"><figcaption>Turma de Boxe</figcaption></figure>
+    <figure class="rv" style="--d:.1s"><img src="wrestling.jpg" alt="Turma no tatame amarelo de wrestling" loading="lazy" style="object-position:50% 30%"><figcaption>Wrestling</figcaption></figure>
+    <figure class="rv" style="--d:.2s"><img src="fachada.png" alt="Fachada da Gorillas Fight Club" loading="lazy"><figcaption>Nossa sede</figcaption></figure>
+  </div>
+  <div class="acgrid">
+    <blockquote class="qt rv">“Melhor estrutura da região disparada! <em>Freitas mestre muito qualificado.</em>”<cite>Thalles Meneses, avaliação no Google</cite></blockquote>
+    <div class="feats">
+      <div class="ft rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><b>Mestre Freitas no comando</b><p>Técnica de verdade, com segurança e progressão.</p></div>
+      <div class="ft rv" style="--d:.08s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/></svg><b>Começa do zero</b><p>Turmas de iniciante no Boxe e no Muay Thai.</p></div>
+      <div class="ft rv" style="--d:.16s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7-2.5"/></svg><b>Só Mulheres e Kids</b><p>Turmas exclusivas para elas e para crianças e jovens.</p></div>
+      <div class="ft rv" style="--d:.24s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><b>Wellhub e TotalPass</b><p>Aceitamos Wellhub Silver e TotalPass TP2.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="aula" id="aula"><div class="wrap">
+  <div class="head rv"><span class="kick">Round 2 · Por dentro da aula</span><h2>Como é uma aula na Gorillas.</h2><p>Sessenta minutos, cinco fases. Role a página e acompanhe o relógio: é assim que funciona um treino do começo ao fim.</p></div>
+  <div class="agrid">
+    <div class="panel" id="panel" aria-hidden="true">
+      <img src="boxe.jpg" alt="" class="on" style="object-position:40% 30%">
+      <img src="muaythai.jpg" alt="" style="object-position:70% 45%">
+      <img src="boxe.jpg" alt="" style="object-position:80% 35%">
+      <img src="wrestling.jpg" alt="" style="object-position:40% 35%">
+      <img src="muaythai.jpg" alt="" style="object-position:25% 70%">
+      <div class="clock" id="clockBox">
+        <svg class="ringc" viewBox="0 0 92 92"><circle class="bgc" cx="46" cy="46" r="42"/><circle class="fgc" id="ringFg" cx="46" cy="46" r="42"/></svg>
+        <div><b id="aclock">00:00</b><small>de 60:00 · <span class="ph" id="aphase">Aquecimento</span></small></div>
+      </div>
+      <div class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="steps" id="steps">
+      <article class="step on" data-a="0" data-b="10"><span class="tt">0 a 10 min</span><h3>Aquecimento</h3><p>Corda, mobilidade e sombra. O corpo esquenta, as articulações se preparam e a cabeça entra no treino.</p><ul><li>Pular corda</li><li>Mobilidade</li><li>Sombra</li></ul></article>
+      <article class="step" data-a="10" data-b="25"><span class="tt">10 a 25 min</span><h3>Técnica</h3><p>O professor mostra o golpe, a defesa ou a posição do dia, detalhe por detalhe. Quem está começando aprende a base com calma.</p><ul><li>Demonstração</li><li>Postura e base</li><li>Correção individual</li></ul></article>
+      <article class="step" data-a="25" data-b="40"><span class="tt">25 a 40 min</span><h3>Drills em dupla</h3><p>Repetição com parceiro, manoplas e aparadores até o movimento sair natural. Aqui ninguém bate para machucar.</p><ul><li>Manopla</li><li>Aparador</li><li>Combinações</li></ul></article>
+      <article class="step" data-a="40" data-b="50"><span class="tt">40 a 50 min</span><h3>Sparring controlado</h3><p>Só quando você estiver pronto e sempre na intensidade combinada. Para iniciantes é opcional: dá para seguir no saco.</p><ul><li>Opcional</li><li>Intensidade combinada</li><li>Supervisionado</li></ul></article>
+      <article class="step" data-a="50" data-b="60"><span class="tt">50 a 60 min</span><h3>Físico e volta à calma</h3><p>Condicionamento específico de luta e alongamento no fim. Você sai cansado, inteiro e com vontade de voltar.</p><ul><li>Condicionamento</li><li>Core</li><li>Alongamento</li></ul></article>
+    </div>
+  </div>
+  <p class="note">Estrutura típica de aula. A divisão do tempo muda conforme a modalidade e a turma.</p>
+</div></section>
+
+<section id="horarios"><div class="wrap">
+  <div class="head rv"><span class="kick">Round 3 · Grade de aulas</span><h2>Escolha seu horário.</h2><p>Segunda a sexta das 18h30 às 22h30, com Boxe também às 9h. Sábado das 10h às 12h30. Escolha o dia e filtre pela modalidade.</p></div>
+  <div class="days" role="tablist" aria-label="Dia da semana" id="days"></div>
+  <div class="chips" id="chips" aria-label="Filtrar por modalidade"></div>
+  <div class="slots" id="slots" role="tabpanel" aria-live="polite"></div>
+  <p class="note" id="where"></p>
+</div></section>
+
+<section class="plansec" id="planos"><div class="wrap">
+  <div class="head rv"><span class="kick">Round 4 · Planos de outubro 2026</span><h2>Pague por dia. Treine tudo.</h2></div>
+  <div class="news rv"><b>Novidade: as aulas agora contam por dia, não por modalidade.</b><p>No dia que você escolher, faz todas as aulas programadas. Veio na segunda? Treina tudo que tem na segunda.</p></div>
+  <div class="plans">
+    <div class="pl rv"><h3>Dia avulso</h3><div class="sub">Treino de um dia</div><div class="price">R$ 30</div><div class="per"><span>Valor por aula <b>R$ 30,00</b></span><div class="bar"><i style="--w:100%"></i></div></div><a class="btn bo" target="_blank" rel="noopener" href="https://wa.me/5551995555256?text=Ol%C3%A1!%20Quero%20treinar%20um%20dia%20avulso%20na%20Gorillas.">Quero esse</a></div>
+    <div class="pl rv" style="--d:.08s"><h3>2 dias</h3><div class="sub">Na semana, à sua escolha</div><div class="price">R$ 125<small> /mês</small></div><div class="per"><span>Valor por aula <b>R$ 11,90</b></span><div class="bar"><i style="--w:40%"></i></div></div><a class="btn bo" target="_blank" rel="noopener" href="https://wa.me/5551995555256?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20de%202%20dias%20na%20semana.">Quero esse</a></div>
+    <div class="pl rv" style="--d:.16s"><h3>3 dias</h3><div class="sub">Na semana, à sua escolha</div><div class="price">R$ 145<small> /mês</small></div><div class="per"><span>Valor por aula <b>R$ 10,00</b></span><div class="bar"><i style="--w:33%"></i></div></div><a class="btn bo" target="_blank" rel="noopener" href="https://wa.me/5551995555256?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20de%203%20dias%20na%20semana.">Quero esse</a></div>
+    <div class="pl top rv" style="--d:.24s"><span class="badge">Melhor custo</span><h3>Todos os dias</h3><div class="sub">Treine quanto aguentar</div><div class="price">R$ 170<small> /mês</small></div><div class="per"><span>Valor por aula <b>R$ 8,00</b></span><div class="bar"><i style="--w:27%"></i></div></div><a class="btn br" target="_blank" rel="noopener" href="https://wa.me/5551995555256?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20Todos%20os%20dias.">Quero esse</a></div>
+  </div>
+  <div class="passes rv">Aceitamos <b>Wellhub Silver</b><b>TotalPass TP2</b> faça seu check-in e treine.</div>
+</div></section>
+
+<section id="avaliacoes"><div class="wrap revg">
+  <div class="score rv">
+    <span class="kick">Quem treina, aprova</span>
+    <b class="cnt" data-to="4.9" data-dec="1">4,9</b>
+    <div class="stars" aria-label="5 estrelas">★★★★★</div>
+    <p>115 avaliações no Google</p>
+    <a class="btn bo" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gorillas+Fight+Club+Cachoeirinha">Ver no Google</a>
+  </div>
+  <div class="revs">
+    <article class="rev rv"><p>“Melhor estrutura da região disparada! Freitas mestre muito qualificado. Quem vier não se arrependerá!!!”</p><footer><span class="av" style="background:#c2185b">T</span><span><b>Thalles Meneses</b>Local Guide · 5 estrelas</span></footer></article>
+    <article class="rev rv" style="--d:.1s"><p>“Excelente academia, para vc que tava procurando uma academia de lutas esse é o melhor lugar!”</p><footer><span class="av" style="background:#e65100">R</span><span><b>Rafael Capella</b>Local Guide · 5 estrelas</span></footer></article>
+    <article class="rev rv" style="--d:.2s"><p>“Estrutura excelente, ambiente muito limpo e receptivo. Os professores de muay thai são ótimos!!”</p><footer><span class="av" style="background:#6d4c41">B</span><span><b>Betina Michels</b>Local Guide · 5 estrelas</span></footer></article>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+  <div class="head rv"><span class="kick">Dúvidas</span><h2>Antes de subir no ringue.</h2></div>
+  <details><summary>Nunca treinei. Posso começar?</summary><p>Pode e deve. Boxe e Muay Thai têm turmas de iniciante (segunda 18h30 Muay Thai, terça 18h30 Boxe) e a progressão respeita o seu ritmo.</p></details>
+  <details><summary>Como funciona o plano por dia?</summary><p>Você escolhe os dias da semana e, em cada um deles, pode fazer todas as aulas da grade daquele dia. Não importa a modalidade.</p></details>
+  <details><summary>Como agendo a aula experimental?</summary><p>Mande uma mensagem no WhatsApp (51) 99555-5256 dizendo a modalidade e o dia. Venha com roupa de treino e uma garrafa de água.</p></details>
+  <details><summary>Preciso comprar equipamento?</summary><p>Não para começar. Depois a equipe orienta sobre luvas, bandagem e protetor bucal.</p></details>
+  <details><summary>Tem turma para mulheres e para crianças?</summary><p>Sim. Só Mulheres: quarta 19h30 (Muay Thai) e sexta 18h30 (Boxe). Kids: quarta 18h30 (Muay Thai) e sábado 10h (Kids + Juvenil).</p></details>
+  <details><summary>Aceitam Wellhub e TotalPass?</summary><p>Sim, Wellhub Silver e TotalPass TP2. É só fazer o check-in e treinar.</p></details>
+</div></section>
+
+<section class="final" id="final">
+  <svg class="ropes top" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path class="rp r1" d="M0 15 Q500 15 1000 15"/><path class="rp r2" d="M0 45 Q500 45 1000 45"/><path class="rp r3" d="M0 75 Q500 75 1000 75"/></svg>
+  <div class="wrap rv">
+    <span class="kick">Round final</span>
+    <h2>Seu primeiro round começa aqui.</h2>
+    <p>Mande uma mensagem, escolha a modalidade e o dia. A gente te espera no tatame.</p>
+    <div class="row">
+      <a id="gong" class="btn bp" target="_blank" rel="noopener" href="https://wa.me/5551995555256?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20na%20Gorillas%20Fight%20Club.">Tocar o gongo e agendar</a>
+      <a class="btn bo" href="#horarios">Ver horários</a>
+    </div>
+  </div>
+  <svg class="ropes bot" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path class="rp r1" d="M0 15 Q500 15 1000 15"/><path class="rp r2" d="M0 45 Q500 45 1000 45"/><path class="rp r3" d="M0 75 Q500 75 1000 75"/></svg>
+</section>
+
+<section id="contato"><div class="wrap">
+  <div class="head rv"><span class="kick">Contato</span><h2>Venha nos visitar.</h2></div>
+  <div class="ctg">
+    <div class="info rv">
+      <div><small>Endereço</small><p>Av. Gen. Flores da Cunha, 3763, Loja 3<br><span>Vila Bom Princípio, Cachoeirinha/RS · 94950-001</span></p></div>
+      <div><small>WhatsApp</small><p><a href="https://wa.me/5551995555256" target="_blank" rel="noopener">(51) 99555-5256</a></p></div>
+      <div><small>Instagram</small><p><a href="https://instagram.com/gorillasfightclub" target="_blank" rel="noopener">@gorillasfightclub</a></p></div>
+      <div><small>Funcionamento</small><p>Seg a sex · 18h30 às 22h30<br><span>Boxe também às 9h (seg, qua, sex) · Sábado 10h às 12h30</span></p></div>
+      <div class="row"><a class="btn br" href="https://wa.me/5551995555256" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+    </div>
+    <a class="map rv" style="--d:.1s" href="https://www.google.com/maps/search/?api=1&query=Av.+Gen.+Flores+da+Cunha,+3763,+Cachoeirinha+RS" target="_blank" rel="noopener"><img src="fachada.png" alt="Fachada da Gorillas Fight Club" loading="lazy"><div><b>Como chegar</b><span>Abrir no Google Maps →</span></div></a>
+  </div>
+</div></section>
+
+<footer class="ft2"><div class="wrap"><span>© 2026 Gorillas Fight Club · Cachoeirinha/RS</span><span>Disciplina · Respeito · Evolução</span></div></footer>
+
+<a class="proposta" href="https://sarmentoads.com.br/" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Proposta de site criada pela <b>Sarmento Ads</b>. Este não é o site oficial da Gorillas Fight Club.</span></a>
+
+<script>
+{
+const n=document.querySelector('.proposta');
+const sel='a.btn,button,.stats>div,.chip,.day,.slot,.go,summary,.map,.pl';
+let t=false;
+function chk(){t=false;const r=n.getBoundingClientRect();let hit=false;
+ for(const el of document.querySelectorAll(sel)){const q=el.getBoundingClientRect();if(q.bottom<r.top-4||q.top>r.bottom+4||q.right<r.left||q.left>r.right)continue;if(n.contains(el))continue;hit=true;break}
+ n.classList.toggle('away',hit)}
+const go=()=>{if(!t){t=true;requestAnimationFrame(chk)}};
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);setTimeout(chk,300);setInterval(chk,1500);
+}
+</script>
+
+<a class="wa" href="https://wa.me/5551995555256?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20na%20Gorillas%20Fight%20Club." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.300 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+
+/* som */
+let ac=null, muted=LS.get('gfc-mute')==='1';
+const actx=()=>{try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C()}if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}};
+function thud(p){if(muted)return;const a=actx();if(!a)return;try{const t=a.currentTime;
+ const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);g.gain.setValueAtTime(.8*p,t);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.27);
+ const len=Math.floor(a.sampleRate*.09),b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+ const n=a.createBufferSource();n.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=900+600*p;const g2=a.createGain();g2.gain.value=.55*p;n.connect(f);f.connect(g2);g2.connect(a.destination);n.start(t)}catch(e){}}
+function bell(){if(muted)return;const a=actx();if(!a)return;try{[0,.32].forEach(dl=>{[[880,.25],[1320,.12],[2210,.06]].forEach(([fq,v])=>{const t=a.currentTime+dl,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=fq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+1.4);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+1.45)})})}catch(e){}}
+
+function restart(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+
+/* cordas do ringue */
+const ropeSets=$$('.ropes').map(svg=>$$('.rp',svg).map(p=>({p,y:+p.getAttribute('d').split(' ')[1]})));
+let rOff=0,rVel=0,rRun=false;
+function ropeLoop(){rVel+=-0.07*rOff;rVel*=.9;rOff+=rVel;
+ ropeSets.forEach(s=>s.forEach((o,i)=>{const k=rOff*(1+i*.18);o.p.setAttribute('d','M0 '+o.y+' Q500 '+(o.y+k).toFixed(2)+' 1000 '+o.y)}));
+ if(Math.abs(rOff)>.05||Math.abs(rVel)>.05)requestAnimationFrame(ropeLoop);else rRun=false}
+function ropeKick(v){if(RM)return;rVel=Math.max(-14,Math.min(14,rVel+v));if(!rRun){rRun=true;requestAnimationFrame(ropeLoop)}}
+
+/* contadores */
+function fmt(v,dec){return dec?v.toFixed(dec).replace('.',','):String(Math.round(v))}
+function countUp(root){if(RM||!root)return;$$('.cnt',root).concat(root.matches&&root.matches('.cnt')?[root]:[]).forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;
+ const to=+el.dataset.to,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now(),D=1200;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=pre+fmt(to*e,dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+
+/* intro */
+const intro=$('#intro'), hero=$('.hero'), heroWrap=$('.hero .wrap');
+let heroStarted=false;
+function startHero(){if(heroStarted)return;heroStarted=true;hero.classList.add('live');
+ if(RM)return;[260,510,760].forEach((t,i)=>setTimeout(()=>{restart(heroWrap,'shake');ropeKick(8+i*3)},t));
+ setTimeout(()=>countUp($('.hero .stats')),1100)}
+function endIntro(){if(intro.classList.contains('go'))return;intro.classList.add('go');setTimeout(()=>intro.remove(),750);startHero()}
+if(RM||SS.get('gfc-intro')){intro.remove();requestAnimationFrame(startHero)}
+else{SS.set('gfc-intro','1');const tm=setTimeout(endIntro,1500);intro.addEventListener('click',()=>{clearTimeout(tm);endIntro()})}
+
+/* nav, progresso e parallax */
+const nav=$('#nav'), burger=$('#burger'), prog=$('#prog'), bgw=$('#bgw');
+function closeMenu(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Abrir menu');document.body.style.overflow=''}
+burger.addEventListener('click',()=>{if(nav.classList.contains('open')){closeMenu();return}nav.classList.add('open');burger.setAttribute('aria-expanded','true');burger.setAttribute('aria-label','Fechar menu');document.body.style.overflow='hidden'});
+$$('#links a').forEach(a=>a.addEventListener('click',closeMenu));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+let lastY=scrollY, ticking=false;
+function onScroll(){const y=scrollY,dy=y-lastY;lastY=y;
+ nav.classList.toggle('s',y>40);
+ const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+ if(!RM&&y<innerHeight*1.2)bgw.style.transform='translateY('+(y*.35)+'px)';
+ if(Math.abs(dy)>2)ropeKick(Math.max(-3,Math.min(3,dy*.04)));
+ ticking=false}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+
+const navLinks=$$('#links a');
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+navLinks.forEach(a=>{const s=$(a.getAttribute('href'));if(s)secIO.observe(s)});
+
+/* revelação */
+$$('#mods .mod').forEach((m,i)=>m.style.setProperty('--d',(i*.08)+'s'));
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');countUp(e.target);rvIO.unobserve(e.target)}}),{threshold:.14});
+$$('.rv').forEach(el=>{if(RM)el.classList.add('on');else rvIO.observe(el)});
+
+/* cards levam golpe */
+$$('.mod').forEach(m=>m.addEventListener('pointerdown',e=>{if(e.target.closest('.go'))return;const r=m.getBoundingClientRect();
+ m.style.setProperty('--x',(e.clientX-r.left)+'px');m.style.setProperty('--y',(e.clientY-r.top)+'px');if(!RM)restart(m,'hit')}));
+
+$('#gong').addEventListener('click',()=>{bell();ropeKick(12)});
+
+/* grade de horários */
+const CAT={boxe:['Boxe','#e3122b'],muay:['Muay Thai','#f5f5f6'],mma:['MMA','#1f6bff'],grap:['Grappling','#6a8bff'],func:['Funcional','#8b8b95'],mulh:['Só Mulheres','#ff3d8b'],kids:['Kids / Juvenil','#ffc400'],spar:['Sparring','#ff7a1a']};
+const DAYS=[null,'Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DAYL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const SCH={
+ 1:[['09:00','10:00','Boxe','boxe'],['18:30','19:30','Muay Thai iniciante','muay'],['19:30','20:30','Muay Thai avançado','muay'],['20:30','21:30','Boxe','boxe'],['21:30','22:30','Funcional para lutas','func']],
+ 2:[['18:30','19:30','Boxe iniciante','boxe'],['19:30','20:30','Grappling No-Gi','grap'],['20:30','21:30','Boxe','boxe'],['21:30','22:30','MMA','mma']],
+ 3:[['09:00','10:00','Boxe','boxe'],['18:30','19:30','Kids Muay Thai','kids'],['19:30','20:30','Só Mulheres · Muay Thai','mulh'],['20:30','21:30','Boxe avançado','boxe'],['21:30','22:30','Sparring striking','spar']],
+ 4:[['18:30','19:30','Funcional','func'],['19:30','20:30','Muay Thai','muay'],['20:30','21:30','Boxe','boxe'],['21:30','22:30','MMA · quedas e wrestling','mma']],
+ 5:[['09:00','10:00','Boxe','boxe'],['18:30','19:30','Só Mulheres · Boxe','mulh'],['19:30','20:30','Boxe','boxe'],['20:30','21:30','Muay Thai','muay'],['21:30','22:30','Grappling sparring','grap']],
+ 6:[['10:00','11:00','Kids + Juvenil (misto)','kids'],['11:00','11:30','Saco + Funcional','func'],['11:30','12:30','Open Mat · treino livre','grap']]
+};
+const toMin=s=>{const p=s.split(':').map(Number);return p[0]*60+p[1]};
+const hm=s=>s.replace(':00','h').replace(':','h');
+function nextClass(){const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+ for(let i=0;i<8;i++){const dw=(now.getDay()+i)%7,list=SCH[dw]||[];
+  for(const c of list){if(i===0&&toMin(c[1])<=nm)continue;return{c,dw,i,live:i===0&&toMin(c[0])<=nm,mins:i===0?toMin(c[0])-nm:0}}}return null}
+function renderNext(){const n=nextClass(),box=$('#next'),t=$('#nextTxt');if(!n)return;
+ box.classList.toggle('on',n.live);
+ if(n.live)t.innerHTML='<b>Rolando agora:</b> '+n.c[2]+' · até '+hm(n.c[1]);
+ else{let when;if(n.i===0){const h=Math.floor(n.mins/60),m=n.mins%60;when='hoje '+hm(n.c[0])+' · em '+(h?h+'h ':'')+m+'min'}else if(n.i===1)when='amanhã '+hm(n.c[0]);else when=DAYL[n.dw]+' '+hm(n.c[0]);
+  t.innerHTML='<b>Próxima aula:</b> '+n.c[2]+' · '+when}}
+
+const today=new Date().getDay();
+let selDay=today>=1&&today<=6?today:1, selCat='all';
+function renderDays(){$('#days').innerHTML=[1,2,3,4,5,6].map(d=>{const n=SCH[d].filter(c=>selCat==='all'||c[3]===selCat).length;
+ return '<button class="day" role="tab" aria-selected="'+(d===selDay)+'" tabindex="'+(d===selDay?0:-1)+'" data-d="'+d+'"><b>'+DAYS[d]+(d===today?'<span class="hj">HOJE</span>':'')+'</b><small>'+(n?n+(n>1?' aulas':' aula'):'sem aula')+'</small></button>'}).join('')}
+function renderChips(){$('#chips').innerHTML=[['all',['Todas','#fff']]].concat(Object.entries(CAT)).map(([k,v])=>'<button class="chip" aria-pressed="'+(k===selCat)+'" data-c="'+k+'" style="--c:'+v[1]+'">'+(k==='all'?'':'<i></i>')+v[0]+'</button>').join('')}
+function renderSlots(anim){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),isToday=selDay===now.getDay();
+ const list=SCH[selDay].filter(c=>selCat==='all'||c[3]===selCat);let nextFound=false;const el=$('#slots');
+ if(!list.length)el.innerHTML='<div class="empty">Sem aula de '+CAT[selCat][0]+' na '+DAYL[selDay]+'. Veja abaixo os dias que têm.</div>';
+ else el.innerHTML=list.map((c,i)=>{let cls=anim?'':' still',st='';
+  if(isToday){const a=toMin(c[0]),b=toMin(c[1]);if(a<=nm&&nm<b){cls+=' now';st='AGORA'}else if(b<=nm){cls+=' past';st='Encerrada'}else if(!nextFound){nextFound=true;cls+=' nx';st='PRÓXIMA'}}
+  return '<div class="slot'+cls+'" style="--c:'+CAT[c[3]][1]+';--i:'+i+'"><div class="tm"><b>'+c[0]+'</b><small>até '+c[1]+'</small></div><div class="nm"><b>'+c[2]+'</b><span>'+CAT[c[3]][0]+'</span></div>'+(st?'<div class="st">'+st+'</div>':'')+'</div>'}).join('');
+ const w=$('#where');
+ if(selCat==='all')w.textContent='Sábado: Kids + Juvenil às 10h, Saco + Funcional às 11h e Open Mat às 11h30.';
+ else{const ds=[1,2,3,4,5,6].filter(d=>SCH[d].some(c=>c[3]===selCat)).map(d=>DAYL[d]);w.textContent=CAT[selCat][0]+' acontece na '+ds.join(', ')+'.'}}
+function renderAll(){renderDays();renderChips();renderSlots(true)}
+renderNext();renderAll();
+setInterval(()=>{renderNext();renderSlots(false)},30000);
+$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;selDay=+b.dataset.d;renderDays();renderSlots(true)});
+$('#days').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();selDay=Math.min(6,Math.max(1,selDay+(e.key==='ArrowRight'?1:-1)));renderDays();renderSlots(true);const b=$('#days .day[data-d="'+selDay+'"]');if(b)b.focus()});
+function pickCat(cat){selCat=cat;if(cat!=='all'&&!SCH[selDay].some(c=>c[3]===cat)){const d=[1,2,3,4,5,6].find(d=>SCH[d].some(c=>c[3]===cat));if(d)selDay=d}renderAll()}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pickCat(b.dataset.c)});
+$$('.mod .go').forEach(b=>b.addEventListener('click',()=>{pickCat(b.dataset.cat);$('#horarios').scrollIntoView({behavior:RM?'auto':'smooth'})}));
+
+/* como é uma aula: relógio guiado pela rolagem */
+const stepsEl=$('#steps'),steps=$$('.step'),pImgs=$$('#panel img'),segs=$$('#segs i'),aclock=$('#aclock'),aphase=$('#aphase'),ringFg=$('#ringFg'),clockBox=$('#clockBox');
+let aIdx=0;
+function aulaTick(){const r=stepsEl.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ const line=innerHeight*.62;let min=0;
+ steps.forEach(s=>{const q=s.getBoundingClientRect();if(q.top<=line){const a=+s.dataset.a,b=+s.dataset.b;min=a+(b-a)*Math.min(1,(line-q.top)/q.height)}});
+ const p=min/60;
+ const mm=Math.floor(min),ss=Math.floor((min-mm)*60);aclock.textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+ ringFg.style.strokeDashoffset=(264*(1-p)).toFixed(1);
+ steps.forEach((s,i)=>{const a=+s.dataset.a,b=+s.dataset.b;segs[i].style.setProperty('--f',Math.max(0,Math.min(1,(min-a)/(b-a))).toFixed(3))});
+ let idx=0;steps.forEach((s,i)=>{if(min>=+s.dataset.a)idx=i});
+ if(idx!==aIdx){aIdx=idx;steps.forEach((s,i)=>s.classList.toggle('on',i===idx));pImgs.forEach((im,i)=>im.classList.toggle('on',i===idx));aphase.textContent=$('h3',steps[idx]).textContent;if(!RM)restart(clockBox,'pulse')}}
+addEventListener('scroll',()=>requestAnimationFrame(aulaTick),{passive:true});addEventListener('resize',aulaTick);aulaTick();
+}
+</script>
+</body>
+</html>
