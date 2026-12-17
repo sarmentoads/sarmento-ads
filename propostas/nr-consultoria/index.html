@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NR Consultoria Empresarial | Contabilidade para MEI e empresas do Simples</title>
+<meta name="description" content="NR Consultoria Empresarial: contabilidade para MEI e empresas do Simples Nacional. Regularização, gestão e tributação com a Natasha Rodrigues. Organize sua empresa para crescer com lucro.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c2f2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proposta de site: NR Consultoria Empresarial">
+<meta property="og:description" content="Contabilidade para empresas do Simples. Organizamos sua empresa para crescer com lucro.">
+<!-- Proposta: trocar pelo domínio da cliente depois da compra -->
+<meta property="og:image" content="https://sarmentoads.com.br/propostas/nr-consultoria/assets/natasha-notebook.webp">
+<meta property="og:url" content="https://sarmentoads.com.br/propostas/nr-consultoria/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2f2c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23f4efe7'%3ENR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --t9:#0c2f2c;--t8:#103d39;--t7:#165249;--t6:#1d6a5f;
+  --paper:#f7f3ec;--cream:#efe7da;--sand:#d8bd9b;
+  --ink:#122523;--mut:#4d5c59;--mutl:#b9cdc8;
+  --cop:#9c5f32;--copl:#c98b5a;--red:#a4372b;
+  --line:rgba(18,37,35,.14);--linel:rgba(244,239,231,.16);
+  --e1:cubic-bezier(.22,.8,.24,1);--e2:cubic-bezier(.65,0,.35,1);
+  --serif:"DM Serif Display",Georgia,serif;--sans:Manrope,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
+body{overflow-x:hidden;overflow-x:clip;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;animation:pagein .9s var(--e1) both}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--copl);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--t9);color:var(--paper);padding:10px 16px;border-radius:8px;z-index:100;transition:top .3s var(--e1)}
+.skip:focus{top:12px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.kick{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cop);display:inline-flex;align-items:center;gap:10px}
+.kick::before{content:"";width:26px;height:1px;background:currentColor}
+.dark .kick{color:var(--copl)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,58px)}
+h2 em,h1 em{font-style:italic;color:var(--cop)}
+.dark h2 em,.dark h1 em{color:var(--copl)}
+.lede{font-size:clamp(17px,1.4vw,19px);color:var(--mut);max-width:54ch}
+.dark{background:var(--t9);color:var(--paper)}
+.dark .lede{color:var(--mutl)}
+
+/* ambiente: papel de livro-razão */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--paper)}
+.ambient::before{content:"";position:absolute;inset:-40px 0;background:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(22,82,73,.055) 35px 36px);animation:drift 90s linear infinite}
+.ambient::after{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ambient i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(216,189,155,.32),transparent 62%);left:-20vmax;top:10vh;animation:glow 75s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(36px)}}
+@keyframes glow{to{transform:translate(60vw,40vh)}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;border:0;cursor:pointer;transition:transform .35s var(--e1),background-color .35s var(--e1),box-shadow .35s var(--e1)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-cop{background:var(--cop);color:#fbf7f1;box-shadow:0 10px 28px -12px rgba(156,95,50,.8)}
+.btn-cop:hover{transform:translateY(-2px);background:#8a522a}
+.btn-ghost{color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(244,239,231,.45)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--paper);transform:translateY(-2px)}
+.btn-teal{background:var(--t8);color:var(--paper)}
+.btn-teal:hover{background:var(--t7);transform:translateY(-2px)}
+@media (pointer:coarse){.btn,.navlinks a,.faq summary{min-height:44px}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .5s var(--e1),box-shadow .5s var(--e1),transform .5s var(--e1)}
+.nav.solid{background:rgba(12,47,44,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linel)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper)}
+.logo .mark{display:flex;align-items:flex-end;font-family:var(--serif);font-size:31px;line-height:1;letter-spacing:-.04em}
+.logo .mark svg{width:20px;height:28px;margin-left:-3px;margin-bottom:1px;color:var(--copl)}
+.logo .name{font:600 10.5px/1.25 var(--sans);letter-spacing:.2em;text-transform:uppercase;border-left:1px solid var(--linel);padding-left:12px}
+.logo .name span{display:block;color:var(--copl)}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a{font-size:14.5px;font-weight:600;text-decoration:none;color:rgba(244,239,231,.82);transition:color .3s var(--e1);display:inline-flex;align-items:center}
+.navlinks a:hover{color:var(--paper)}
+.navlinks .btn{padding:11px 18px;font-size:14px;color:#fbf7f1}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--paper)}
+.burger span{display:block;width:22px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .4s var(--e1),opacity .3s}
+.nav.open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media (max-width:900px){
+  .burger{display:block}
+  .navlinks{position:fixed;inset:76px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:var(--t9);padding:8px 20px 24px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .4s var(--e1),transform .4s var(--e1)}
+  .navlinks a{padding:14px 0;border-bottom:1px solid var(--linel);font-size:16px}
+  .navlinks .btn{margin-top:16px;border:0;padding:15px}
+  .nav.open .navlinks{opacity:1;transform:none;pointer-events:auto}
+  .nav.open{background:var(--t9)}
+}
+
+/* hero */
+.hero{position:relative;padding:150px 0 90px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 78% 40%,rgba(29,106,95,.55),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(201,139,90,.12),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.4vw,76px);margin:22px 0 24px}
+.hero h1 .ln{display:block;overflow:hidden;padding:.06em 0 .12em;margin:-.06em 0 -.12em}
+.hero h1 .ln>span{display:block}
+.hero .lede{max-width:50ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.pillars{display:flex;gap:14px;align-items:baseline;margin-top:40px;font:500 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mutl);flex-wrap:wrap}
+.pillars b{color:var(--copl);font-weight:500}
+.portrait{position:relative;justify-self:center;width:min(470px,100%)}
+.arch{position:relative;aspect-ratio:4/5;border-radius:240px 240px 26px 26px;overflow:hidden;background:#d9dcdc;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:38% 0}
+.ring{position:absolute;inset:-22px -22px auto;aspect-ratio:1;border:1px solid rgba(201,139,90,.55);border-radius:50%;pointer-events:none}
+.ring::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--copl);top:50%;left:-5px;box-shadow:0 0 14px var(--copl)}
+.live .ring{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;background:rgba(247,243,236,.96);color:var(--ink);border-radius:16px;padding:12px 15px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);font-size:13.5px;line-height:1.35;display:flex;gap:11px;align-items:center}
+.chip small{display:block;font:500 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.chip .ok{width:30px;height:30px;border-radius:50%;background:var(--t7);color:var(--paper);display:grid;place-items:center;flex:none}
+.chip .ok svg{width:15px;height:15px}
+.chip-a{left:-38px;top:32%}
+.chip-b{right:-26px;bottom:13%;flex-direction:column;align-items:flex-start;gap:8px;width:178px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:42px;width:100%}
+.bars i{flex:1;border-radius:3px 3px 0 0;background:var(--t6);transform-origin:bottom}
+.bars i:last-child{background:var(--cop)}
+.live .bars i{animation:bar 4.8s var(--e2) infinite alternate}
+.bars i:nth-child(2){animation-delay:-1.1s}.bars i:nth-child(3){animation-delay:-2.3s}.bars i:nth-child(4){animation-delay:-3.4s}.bars i:nth-child(5){animation-delay:-.6s}
+@keyframes bar{from{transform:scaleY(.82)}to{transform:scaleY(1)}}
+.chip-b b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--t7)}
+
+/* entradas */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--e1),transform .9s var(--e1);transition-delay:calc(var(--d,0) * 110ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.done{transition-delay:0s}
+.js .hero h1 .ln>span{transform:translateY(105%);transition:transform 1.1s var(--e1);transition-delay:calc(var(--d,0) * 120ms + 150ms)}
+.js .hero.in h1 .ln>span{transform:none}
+.js .portrait{opacity:0;transform:scale(.96) translateY(20px);transition:opacity 1.2s var(--e1) .3s,transform 1.2s var(--e1) .3s}
+.js .hero.in .portrait{opacity:1;transform:none}
+.js .chip{opacity:0;transform:translateY(14px);transition:opacity .8s var(--e1),transform .8s var(--e1)}
+.js .hero.in .chip-a{opacity:1;transform:none;transition-delay:1s}
+.js .hero.in .chip-b{opacity:1;transform:none;transition-delay:1.25s}
+
+/* faixa */
+.strip{background:var(--t8);color:var(--paper);border-block:1px solid var(--linel);overflow:hidden;padding:20px 0}
+.strip .track{display:flex;width:max-content;gap:0}
+.live .strip .track{animation:marq 46s linear infinite}
+.strip span{font-family:var(--serif);font-size:clamp(24px,3vw,34px);white-space:nowrap;padding:0 26px;display:flex;align-items:center;gap:52px}
+.strip span::after{content:"✦";font-size:.5em;color:var(--copl)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* dores: livro-razão */
+.dores{padding:120px 0 110px}
+.dores .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.dores .head{position:sticky;top:120px}
+.dores h2{margin:18px 0 22px}
+.ledger{background:rgba(251,248,243,.92);border:1px solid var(--line);border-radius:22px;padding:10px 0 0;box-shadow:0 30px 60px -45px rgba(12,47,44,.5);position:relative;overflow:hidden}
+.ledger::before{content:"";position:absolute;left:64px;top:0;bottom:0;width:1px;background:rgba(164,55,43,.35)}
+.lhead{display:flex;justify-content:space-between;padding:10px 26px 12px 84px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line)}
+.lrow{display:grid;grid-template-columns:64px 1fr 46px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:19px 0;cursor:pointer;transition:background-color .35s var(--e1)}
+.lrow:hover{background:rgba(216,189,155,.16)}
+.lrow .n{font:500 12px/1 var(--mono);color:var(--mut);text-align:center}
+.lrow .t{padding:0 12px 0 20px;font-size:16.5px;font-weight:500}
+.lrow .box{width:24px;height:24px;border-radius:7px;border:1.5px solid rgba(18,37,35,.4);display:grid;place-items:center;transition:background-color .35s var(--e1),border-color .35s var(--e1)}
+.lrow .box svg{width:14px;height:14px;color:var(--paper);opacity:0;transform:scale(.5);transition:opacity .3s var(--e1),transform .4s var(--e1)}
+.lrow[aria-pressed="true"] .box{background:var(--red);border-color:var(--red)}
+.lrow[aria-pressed="true"] .box svg{opacity:1;transform:none}
+.lrow[aria-pressed="true"] .t{color:var(--red)}
+.lfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 26px 22px 84px;flex-wrap:wrap}
+.lfoot p{font-size:15px;color:var(--mut)}
+.lfoot strong{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--ink)}
+
+/* separar PF e PJ */
+.sep{padding:120px 0;position:relative;overflow:hidden}
+.sep .top{text-align:center;max-width:760px;margin:0 auto 54px}
+.sep .top h2{margin:18px 0 18px}
+.sep .top .lede{margin-inline:auto}
+.board{background:var(--t8);border:1px solid var(--linel);border-radius:26px;padding:28px;max-width:980px;margin-inline:auto}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--linel);margin-bottom:18px}
+.bhead h3{font-size:24px}
+.bhead .sum{font:500 13px/1.3 var(--mono);letter-spacing:.06em;color:var(--mutl)}
+.bhead .sum b{color:var(--paper);font-weight:500}
+.mix{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols{display:none;grid-template-columns:1fr 1fr;gap:22px}
+.board.split .mix{display:none}
+.board.split .cols{display:grid}
+.col h4{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;color:var(--mutl)}
+.col h4 b{font-weight:500;color:var(--paper)}
+.col .list{display:grid;gap:10px}
+.col-pj h4 b{color:var(--copl)}
+.tx{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-radius:12px;background:rgba(244,239,231,.06);border:1px solid var(--linel);font-size:15px}
+.tx .v{font:500 14px/1 var(--mono);white-space:nowrap}
+.tx .v.pos{color:#9fd8c4}
+.tx .tag{margin-right:auto;display:inline-block;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border-radius:5px;margin-left:8px;vertical-align:2px;opacity:0;transition:opacity .5s var(--e1)}
+.board.split .tx .tag{opacity:1}
+.tx[data-s="pf"] .tag{background:rgba(185,205,200,.18);color:var(--mutl)}
+.tx[data-s="pj"] .tag{background:rgba(201,139,90,.2);color:var(--copl)}
+.tx.flip{transition:transform .95s var(--e1);transition-delay:calc(var(--i,0) * 55ms)}
+.holdrow{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+.hold{position:relative;display:inline-flex;align-items:center;gap:14px;background:var(--paper);color:var(--t9);border:0;border-radius:999px;padding:10px 26px 10px 10px;font-weight:700;font-size:16px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .35s var(--e1)}
+.hold:active{transform:scale(.98)}
+.hold .rg{width:48px;height:48px;flex:none}
+.hold .rg circle{fill:none;stroke-width:3}
+.hold .rg .bg{stroke:rgba(12,47,44,.15)}
+.hold .rg .fg{stroke:var(--cop);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.hold .ic{position:absolute;left:10px;width:48px;height:48px;display:grid;place-items:center;color:var(--t9)}
+.hold .ic svg{width:18px;height:18px}
+.holdhint{font-size:14px;color:var(--mutl)}
+.reset{background:none;border:0;color:var(--mutl);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:14.5px;display:none}
+.board.split~.holdrow .hold,.board.split~.holdrow .holdhint{display:none}
+.board.split~.holdrow .reset{display:inline-block}
+.verdict{max-width:980px;margin:26px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.verdict>div{border-radius:20px;padding:24px 26px;border:1px solid var(--linel)}
+.verdict .before{background:rgba(244,239,231,.04)}
+.verdict .after{background:var(--paper);color:var(--ink)}
+.verdict small{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mutl)}
+.verdict .after small{color:var(--mut)}
+.verdict strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1.1;margin:10px 0 6px}
+.verdict .after strong{color:var(--t7)}
+.verdict p{font-size:15px;color:var(--mutl)}
+.verdict .after p{color:var(--mut)}
+.verdict .after{opacity:.35;transition:opacity .8s var(--e1),transform .8s var(--e1)}
+.verdict .after strong{transition:color .6s}
+.sep.solved .verdict .after{opacity:1;transform:translateY(-4px)}
+
+/* serviços */
+.serv{padding:120px 0}
+.serv .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:50px}
+.serv .head h2{margin-top:16px;max-width:15ch}
+.serv .head .lede{max-width:44ch}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;background:rgba(251,248,243,.94);border:1px solid var(--line);border-radius:24px;padding:34px 30px 32px;overflow:hidden;transition:transform .5s var(--e1),box-shadow .5s var(--e1)}
+.card:hover{transform:translateY(-5px);box-shadow:0 30px 50px -36px rgba(12,47,44,.55)}
+.card .num{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cop)}
+.card .ico{width:58px;height:58px;border-radius:16px;background:var(--t9);color:var(--copl);display:grid;place-items:center;margin:26px 0 22px}
+.card .ico svg{width:28px;height:28px}
+.card h3{font-size:31px;margin-bottom:12px}
+.card p{color:var(--mut);font-size:15.5px}
+.card ul{list-style:none;margin-top:20px;display:grid;gap:9px;border-top:1px solid var(--line);padding-top:18px}
+.card li{font-size:14.5px;font-weight:600;display:flex;gap:10px;align-items:baseline}
+.card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--t6);flex:none;transform:translateY(-2px)}
+.card-mei{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;background:var(--t9);color:var(--paper);border-color:transparent}
+.card-mei h3{font-size:34px}
+.card-mei p{color:var(--mutl);max-width:60ch}
+.card-mei .num{color:var(--copl)}
+
+/* termômetro MEI */
+.mei{padding:110px 0 120px}
+.mei .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.mei h2{margin:18px 0 20px}
+.thermo{background:var(--t8);border-radius:26px;padding:34px;border:1px solid var(--linel)}
+.thermo label{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mutl);display:block}
+.tval{display:flex;align-items:baseline;gap:12px;margin:12px 0 20px;flex-wrap:wrap}
+.tval output{font-family:var(--serif);font-size:clamp(42px,5vw,60px);line-height:1}
+.tval span{color:var(--mutl);font-size:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--copl) var(--p,40%),rgba(244,239,231,.18) var(--p,40%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:rgba(244,239,231,.18)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--copl)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--paper);border:5px solid var(--cop);margin-top:-10px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--paper);border:5px solid var(--cop)}
+.gauge{position:relative;margin:30px 0 14px;height:14px;border-radius:14px;background:rgba(244,239,231,.12);overflow:visible}
+.gauge .fill{position:absolute;inset:0 auto 0 0;width:100%;border-radius:14px;background:linear-gradient(90deg,#5fb39a,#d9b25f 70%,#d46a4f);transform-origin:left;transform:scaleX(.3);transition:transform .5s var(--e1)}
+.gauge .mk{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--paper)}
+.gauge .mk span{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--mutl)}
+.gauge .mk.m2{background:rgba(244,239,231,.45)}
+.tstat{margin-top:46px;padding:20px 22px;border-radius:16px;background:rgba(244,239,231,.07);border-left:3px solid #5fb39a;transition:border-color .5s var(--e1)}
+.tstat b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:4px}
+.tstat p{color:var(--mutl);font-size:15px}
+.tstat[data-k="warn"]{border-color:#d9b25f}
+.tstat[data-k="over"]{border-color:#e08a5a}
+.tstat[data-k="out"]{border-color:#d46a4f}
+.tnote{margin-top:16px;font-size:12.5px;color:var(--mutl);opacity:.85}
+.mei .side p+p{margin-top:14px}
+
+/* sobre */
+.about{padding:130px 0 120px}
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:center}
+.ph{position:relative;max-width:400px}
+.ph .frame{border-radius:200px 200px 24px 24px;overflow:hidden;background:var(--cream);aspect-ratio:322/520;box-shadow:0 40px 70px -45px rgba(12,47,44,.6)}
+.ph .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.ph .sig{position:absolute;right:-30px;bottom:34px;background:var(--t9);color:var(--paper);padding:16px 20px;border-radius:16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.ph .sig b{font-family:var(--serif);font-weight:400;font-size:22px;display:block;line-height:1.1}
+.ph .sig span{font:500 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--copl)}
+.about h2{margin:18px 0 24px}
+.about .txt p{color:var(--mut);max-width:58ch}
+.about .txt p+p{margin-top:16px}
+blockquote{margin:34px 0 30px;padding:6px 0 6px 26px;border-left:2px solid var(--cop);font-family:var(--serif);font-size:clamp(22px,2.3vw,28px);line-height:1.3;max-width:30ch}
+.vals{display:flex;flex-wrap:wrap;gap:10px}
+.vals span{border:1px solid var(--line);background:rgba(251,248,243,.9);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600}
+
+/* app */
+.app{padding:120px 0;overflow:hidden}
+.app .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.app h2{margin:18px 0 22px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.feat{border-top:1px solid var(--linel);padding-top:18px}
+.feat b{display:block;font-size:16px;margin-bottom:5px}
+.feat p{font-size:14.5px;color:var(--mutl)}
+.phone{justify-self:center;width:290px;aspect-ratio:9/18.5;border-radius:44px;background:#071c1a;padding:12px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8),inset 0 0 0 1.5px rgba(244,239,231,.18);position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:84px;height:22px;border-radius:20px;background:#071c1a;transform:translateX(-50%);z-index:2}
+.screen{height:100%;border-radius:34px;background:var(--paper);color:var(--ink);overflow:hidden;padding:56px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.screen .sh{display:flex;justify-content:space-between;align-items:center}
+.screen .sh b{font-family:var(--serif);font-weight:400;font-size:22px}
+.screen .sh i{width:34px;height:34px;border-radius:50%;background:var(--t9);color:var(--paper);font:normal 12px/34px var(--serif);text-align:center}
+.screen .hi{font-size:13px;color:var(--mut)}
+.bal{background:var(--t9);color:var(--paper);border-radius:18px;padding:16px}
+.bal small{font:500 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mutl)}
+.bal b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;margin-top:6px}
+.bal .ok{font-size:11.5px;color:#9fd8c4}
+.notes{display:grid;gap:9px}
+.note{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-size:12px;line-height:1.35}
+.note i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;font-style:normal;font-size:14px}
+.note:nth-child(1) i{background:rgba(201,139,90,.2)}
+.note:nth-child(2) i{background:rgba(29,106,95,.15)}
+.note:nth-child(3) i{background:rgba(164,55,43,.13)}
+.note small{display:block;color:var(--mut);font-size:10.5px}
+.live .note{animation:notify 9s var(--e1) infinite}
+.note:nth-child(2){animation-delay:-3s!important}.note:nth-child(3){animation-delay:-6s!important}
+@keyframes notify{0%,100%{transform:none;box-shadow:none}6%{transform:translateX(-4px) scale(1.02);box-shadow:0 10px 20px -12px rgba(12,47,44,.5)}14%{transform:none;box-shadow:none}}
+
+/* passos */
+.steps{padding:120px 0}
+.steps .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.steps .head{position:sticky;top:120px;align-self:start}
+.steps h2{margin:18px 0 22px}
+.tl{position:relative;padding-left:56px}
+.tl .rail{position:absolute;left:19px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl .rail i{position:absolute;inset:0;background:var(--cop);transform-origin:top;transform:scaleY(var(--prog,0))}
+.step{position:relative;padding:4px 0 46px}
+.step:last-child{padding-bottom:0}
+.step .dot{position:absolute;left:-56px;top:0;width:40px;height:40px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);display:grid;place-items:center;font:500 13px/1 var(--mono);color:var(--mut);transition:background-color .5s var(--e1),color .5s var(--e1),border-color .5s var(--e1)}
+.step.on .dot{background:var(--t9);color:var(--paper);border-color:var(--t9)}
+.step h3{font-size:30px;margin-bottom:8px}
+.step p{color:var(--mut);max-width:52ch}
+
+/* faq */
+.faq{padding:110px 0 120px;border-top:1px solid var(--line)}
+.faq .wrap{display:grid;grid-template-columns:1fr;gap:46px;max-width:880px}
+.faq .wrap>div:first-child{text-align:center}.faq .wrap>div:first-child .lede{margin-inline:auto}
+.faq h2{margin:18px 0 20px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-family:var(--serif);font-size:clamp(21px,2vw,25px);line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);flex:none;position:relative;transition:transform .45s var(--e1),background-color .45s var(--e1)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--cream)}
+.faq .ans{padding:0 50px 26px 0;color:var(--mut);animation:ans .6s var(--e1)}
+@keyframes ans{from{opacity:0;transform:translateY(-6px)}}
+
+/* cta */
+.cta{padding:120px 0;position:relative;overflow:hidden;isolation:isolate}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 70% at 85% 20%,rgba(29,106,95,.6),transparent 70%)}
+.cta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.cta h2{font-size:clamp(38px,5.2vw,66px);margin:18px 0 22px}
+.form{background:var(--paper);color:var(--ink);border-radius:26px;padding:34px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.form h3{font-size:28px;margin-bottom:6px}
+.form>p{color:var(--mut);font-size:15px;margin-bottom:22px}
+.field{display:grid;gap:7px;margin-bottom:16px}
+.field label{font-size:13.5px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid rgba(18,37,35,.28);background:#fffdf9;border-radius:12px;padding:13px 14px;font-size:16px;transition:border-color .3s var(--e1),box-shadow .3s var(--e1)}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cop);box-shadow:0 0 0 4px rgba(156,95,50,.14)}
+.form .btn{width:100%;margin-top:6px}
+.form .fine{font-size:12.5px;color:var(--mut);margin-top:12px;text-align:center}
+.okmsg{display:none;text-align:center;padding:30px 6px}
+.okmsg .ok{width:62px;height:62px;border-radius:50%;background:var(--t7);color:var(--paper);display:grid;place-items:center;margin:0 auto 18px}
+.okmsg .ok svg{width:28px;height:28px}
+.okmsg h3{font-size:30px;margin-bottom:10px}
+.okmsg p{color:var(--mut)}
+.okmsg a{display:inline-flex;margin-top:20px}
+.form.sent form{display:none}
+.form.sent .okmsg{display:block;animation:ans .7s var(--e1)}
+.contact{display:grid;gap:14px;margin-top:34px}
+.contact a{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:600;width:fit-content}
+.contact a i{width:44px;height:44px;border-radius:50%;border:1px solid var(--linel);display:grid;place-items:center;font-style:normal;transition:background-color .35s var(--e1)}
+.contact a:hover i{background:rgba(244,239,231,.1)}
+.contact svg{width:19px;height:19px}
+.contact small{display:block;font-weight:500;color:var(--mutl);font-size:13px}
+
+/* rodapé */
+footer{background:#08221f;color:var(--mutl);padding:56px 0 96px;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+footer .logo{margin-bottom:14px}
+footer p{max-width:42ch}
+footer nav{display:flex;gap:26px;flex-wrap:wrap}
+footer nav a{text-decoration:none;color:var(--paper);font-weight:600}
+footer .legal{width:100%;border-top:1px solid var(--linel);padding-top:24px;margin-top:20px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* whatsapp flutuante */
+.wafab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#1f9d5c;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transform:translateY(90px);transition:transform .6s var(--e1)}
+.wafab.show{transform:none}
+.wafab svg{width:28px;height:28px}
+.wafab::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(31,157,92,.5)}
+.live .wafab::before{animation:ping 4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,157,92,.45)}60%,100%{box-shadow:0 0 0 16px rgba(31,157,92,0)}}
+
+.proposta{position:fixed;left:16px;bottom:20px;z-index:45;max-width:calc(100% - 110px);display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(247,243,236,.95);color:var(--ink);font-size:12.5px;line-height:1.3;text-decoration:none;box-shadow:0 12px 30px -12px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+.proposta b{color:var(--cop)}
+.proposta i{width:8px;height:8px;border-radius:50%;background:var(--cop);flex:none}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+
+/* responsivo */
+@media (max-width:980px){
+  .hero{padding:120px 0 80px}
+  .hero .wrap,.dores .wrap,.mei .wrap,.about .wrap,.app .wrap,.steps .wrap,.faq .wrap,.cta .wrap{grid-template-columns:1fr;gap:50px}
+  .dores .head,.steps .head{position:static}
+  .portrait{width:min(400px,86%)}
+  .grid3{grid-template-columns:1fr}
+  .card-mei{grid-template-columns:1fr}
+  .ph{margin-inline:auto}
+  .about .wrap{gap:60px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{width:min(1180px,100% - 32px)}
+  .chip-a{left:-12px;top:auto;bottom:30%}
+  .chip-b{right:-10px;bottom:-14px;width:156px}
+  .ring{inset:-12px -12px auto}
+  .mix,.cols,.verdict{grid-template-columns:1fr}
+  .cols{gap:18px}
+  .board{padding:18px}
+  .tx{font-size:14px;padding:12px 13px}
+  .ledger::before{left:44px}
+  .lrow{grid-template-columns:44px 1fr 44px}
+  .lhead,.lfoot{padding-left:58px;padding-right:18px}
+  .lrow .t{padding-left:14px;font-size:15.5px}
+  .feats{grid-template-columns:1fr}
+  .thermo,.form{padding:24px 20px}
+  .ph .sig{right:-6px}
+  .tl{padding-left:50px}.step .dot{left:-50px;width:36px;height:36px}.tl .rail{left:17px}
+  .faq .ans{padding-right:0}
+  .logo .name{display:none}
+  .dores,.sep,.serv,.mei,.about,.app,.steps,.faq,.cta{padding-block:88px}
+}
+@media (max-height:560px){.chip{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .js .rv,.js .portrait,.js .chip,.js .hero h1 .ln>span{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="ambient" aria-hidden="true"><i></i></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cad" viewBox="0 0 40 56"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 9v45"/><path d="M13 19c10 2 13 6 7 10s-11 8-3 12 9 5 4 9"/><path d="M27 19c-10 2-13 6-7 10s11 8 3 12-9 5-4 9" opacity=".75"/></g><circle cx="20" cy="5.5" r="3" fill="currentColor"/><path fill="currentColor" d="M19 13c-4-5-11-7-18-6 3 2 6 3 9 3-2 1-5 1-7 1 3 2 8 3 11 2-1 1-4 2-6 2 4 1 8 1 11-2z"/><path fill="currentColor" d="M21 13c4-5 11-7 18-6-3 2-6 3-9 3 2 1 5 1 7 1-3 2-8 3-11 2 1 1 4 2 6 2-4 1-8 1-11-2z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="NR Consultoria Empresarial, início">
+      <span class="mark">NR<svg aria-hidden="true"><use href="#cad"/></svg></span>
+      <span class="name">Consultoria<span>Empresarial</span></span>
+    </a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="navlinks" id="menu" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#mei">MEI</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#como">Como funciona</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn btn-cop wa" href="https://wa.me/message/RYL6OATULYAYH1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Falar com a especialista</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero dark" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="kick">Contabilidade para MEI e Simples Nacional</span>
+      <h1><span class="ln"><span style="--d:0">Sua empresa</span></span><span class="ln"><span style="--d:1">organizada para</span></span><span class="ln"><span style="--d:2">crescer com <em>lucro.</em></span></span></h1>
+      <p class="lede rv" style="--d:4">Eu sou a Natasha Rodrigues. Cuido da contabilidade, dos impostos e da gestão da sua empresa, para você saber quanto ganha de verdade e nunca mais levar susto da Receita.</p>
+      <div class="ctas rv" style="--d:5">
+        <a class="btn btn-cop wa" href="https://wa.me/message/RYL6OATULYAYH1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Falar com a Natasha</a>
+        <a class="btn btn-ghost" href="#como">Ver como funciona</a>
+      </div>
+      <div class="pillars rv" style="--d:6"><span>Regularização</span><b>•</b><span>Gestão</span><b>•</b><span>Tributação</span></div>
+    </div>
+    <div class="portrait">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="arch"><img src="assets/natasha-notebook.webp" width="800" height="780" alt="Natasha Rodrigues, da NR Consultoria Empresarial, sorrindo com um notebook nas mãos" fetchpriority="high"></div>
+      <div class="chip chip-a" aria-hidden="true"><span class="ok"><svg><use href="#check"/></svg></span><span><small>Guia DAS</small>Paga e em dia</span></div>
+      <div class="chip chip-b" aria-hidden="true"><small>Lucro do mês</small><div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:70%"></i><i style="height:100%"></i></div><b>Crescendo</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="track">
+    <span>Regularização</span><span>Gestão</span><span>Tributação</span><span>MEI</span><span>Simples Nacional</span><span>Pró-labore</span><span>Abertura de empresa</span>
+    <span>Regularização</span><span>Gestão</span><span>Tributação</span><span>MEI</span><span>Simples Nacional</span><span>Pró-labore</span><span>Abertura de empresa</span>
+  </div>
+</div>
+
+<section class="dores" aria-labelledby="dores-t">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">O livro-caixa da verdade</span>
+      <h2 id="dores-t">Quantas dessas linhas são <em>suas?</em></h2>
+      <p class="lede">Marque o que acontece na sua empresa hoje. Nada disso é falta de esforço. É falta de organização, e organização tem jeito.</p>
+    </div>
+    <div class="ledger rv" style="--d:1">
+      <div class="lhead"><span>Lançamento</span><span>É meu caso</span></div>
+      <button class="lrow" aria-pressed="false"><span class="n">01</span><span class="t">Pago conta de casa com o dinheiro da empresa.</span><span class="box"><svg><use href="#check"/></svg></span></button>
+      <button class="lrow" aria-pressed="false"><span class="n">02</span><span class="t">Fecho o mês sem saber se tive lucro.</span><span class="box"><svg><use href="#check"/></svg></span></button>
+      <button class="lrow" aria-pressed="false"><span class="n">03</span><span class="t">Tenho medo de estourar o limite do MEI.</span><span class="box"><svg><use href="#check"/></svg></span></button>
+      <button class="lrow" aria-pressed="false"><span class="n">04</span><span class="t">Sinto que pago imposto demais.</span><span class="box"><svg><use href="#check"/></svg></span></button>
+      <button class="lrow" aria-pressed="false"><span class="n">05</span><span class="t">Chegou aviso da Receita e eu não entendi nada.</span><span class="box"><svg><use href="#check"/></svg></span></button>
+      <button class="lrow" aria-pressed="false"><span class="n">06</span><span class="t">Meu contador só aparece para mandar boleto.</span><span class="box"><svg><use href="#check"/></svg></span></button>
+      <div class="lfoot" aria-live="polite"><p id="lsum">Toque nas linhas que combinam com você.</p><a class="btn btn-teal wa" href="https://wa.me/message/RYL6OATULYAYH1" target="_blank" rel="noopener">Resolver isso</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sep dark" id="separar" aria-labelledby="sep-t">
+  <div class="wrap">
+    <div class="top rv">
+      <span class="kick">Teste de 2 segundos</span>
+      <h2 id="sep-t">Casa e empresa na <em>mesma conta?</em></h2>
+      <p class="lede">Quando tudo sai do mesmo lugar, o lucro some no meio do extrato. Segure o botão e veja o que aparece quando a gente separa pessoa física de pessoa jurídica.</p>
+    </div>
+    <div class="board rv" style="--d:1" id="board">
+      <div class="bhead"><h3 id="bt">Extrato do mês, tudo misturado</h3><span class="sum" id="bs">Sobrou na conta: <b>R$ 628</b></span></div>
+      <div class="mix" id="mix">
+        <div class="tx" data-s="pj" data-v="3200">Venda para cliente<span class="tag">PJ</span><span class="v pos">+ R$ 3.200</span></div>
+        <div class="tx" data-s="pf" data-v="-640">Mercado do mês<span class="tag">PF</span><span class="v">− R$ 640</span></div>
+        <div class="tx" data-s="pj" data-v="-980">Fornecedor<span class="tag">PJ</span><span class="v">− R$ 980</span></div>
+        <div class="tx" data-s="pf" data-v="-850">Escola das crianças<span class="tag">PF</span><span class="v">− R$ 850</span></div>
+        <div class="tx" data-s="pj" data-v="1450">Pix de cliente<span class="tag">PJ</span><span class="v pos">+ R$ 1.450</span></div>
+        <div class="tx" data-s="pf" data-v="-40">Streaming<span class="tag">PF</span><span class="v">− R$ 40</span></div>
+        <div class="tx" data-s="pj" data-v="-1100">Aluguel da sala<span class="tag">PJ</span><span class="v">− R$ 1.100</span></div>
+        <div class="tx" data-s="pf" data-v="-210">Farmácia<span class="tag">PF</span><span class="v">− R$ 210</span></div>
+        <div class="tx" data-s="pj" data-v="-82">Guia DAS<span class="tag">PJ</span><span class="v">− R$ 82</span></div>
+        <div class="tx" data-s="pf" data-v="-120">Academia<span class="tag">PF</span><span class="v">− R$ 120</span></div>
+      </div>
+      <div class="cols">
+        <div class="col col-pf"><h4>Pessoa física <b id="pft"></b></h4><div class="list" id="pf"></div></div>
+        <div class="col col-pj"><h4>Sua empresa <b id="pjt"></b></h4><div class="list" id="pj"></div></div>
+      </div>
+    </div>
+    <div class="holdrow">
+      <button class="hold" id="hold" type="button"><svg class="rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="bg" cx="24" cy="24" r="21"/><circle class="fg" id="ring" cx="24" cy="24" r="21"/></svg><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 4v16M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></span><span id="holdlbl">Segure para separar</span></button>
+      <span class="holdhint">Segure até o círculo fechar</span>
+      <button class="reset" id="reset" type="button">Misturar de novo</button>
+    </div>
+    <div class="verdict" aria-live="polite">
+      <div class="before rv"><small>Olhando o extrato</small><strong id="antes">R$ 628</strong><p>Parece que a empresa mal se paga.</p></div>
+      <div class="after rv" style="--d:1"><small>Com as contas separadas</small><strong id="lucro">R$ ?</strong><p id="lucrop">Segure o botão para descobrir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="serv" id="servicos" aria-labelledby="serv-t">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="kick">O que eu faço por você</span><h2 id="serv-t">Três frentes. Uma empresa <em>em ordem.</em></h2></div>
+      <p class="lede rv" style="--d:1">Do CNPJ ao lucro no fim do mês. Você recebe tudo explicado em português claro, sem juridiquês.</p>
+    </div>
+    <div class="grid3">
+      <article class="card rv">
+        <span class="num">01</span>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></div>
+        <h3>Regularização</h3>
+        <p>Empresa com pendência, MEI que passou do limite ou CNPJ que ainda nem existe. A gente coloca tudo dentro da lei.</p>
+        <ul><li>Abertura de empresa</li><li>Saída do MEI para ME</li><li>Pendências na Receita</li></ul>
+      </article>
+      <article class="card rv" style="--d:1">
+        <span class="num">02</span>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Gestão</h3>
+        <p>Você passa a enxergar o seu negócio em números simples e decide com segurança, não no chute.</p>
+        <ul><li>Separação de PF e PJ</li><li>Pró-labore definido</li><li>Fluxo de caixa e relatórios</li></ul>
+      </article>
+      <article class="card rv" style="--d:2">
+        <span class="num">03</span>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 7h7M8.5 11h1M12 11h1M15.5 11h0M8.5 15h1M12 15h1M15.5 15v3"/></svg></div>
+        <h3>Tributação</h3>
+        <p>O regime certo e o imposto bem calculado. Você paga o que é devido, nem um real a mais.</p>
+        <ul><li>Simples Nacional</li><li>Escolha do regime</li><li>Planejamento tributário</li></ul>
+      </article>
+      <article class="card card-mei rv">
+        <div>
+          <span class="num">Para quem é MEI</span>
+          <h3 style="margin-top:14px">MEI tranquilo hoje, preparado para crescer amanhã.</h3>
+          <p>Declaração anual, guias em dia e um olho no limite de faturamento. Quando chegar a hora de virar ME, a mudança acontece no momento certo e sem multa.</p>
+        </div>
+        <a class="btn btn-cop" href="#mei">Testar meu faturamento</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="mei dark" id="mei" aria-labelledby="mei-t">
+  <div class="wrap">
+    <div class="side rv">
+      <span class="kick">Termômetro do MEI</span>
+      <h2 id="mei-t">Seu MEI está perto do <em>limite?</em></h2>
+      <p class="lede">Arraste para o quanto a sua empresa fatura por mês, em média. Em um segundo você vê se está tranquila ou se é hora de planejar a mudança.</p>
+      <p class="lede">Passar do limite sem planejamento pode virar imposto cobrado de volta desde janeiro.</p>
+    </div>
+    <div class="thermo rv" style="--d:1">
+      <label for="fat">Faturamento médio por mês</label>
+      <div class="tval"><output id="fato" for="fat">R$ 4.500</output><span id="fata">R$ 54.000 por ano</span></div>
+      <input type="range" id="fat" min="0" max="12000" step="100" value="4500" aria-describedby="tstat">
+      <div class="gauge" aria-hidden="true"><div class="fill" id="gfill"></div><div class="mk" id="mk1"><span>Limite</span></div><div class="mk m2" id="mk2"><span>+20%</span></div></div>
+      <div class="tstat" id="tstat" data-k="ok" aria-live="polite"><b id="tst">Tranquila.</b><p id="tsp">Você está dentro do limite do MEI.</p></div>
+      <p class="tnote">Simulação educativa com o limite de R$ 81 mil por ano. Cada caso tem detalhes, então confirme o seu com a gente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre" aria-labelledby="sobre-t">
+  <div class="wrap">
+    <div class="ph rv">
+      <div class="frame"><img src="assets/natasha-retrato.webp" width="644" height="1120" alt="Retrato da Natasha Rodrigues de camisa branca, segurando o celular" loading="lazy"></div>
+      <div class="sig"><b>Natasha Rodrigues</b><span>Gestão empresarial e contábil</span></div>
+    </div>
+    <div class="txt">
+      <div class="rv"><span class="kick">Quem cuida da sua empresa</span>
+      <h2 id="sobre-t">Prazer, <em>Natasha.</em></h2></div>
+      <p class="rv" style="--d:1">Estou à frente da NR Consultoria Empresarial, com foco em contabilidade e gestão para empresas do Simples e MEI. Meu trabalho é traduzir a contabilidade para a língua de quem empreende.</p>
+      <p class="rv" style="--d:2">Aqui você não é mais um CNPJ na pilha. Você sabe quem cuida das suas contas, entende o que está pagando e tem com quem falar quando bate a dúvida.</p>
+      <blockquote class="rv" style="--d:3">Quem não desiste, cresce. E quem aprende a gerir o negócio com estratégia, cresce de forma sustentável.</blockquote>
+      <div class="vals rv" style="--d:4"><span>Atendimento próximo</span><span>Linguagem simples</span><span>Prazos em dia</span><span>Foco em lucro</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="app dark" aria-labelledby="app-t">
+  <div class="wrap">
+    <div>
+      <div class="rv"><span class="kick">Aplicativo NR</span>
+      <h2 id="app-t">Sua contabilidade <em>no bolso.</em></h2>
+      <p class="lede">Clientes da NR acompanham tudo pelo aplicativo. Nada de procurar guia em e-mail perdido ou esperar retorno.</p></div>
+      <div class="feats">
+        <div class="feat rv" style="--d:1"><b>Informações em tempo real</b><p>Guias, documentos e situação da empresa num lugar só.</p></div>
+        <div class="feat rv" style="--d:2"><b>Alertas e lembretes</b><p>Aviso antes do vencimento, para nada passar.</p></div>
+        <div class="feat rv" style="--d:3"><b>Envio de documentos</b><p>Mande e receba arquivos direto pelo celular.</p></div>
+        <div class="feat rv" style="--d:4"><b>Atendimento direto</b><p>Fale com a equipe sem fila e sem complicação.</p></div>
+      </div>
+    </div>
+    <div class="phone rv" style="--d:2" aria-hidden="true">
+      <div class="screen">
+        <div class="sh"><b>Olá, Ana</b><i>NR</i></div>
+        <p class="hi">Tudo certo com a sua empresa.</p>
+        <div class="bal"><small>Situação fiscal</small><b>Regular</b><span class="ok">✓ Nenhuma pendência</span></div>
+        <div class="notes">
+          <div class="note"><i>📄</i><span>Guia DAS de dezembro disponível<small>Vence dia 20</small></span></div>
+          <div class="note"><i>💬</i><span>Natasha enviou uma mensagem<small>Seu relatório do mês está pronto</small></span></div>
+          <div class="note"><i>⏰</i><span>Lembrete importante<small>Declaração anual do MEI</small></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="como" aria-labelledby="como-t">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">Como funciona</span>
+      <h2 id="como-t">Do primeiro oi à empresa <em>em ordem.</em></h2>
+      <p class="lede">Sem burocracia para começar. Se você já tem contador, a gente cuida da troca junto com você.</p>
+    </div>
+    <div class="tl" id="tl">
+      <div class="rail" aria-hidden="true"><i></i></div>
+      <div class="step rv"><span class="dot">01</span><h3>Você chama no WhatsApp</h3><p>Conta como está a sua empresa hoje. Sem formulário enorme, sem compromisso.</p></div>
+      <div class="step rv"><span class="dot">02</span><h3>Diagnóstico da empresa</h3><p>A gente olha regime, impostos, pendências e como o dinheiro circula. Você recebe uma proposta clara.</p></div>
+      <div class="step rv"><span class="dot">03</span><h3>Organização e ajustes</h3><p>Regularizamos o que estiver pendente, separamos as contas e definimos o seu pró-labore.</p></div>
+      <div class="step rv"><span class="dot">04</span><h3>Acompanhamento todo mês</h3><p>Guias, relatórios e alertas no aplicativo. Você cuida de vender, a gente cuida do resto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="duvidas" aria-labelledby="faq-t">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick">Dúvidas comuns</span>
+      <h2 id="faq-t">Perguntas que eu ouço <em>toda semana.</em></h2>
+      <p class="lede">Não achou a sua? Manda no WhatsApp que eu respondo.</p>
+    </div>
+    <div class="rv" style="--d:1">
+      <details><summary>MEI precisa de contador?<i aria-hidden="true"></i></summary><p class="ans">A lei não obriga. Mas quando o faturamento cresce, quando você contrata alguém ou quando está perto do limite, ter uma contadora evita multa, imposto pago errado e prepara a mudança para ME na hora certa.</p></details>
+      <details><summary>Passei do limite do MEI. E agora?<i aria-hidden="true"></i></summary><p class="ans">Se passou até 20% do limite, você paga a diferença de imposto e vira ME a partir de janeiro do ano seguinte. Se passou mais de 20%, o desenquadramento volta para janeiro do próprio ano, com impostos de todo o período. Quanto antes você chamar, mais barato fica resolver.</p></details>
+      <details><summary>Saí do MEI. Posso voltar?<i aria-hidden="true"></i></summary><p class="ans">Em muitos casos, sim, no começo do ano seguinte, desde que a empresa cumpra as regras do MEI e não tenha pendências. Cada caso precisa ser olhado com calma antes de pedir a volta.</p></details>
+      <details><summary>Já tenho contador. Como funciona a troca?<i aria-hidden="true"></i></summary><p class="ans">A gente cuida da transição com o seu contador atual: documentos, acessos e o que estiver em andamento. Você não precisa ficar no meio da conversa.</p></details>
+      <details><summary>Como é o atendimento?<i aria-hidden="true"></i></summary><p class="ans">Pelo WhatsApp e pelo aplicativo da NR. Você envia documentos, recebe guias e alertas e fala direto com a equipe, sem precisar se deslocar.</p></details>
+      <details><summary>Quanto custa?<i aria-hidden="true"></i></summary><p class="ans">Depende do porte e do regime da sua empresa. Depois do diagnóstico você recebe uma proposta clara, com o valor mensal definido antes de começar.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta dark" id="contato" aria-labelledby="cta-t">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kick">Próximo passo</span>
+      <h2 id="cta-t">Vamos organizar a sua empresa para dar <em>lucro?</em></h2>
+      <p class="lede">Conta pra mim como está o seu negócio hoje. A primeira conversa é para entender o seu caso e mostrar o caminho.</p>
+      <div class="contact">
+        <a class="wa" href="https://wa.me/message/RYL6OATULYAYH1" target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#wa"/></svg></i><span>WhatsApp<small>Fale com uma especialista</small></span></a>
+        <a href="https://www.instagram.com/nrconsultoriaempresarial/" target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#ig"/></svg></i><span>@nrconsultoriaempresarial<small>Dicas de contabilidade toda semana</small></span></a>
+      </div>
+    </div>
+    <div class="form rv" style="--d:1" id="formbox">
+      <form id="lead" novalidate>
+        <h3>Diagnóstico gratuito</h3>
+        <p>Preencha e a conversa já começa no WhatsApp com tudo explicado.</p>
+        <div class="field"><label for="fn">Seu nome</label><input id="fn" name="nome" autocomplete="name" required placeholder="Como você se chama?"></div>
+        <div class="field"><label for="ft">Sua empresa hoje</label><select id="ft" name="tipo"><option>Sou MEI</option><option>Tenho ME ou EPP no Simples</option><option>Ainda não tenho CNPJ</option><option>Outro caso</option></select></div>
+        <div class="field"><label for="fm">O que mais pesa hoje? (opcional)</label><textarea id="fm" name="msg" placeholder="Ex.: estou perto do limite do MEI"></textarea></div>
+        <button class="btn btn-cop" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Continuar no WhatsApp</button>
+        <p class="fine">Seus dados vão só para a conversa com a NR.</p>
+      </form>
+      <div class="okmsg" role="status">
+        <div class="ok"><svg aria-hidden="true"><use href="#check"/></svg></div>
+        <h3>Quase lá!</h3>
+        <p id="okp">Abrimos o WhatsApp para você. Sua mensagem já está pronta.</p>
+        <a class="btn btn-teal wa" href="https://wa.me/message/RYL6OATULYAYH1" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#topo" aria-label="NR Consultoria Empresarial, voltar ao topo"><span class="mark">NR<svg aria-hidden="true"><use href="#cad"/></svg></span><span class="name">Consultoria<span>Empresarial</span></span></a>
+      <p>Contabilidade para empresas do Simples e MEI. Organizamos sua empresa para crescer com lucro.</p>
+    </div>
+    <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#mei">MEI</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="https://www.instagram.com/nrconsultoriaempresarial/" target="_blank" rel="noopener">Instagram</a></nav>
+    <div class="legal"><span>© 2026 NR Consultoria Empresarial. Todos os direitos reservados.</span><!-- inserir aqui o número do CRC antes de publicar --><span>Regularização • Gestão • Tributação</span></div>
+  </div>
+</footer>
+
+<a class="proposta" href="https://sarmentoads.com.br/" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Proposta de site criada pela <b>Sarmento Ads</b>. Este não é o site oficial da NR Consultoria.</span></a>
+<a class="wafab wa" id="wafab" href="https://wa.me/message/RYL6OATULYAYH1" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+// Contato: com o número preenchido (ex.: '5511999999999'), as mensagens já chegam escritas no WhatsApp.
+const WA_LINK='https://wa.me/message/RYL6OATULYAYH1';
+const WA_NUMBER='';
+
+const root=document.documentElement;root.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const brl=n=>'R$ '+Math.abs(Math.round(n)).toLocaleString('pt-BR');
+
+/* entradas */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.classList.add('done'),1700)}),{threshold:.01,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+requestAnimationFrame(()=>document.querySelector('.hero').classList.add('in'));
+
+/* animações vivas só quando a seção está na tela */
+const lio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)));
+document.querySelectorAll('.hero,.strip,.app').forEach(el=>lio.observe(el));
+document.body.classList.add('live');
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
+
+/* nav */
+const nav=document.getElementById('nav'),burger=nav.querySelector('.burger'),fab=document.getElementById('wafab');
+const onScroll=()=>{const y=scrollY;nav.classList.toggle('solid',y>30);fab.classList.toggle('show',y>innerHeight*.8);railTick()};
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+nav.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+
+/* livro-caixa */
+const rows=[...document.querySelectorAll('.lrow')],lsum=document.getElementById('lsum');
+rows.forEach(r=>r.addEventListener('click',()=>{r.setAttribute('aria-pressed',r.getAttribute('aria-pressed')!=='true');const n=rows.filter(x=>x.getAttribute('aria-pressed')==='true').length;
+  lsum.innerHTML=n===0?'Toque nas linhas que combinam com você.':n<3?`Você marcou <strong>${n} de 6.</strong> Dá pra resolver rápido.`:`Você marcou <strong>${n} de 6.</strong> Sua empresa pede organização, e isso tem conserto.`}));
+
+/* separar PF e PJ */
+const sep=document.getElementById('separar'),board=document.getElementById('board'),mix=document.getElementById('mix'),pf=document.getElementById('pf'),pj=document.getElementById('pj');
+const hold=document.getElementById('hold'),ring=document.getElementById('ring'),C=2*Math.PI*21;
+ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
+const txs=[...mix.children];
+const sum=s=>txs.filter(t=>t.dataset.s===s).reduce((a,t)=>a+ +t.dataset.v,0);
+const pjSum=sum('pj'),pfSum=sum('pf');
+let p=0,holding=false,last=0,raf=0,done=false;
+function moveFlip(to){
+  const first=new Map(txs.map(t=>[t,t.getBoundingClientRect()]));
+  to();
+  txs.forEach((t,i)=>{const a=first.get(t),b=t.getBoundingClientRect();t.classList.remove('flip');t.style.transform=`translate(${a.left-b.left}px,${a.top-b.top}px)`;t.style.setProperty('--i',i)});
+  if(reduce.matches){txs.forEach(t=>t.style.transform='');return}
+  board.offsetWidth;
+  txs.forEach(t=>{t.classList.add('flip');t.style.transform=''});
+}
+function complete(){
+  done=true;holding=false;ring.style.strokeDashoffset=0;
+  moveFlip(()=>{txs.forEach(t=>(t.dataset.s==='pf'?pf:pj).appendChild(t));board.classList.add('split')});
+  document.getElementById('bt').textContent='Extrato separado';
+  document.getElementById('bs').innerHTML='Cada real no <b>seu lugar</b>';
+  document.getElementById('pft').textContent='− '+brl(pfSum);
+  document.getElementById('pjt').textContent='+ '+brl(pjSum);
+  document.getElementById('lucro').textContent=brl(pjSum);
+  document.getElementById('lucrop').textContent='Esse é o lucro real da empresa. Com pró-labore definido, a casa recebe um valor fixo e o caixa da empresa para de sumir.';
+  sep.classList.add('solved');
+}
+function tick(t){const dt=Math.min(50,t-last);last=t;p+=holding?dt/1300:-dt/650;p=Math.max(0,Math.min(1,p));ring.style.strokeDashoffset=C*(1-p);
+  if(p>=1&&!done){complete();raf=0;return}
+  raf=(holding||p>0)?requestAnimationFrame(tick):0}
+function start(e){if(done)return;if(e)e.preventDefault();if(reduce.matches){complete();return}holding=true;if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+function stop(){holding=false}
+hold.addEventListener('pointerdown',e=>{hold.setPointerCapture&&hold.setPointerCapture(e.pointerId);start(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>hold.addEventListener(ev,stop));
+hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});
+hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+document.getElementById('reset').addEventListener('click',()=>{
+  moveFlip(()=>{board.classList.remove('split');txs.forEach(t=>mix.appendChild(t))});
+  done=false;p=0;ring.style.strokeDashoffset=C;sep.classList.remove('solved');
+  document.getElementById('bt').textContent='Extrato do mês, tudo misturado';
+  document.getElementById('bs').innerHTML='Sobrou na conta: <b>R$ 628</b>';
+  document.getElementById('lucro').textContent='R$ ?';
+  document.getElementById('lucrop').textContent='Segure o botão para descobrir.';
+  hold.focus();
+});
+document.getElementById('bs').innerHTML='Sobrou na conta: <b>'+brl(pjSum+pfSum)+'</b>';
+document.getElementById('antes').textContent=brl(pjSum+pfSum);
+
+/* termômetro do MEI */
+const LIM=81000,MAX=LIM*1.4,fat=document.getElementById('fat');
+document.getElementById('mk1').style.left=(LIM/MAX*100)+'%';
+document.getElementById('mk2').style.left=(LIM*1.2/MAX*100)+'%';
+const ts=document.getElementById('tstat'),tst=document.getElementById('tst'),tsp=document.getElementById('tsp');
+function therm(){const m=+fat.value,a=m*12,r=a/LIM;
+  document.getElementById('fato').textContent=brl(m);
+  document.getElementById('fata').textContent=brl(a)+' por ano';
+  fat.style.setProperty('--p',(m/12000*100)+'%');
+  document.getElementById('gfill').style.transform=`scaleX(${Math.min(a/MAX,1)})`;
+  let k,b,t;
+  if(r<=.8){k='ok';b='Tranquila.';t=`Você usa ${Math.round(r*100)}% do limite do MEI. Siga com as guias em dia.`}
+  else if(r<=1){k='warn';b='Atenção, está chegando perto.';t=`Você já usa ${Math.round(r*100)}% do limite. É hora de planejar a passagem para ME com calma, antes de ser obrigada.`}
+  else if(r<=1.2){k='over';b='Passou até 20% do limite.';t='Você paga a diferença de imposto e vira ME a partir de janeiro do ano que vem. Dá pra organizar sem sustos.'}
+  else{k='out';b='Passou mais de 20% do limite.';t='O desenquadramento pode voltar para janeiro deste ano, com impostos de todo o período. Precisa de ajuda agora.'}
+  ts.dataset.k=k;tst.textContent=b;tsp.textContent=t}
+fat.addEventListener('input',therm);therm();
+
+/* linha do tempo */
+const tl=document.getElementById('tl'),rail=tl.querySelector('.rail'),steps=[...tl.querySelectorAll('.step')];
+let rq=0;
+function railTick(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const r=tl.getBoundingClientRect(),mid=innerHeight*.6;
+  const pr=reduce.matches?1:Math.max(0,Math.min(1,(mid-r.top)/r.height));rail.style.setProperty('--prog',pr);
+  steps.forEach(s=>s.classList.toggle('on',reduce.matches||s.getBoundingClientRect().top<mid))})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',railTick);onScroll();
+reduce.addEventListener('change',()=>{railTick();if(reduce.matches&&!done&&p>0)complete()});
+
+/* formulário: monta a mensagem e abre o WhatsApp */
+document.getElementById('lead').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,nome=f.nome.value.trim();
+  if(!nome){f.nome.focus();f.nome.setAttribute('aria-invalid','true');f.nome.placeholder='Preciso do seu nome para começar';return}
+  const msg=`Olá, Natasha! Sou ${nome}. ${f.tipo.value}.`+(f.msg.value.trim()?` O que mais pesa hoje: ${f.msg.value.trim()}`:'')+' Quero um diagnóstico da minha empresa.';
+  let url=WA_LINK;
+  if(WA_NUMBER){url=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`}
+  else{navigator.clipboard&&navigator.clipboard.writeText(msg).catch(()=>{});document.getElementById('okp').textContent='Abrimos o WhatsApp para você e copiamos sua mensagem. É só colar e enviar.'}
+  window.open(url,'_blank','noopener');
+  document.getElementById('formbox').classList.add('sent');
+});
+</script>
+</body>
+</html>

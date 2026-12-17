@@ -3,5 +3,6 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /crm/
+Disallow: /propostas/
 
 Sitemap: https://sarmentoads.com.br/sitemap.xml
