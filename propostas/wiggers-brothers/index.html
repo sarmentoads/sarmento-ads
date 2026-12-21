@@ -189,8 +189,9 @@ h1,h2,h3,.disp{font-family:var(--display);font-stretch:125%;font-weight:900;line
 }
 @media (max-width:720px) and (max-height:700px){.b4 .meta{display:none}}
 
-/* hero estático: celular deitado e movimento reduzido */
-@media (orientation:landscape) and (pointer:coarse) and (max-height:560px),(prefers-reduced-motion:reduce){
+/* hero estático: só no celular deitado (sem altura para a jornada).
+   Com movimento reduzido o scroll continua, em modo suave: só anda quando a pessoa rola. */
+@media (orientation:landscape) and (pointer:coarse) and (max-height:560px){
   .hero{height:auto}
   .stage{position:relative;height:100svh;min-height:640px}
   .ph.a,.ph.ab,.ph.bb,.b1,.b2,.b3,.beltbar,.cue{display:none!important}
@@ -400,14 +401,6 @@ footer b{color:var(--on-dark);font:900 13px/1.2 var(--display);font-stretch:125%
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
-  .faixas{height:auto}
-  .fx-stage{position:relative;height:auto;padding:110px 0}
-  .fx-stage>.wrap>.beltwrap,.fx-info,.fx-hint{display:none}
-  .fx-list{display:grid;gap:14px;margin-top:44px}
-  .fx-list div{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
-  .fx-list i{height:22px;border-radius:4px;border:1px solid rgba(238,237,233,.25)}
-  .fx-list b{font:900 18px/1.1 var(--display);font-stretch:125%;text-transform:uppercase;display:block}
-  .fx-list span{color:#c9c9c6;font-size:15.5px}
   .belt{clip-path:none}
 }
 body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
@@ -805,17 +798,18 @@ const NARROW = matchMedia('(max-width: 720px), (orientation: portrait) and (max-
 NARROW.addEventListener('change', () => { cache.clear(); if (scrubOn) renderHero(shown); });
 function renderHero(p){
   // fase 1: o tatame vazio, a luz acendendo, a câmera avançando para a parede
-  const sa = lerp(1.04, 1.62, smooth(0, .54, p));
+  const soft = RM.matches;         // movimento reduzido: menos zoom e sem a batida de desfoque
+  const sa = lerp(1.04, soft ? 1.28 : 1.62, smooth(0, .54, p));
   setStyle(L.a, 'transform', `translate3d(0,${(-2 * smooth(0, .54, p)).toFixed(2)}%,0) scale(${sa.toFixed(4)})`);
   setStyle(L.ab, 'transform', `scale(${sa.toFixed(4)})`);
-  setStyle(L.ab, 'opacity', smooth(.38, .5, p).toFixed(3));
+  setStyle(L.ab, 'opacity', soft ? '0' : smooth(.38, .5, p).toFixed(3));
   // fase 2: a batida de desfoque, e a equipe aparece no mesmo lugar
   const narrow = NARROW.matches;   // celular ou tablet em pé: a equipe fica centralizada, o texto embaixo
-  const sb = lerp(1.36, narrow ? 1.08 : 1.2, smooth(.44, .8, p));
+  const sb = lerp(soft ? 1.24 : 1.36, narrow ? 1.08 : 1.2, smooth(.44, .8, p));
   const tx = narrow ? 0 : lerp(0, 9, smooth(.76, 1, p));
   const tb = `translate3d(${tx.toFixed(2)}%,0,0) scale(${sb.toFixed(4)})`;
   setStyle(L.bb, 'transform', tb); setStyle(L.b, 'transform', tb);
-  setStyle(L.bb, 'opacity', (smooth(.44, .51, p) * (1 - smooth(.58, .64, p))).toFixed(3));
+  setStyle(L.bb, 'opacity', soft ? '0' : (smooth(.44, .51, p) * (1 - smooth(.58, .64, p))).toFixed(3));
   setStyle(L.b, 'opacity', smooth(.5, .6, p).toFixed(3));
   // luz
   const light = lerp(.66, .42, smooth(0, .2, p)) + .14 * smooth(.44, .5, p) * (1 - smooth(.52, .62, p)) + .08 * smooth(.55, .65, p);
@@ -865,8 +859,7 @@ const t0 = performance.now();
 })(t0);
 
 const GATES = [
-  '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
-  '(prefers-reduced-motion: reduce)'
+  '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)'
 ];
 function enableScrub(){
   if (scrubOn) return; scrubOn = true;
@@ -919,7 +912,7 @@ function fxProgress(){
   return range > 0 ? clamp(-r.top / range, 0, .9999) : 0;
 }
 function renderFx(){
-  const q = RM.matches ? 0 : fxProgress();
+  const q = fxProgress();
   const idx = Math.min(4, Math.floor(q * 5));
   const g = Math.min(4, Math.floor((q * 5 - idx) * 5));
   if (idx !== fxIdx) {
@@ -1007,7 +1000,10 @@ hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') en
 
 /* movimento reduzido ao vivo, nas duas direções */
 function pinToFinalStates(){ $('.beltwrap').classList.add('drawn'); if (holding || t > 0) finish(); }
-RM.addEventListener('change', e => { if (e.matches) pinToFinalStates(); else { applyHeroMode(); fxIdx = fxG = -1; renderFx(); } });
+RM.addEventListener('change', e => {
+  cache.clear(); if (scrubOn) renderHero(shown);   // troca na hora entre o modo suave e o completo
+  if (e.matches) pinToFinalStates(); else { applyHeroMode(); fxIdx = fxG = -1; renderFx(); }
+});
 if (RM.matches) pinToFinalStates();
 })();
 </script>
