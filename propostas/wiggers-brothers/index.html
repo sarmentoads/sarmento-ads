@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiggers Brothers Jiu-Jitsu Academy | Jiu-jitsu em Cachoeirinha/RS</title>
+<meta name="description" content="Jiu-jitsu para adultos, kids e baby kids em Cachoeirinha/RS. Turmas de segunda a sexta, NoGi e Muay Thai. Nota 5,0 no Google. Agende sua aula experimental.">
+<meta name="theme-color" content="#17181b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<!-- Proposta: trocar pelo domínio do cliente depois da compra -->
+<meta property="og:title" content="Proposta de site: Wiggers Brothers Jiu-Jitsu Academy">
+<meta property="og:description" content="Disciplina que vira família. Jiu-jitsu para adultos e crianças em Cachoeirinha/RS.">
+<meta property="og:image" content="https://sarmentoads.com.br/propostas/wiggers-brothers/assets/equipe.jpg">
+<meta property="og:url" content="https://sarmentoads.com.br/propostas/wiggers-brothers/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%2317181b'/%3E%3Cpath d='M14 18h8l5 20 5-16h4l5 16 5-20h8l-9 30h-7l-4-13-4 13h-7z' fill='%23edece8'/%3E%3Cpath d='M20 50 46 14' stroke='%23c21f28' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --canvas:#edece8;      /* a parede branca do dojo, tingida */
+  --panel:#e3e2dd;
+  --line:#cfcdc6;
+  --line-strong:#8d8b85;
+  --ink:#141518;
+  --text-secondary:#55575c;
+  --base:#17181b;        /* o rodapé preto da parede */
+  --base-2:#212327;
+  --tatame:#3a3d42;
+  --on-dark:#eeede9;
+  --on-dark-2:#a9aab0;
+  --accent:#c21f28;      /* o vermelho do quadro de horários */
+  --accent-hover:#a5161f;
+  --accent-muted:rgba(194,31,40,.18);
+  --e-out:cubic-bezier(.16,1,.3,1);
+  --e-io:cubic-bezier(.65,0,.35,1);
+  --tshadow:0 1px 2px rgba(5,5,10,.95),0 3px 12px rgba(5,5,10,.78),0 10px 44px rgba(5,5,10,.8);
+  --display:"Archivo",Impact,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{overflow-x:hidden;overflow-x:clip;scroll-padding-top:80px}
+body{overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;transition:transform .3s var(--e-out)}
+.skip:focus{transform:translateY(76px)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1240px,100% - 48px);margin:0 auto}
+h1,h2,h3,.disp{font-family:var(--display);font-stretch:125%;font-weight:900;line-height:.98;letter-spacing:-.01em;text-transform:uppercase}
+.kick{font:500 12.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);display:inline-flex;align-items:center;gap:12px}
+.kick::before{content:"";width:26px;height:2px;background:var(--accent)}
+.on-dark .kick{color:var(--on-dark-2)}
+
+/* ambiente: tatame ao fundo, derivando devagar */
+.ambient{position:fixed;inset:-200px;z-index:-1;pointer-events:none;
+  background:
+   conic-gradient(from 0deg at 50% 50%,#eae9e5 0 25%,transparent 0 50%,#eae9e5 0 75%,transparent 0) 0 0/320px 320px;
+  animation:drift 120s linear infinite}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{to{transform:translate3d(320px,160px,0)}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 15.5px/1 var(--body);text-decoration:none;white-space:nowrap;position:relative;transition:transform .35s var(--e-out),background-color .3s var(--e-out),color .3s var(--e-out),border-color .3s var(--e-out)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 14px 34px -10px rgba(194,31,40,.75);opacity:0;transition:opacity .35s var(--e-out)}
+.btn-p:hover{background:var(--accent-hover);transform:translateY(-2px)}
+.btn-p:hover::after{opacity:1}
+.btn-g{border:1.5px solid currentColor;color:inherit}
+.btn-g:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}
+.btn:active{transform:scale(.96)}
+@media (pointer:coarse){.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}}
+
+/* navegação */
+.top{position:fixed;inset:0 0 auto;z-index:50;color:var(--on-dark);transition:color .4s var(--e-out)}
+.top::before{content:"";position:absolute;inset:0;background:rgba(237,236,232,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .4s var(--e-out)}
+.top.solid{color:var(--ink)}
+.top.solid::before{opacity:1}
+.top .wrap{position:relative;display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:40px;height:40px;transition:filter .4s var(--e-out)}
+.top.solid .brand img{filter:invert(1)}
+.brand b{font:900 14px/1.05 var(--display);font-stretch:125%;text-transform:uppercase;letter-spacing:.01em}
+.brand b small{display:block;font:500 10px/1.4 var(--mono);letter-spacing:.16em;opacity:.7}
+.top nav{display:flex;gap:26px}
+.top nav a{font-weight:500;font-size:15px;text-decoration:none;position:relative;padding:6px 0}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e-out)}
+.top nav a:hover::after{transform:scaleX(1)}
+.top .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media (max-width:900px){.top nav{display:none}}
+.brand b{white-space:nowrap}
+@media (max-width:600px){.top .btn span{display:none}.top .btn{padding:0 14px;min-width:46px}}
+@media (max-width:360px){.brand b{font-size:12px}}
+
+/* ============ HERO ============ */
+.hero{position:relative;height:660vh;height:660svh;background:var(--base)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--on-dark)}
+.ph{position:absolute;inset:0;will-change:transform,opacity;transform:translateZ(0)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.a{transform-origin:36% 26%}
+.ph.ab{opacity:0;transform-origin:36% 26%}
+.ph.bb,.ph.b{opacity:0}
+.ph.b img,.ph.bb img{object-position:50% 40%}
+.light{position:absolute;inset:0;background:#0b0c0e;opacity:.62;will-change:opacity}
+.side{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(11,12,14,.9) 0%,rgba(11,12,14,.72) 34%,rgba(11,12,14,.1) 62%,rgba(11,12,14,0) 100%);will-change:opacity}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(10,10,14,0) 40%,rgba(10,10,14,.66) 100%)}
+.stage .film{position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.band{position:absolute;inset:0;display:flex;padding:0 6vw;pointer-events:none;opacity:0;text-shadow:var(--tshadow)}
+.band .inner{position:relative;width:min(780px,62vw)}
+.band .inner::before{content:"";position:absolute;inset:-34% -22%;z-index:-1;pointer-events:none;opacity:calc(.25 + .75*var(--k,1));background:radial-gradient(ellipse 70% 60% at 45% 50%,rgba(5,5,10,.64) 0%,rgba(5,5,10,.42) 46%,rgba(5,5,10,0) 76%)}
+.band .lead{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(30px,4.4vw,66px);line-height:1;letter-spacing:-.01em}
+.band .tag{font:500 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-2);margin-bottom:22px;display:block}
+.b1{align-items:flex-end;padding-bottom:17vh}
+.b2{align-items:center;justify-content:flex-end}
+.b2 .inner{width:min(640px,52vw)}
+.b3{align-items:center}
+.b4{align-items:center}
+.b4 .inner{width:min(700px,56vw)}
+.b4 .inner::before{inset:-30% -30% -30% -40%;background:radial-gradient(ellipse 66% 62% at 42% 50%,rgba(5,5,10,.58) 0%,rgba(5,5,10,.36) 50%,rgba(5,5,10,0) 78%)}
+
+/* divisão de texto */
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block}
+/* b1: desfoque para nítido, a luz acendendo */
+.b1 .lead{position:relative}
+.b1 .soft,.b1 .sharp{display:block}
+.b1 .soft{position:absolute;inset:0;filter:blur(12px);opacity:calc(1 - var(--k,0))}
+.b1 .sharp{opacity:var(--k,0);transform:scale(calc(1.04 - .04*var(--k,0)));transform-origin:0 100%}
+/* b2: alinhamento em grade, passo a passo */
+.b2 .c{--kc:clamp(0,(var(--k,0) - var(--th,0))*3.2,1);opacity:var(--kc);transform:translateX(calc((1 - var(--kc))*var(--jx,0px)))}
+/* b3: palavras subindo, gente chegando no tatame */
+.b3 .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.8,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*36px))}
+/* b4: assentamento em etapas */
+.b4 .lead .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*44px))}
+.b4 .step2{--ks:clamp(0,(var(--k,0) - .62)*4,1);opacity:var(--ks);transform:translateY(calc((1 - var(--ks))*18px))}
+.b4 .step3{--kb:clamp(0,(var(--k,0) - .76)*4.5,1);opacity:var(--kb);transform:translateY(calc((1 - var(--kb))*18px))}
+.b4 h1{font-size:clamp(36px,5.4vw,84px);line-height:.96}
+.b4 h1 em{font-style:normal;color:#fff;position:relative}
+.b4 .sub{margin-top:22px;font-size:clamp(16px,1.35vw,19px);color:#dcdcd8;max-width:44ch;text-shadow:0 1px 3px rgba(5,5,10,.9),0 4px 18px rgba(5,5,10,.7)}
+.b4 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.b4 .btn{text-shadow:none}
+.b4 .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;background:rgba(8,8,12,.55);border:1px solid rgba(150,150,160,.3);border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 12.5px/1.2 var(--mono);letter-spacing:.04em;text-shadow:0 1px 3px rgba(5,5,10,.85)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);position:relative;flex:none}
+.dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ping 2.6s var(--e-out) infinite -1s}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.stars{color:#f3c64a;letter-spacing:1px}
+
+/* a faixa de progresso do hero */
+.beltbar{position:absolute;left:6vw;right:6vw;bottom:30px;height:6px;border-radius:3px;background:rgba(238,237,233,.16);overflow:visible}
+.beltbar .fill{position:absolute;inset:0;border-radius:3px;background:var(--on-dark);transform-origin:left;transform:scaleX(0);will-change:transform}
+.beltbar i{position:absolute;top:-5px;width:4px;height:16px;border-radius:2px;background:rgba(238,237,233,.3);transition:background-color .4s var(--e-out),transform .4s var(--e-out)}
+.beltbar i.on{background:var(--accent);transform:scaleY(1.25)}
+.beltbar span{position:absolute;right:0;top:-26px;font:500 11px/1 var(--mono);letter-spacing:.16em;color:var(--on-dark-2);text-transform:uppercase}
+.cue{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);font:500 11.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark-2);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .5s var(--e-out)}
+.cue i{width:1.5px;height:34px;background:linear-gradient(var(--on-dark),transparent);transform-origin:top;animation:cue 2.4s var(--e-io) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hero.past .cue{opacity:0}
+@media (max-height:560px){.cue,.beltbar span{display:none}}
+
+/* scroll cinematográfico também no celular e no tablet em pé: a abertura usa fotos leves, não vídeo */
+@media (max-width:720px),(orientation:portrait) and (max-width:1024px){
+  .band{padding:0 22px}
+  .band .inner,.b2 .inner,.b4 .inner{width:100%;max-width:580px}
+  .band .inner::before{inset:-22% -12%}
+  .band .lead{font-size:clamp(28px,8.2vw,50px)}
+  .b1{align-items:flex-end;padding-bottom:17svh}
+  .b2{align-items:flex-start;justify-content:flex-start;padding-top:20svh}
+  .b3{align-items:flex-end;padding-bottom:15svh}
+  .b4{align-items:flex-end;padding-bottom:8svh}
+  .b4 h1{font-size:clamp(34px,9.6vw,64px)}
+  .b4 .sub{font-size:16px;margin-top:16px}
+  .b4 .row{margin-top:22px}
+  .b4 .meta{margin-top:16px}
+  .ph.a img,.ph.ab img{object-position:34% 50%}
+  .ph.b img,.ph.bb img{object-position:57% 40%}
+  .side{background:linear-gradient(0deg,rgba(11,12,14,.95) 0%,rgba(11,12,14,.78) 44%,rgba(11,12,14,.15) 74%,rgba(11,12,14,.3) 100%)}
+  .beltbar{left:22px;right:22px;bottom:16px}
+  .beltbar span{display:none}
+  .cue{bottom:40px}
+}
+@media (max-width:720px) and (max-height:700px){.b4 .meta{display:none}}
+
+/* hero estático: celular deitado e movimento reduzido */
+@media (orientation:landscape) and (pointer:coarse) and (max-height:560px),(prefers-reduced-motion:reduce){
+  .hero{height:auto}
+  .stage{position:relative;height:100svh;min-height:640px}
+  .ph.a,.ph.ab,.ph.bb,.b1,.b2,.b3,.beltbar,.cue{display:none!important}
+  .ph.b{opacity:1!important;transform:scale(1.08)!important}
+  .ph.b img{object-position:60% 40%}
+  .light{opacity:.3!important}
+  .side{opacity:1!important;background:linear-gradient(0deg,rgba(11,12,14,.95) 0%,rgba(11,12,14,.78) 42%,rgba(11,12,14,.2) 72%,rgba(11,12,14,.35) 100%)}
+  .b4{opacity:1!important;--k:1!important;pointer-events:auto;align-items:flex-end;padding:0 22px 9vh}
+  .b4 .inner{width:100%;max-width:640px}
+  .b4 .inner::before{display:none}
+  .b4 h1{font-size:clamp(34px,9.6vw,64px)}
+  @media (orientation:landscape) and (min-width:721px){
+    .ph.b{transform:translate3d(6%,0,0) scale(1.14)!important}
+    .ph.b img{object-position:50% 40%}
+    .side{background:linear-gradient(90deg,rgba(11,12,14,.92) 0%,rgba(11,12,14,.74) 36%,rgba(11,12,14,.1) 64%,rgba(11,12,14,0) 100%)}
+    .b4{align-items:center;padding:60px 6vw 0}
+    .b4 .inner{width:min(640px,54vw)}
+    .b4 h1{font-size:clamp(36px,5vw,76px)}
+  }
+}
+
+/* ============ SEÇÕES ============ */
+section{position:relative}
+.sec{padding:clamp(90px,12vw,150px) 0}
+.head h2{font-size:clamp(36px,5.4vw,78px);margin-top:18px}
+.head p{color:var(--text-secondary);margin-top:20px;max-width:54ch;font-size:18px}
+
+/* entradas */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--e-out),transform .9s var(--e-out)}
+.rv.in{opacity:1;transform:none;transition-delay:calc(var(--i,0)*110ms)}
+.rv.in.done{transition-delay:0s}
+
+/* turmas */
+.turmas .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:64px;align-items:start}
+.card{position:relative;background:var(--base);color:var(--on-dark);border-radius:22px;overflow:hidden}
+.card .pic{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e-out)}
+.card:hover .pic img{transform:scale(1.05)}
+.card .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,24,27,0) 45%,rgba(23,24,27,.96) 100%)}
+.card .body{position:relative;padding:0 32px 32px;margin-top:-74px}
+.card h3{font-size:clamp(28px,3vw,42px)}
+.card .when{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.card .when span{font:500 12px/1 var(--mono);letter-spacing:.06em;padding:8px 12px;border-radius:999px;border:1px solid rgba(238,237,233,.24);color:var(--on-dark)}
+.card p{color:#c9c9c6;max-width:46ch}
+.card .belt-edge{position:absolute;left:0;right:0;top:0;height:6px}
+.card.kids .belt-edge{background:linear-gradient(90deg,#f1f0ec 0 20%,#8e9196 0 40%,#e9c22e 0 60%,#e27a25 0 80%,#2f8f4e 0)}
+.card.adulto .belt-edge{background:linear-gradient(90deg,#f1f0ec 0 20%,#1f4fa8 0 40%,#5b2f8c 0 60%,#6b3e22 0 80%,#0d0e10 0)}
+.card.adulto{margin-top:90px}
+.card.adulto .pic{aspect-ratio:4/3.4}
+.card.adulto .pic img{object-position:50% 70%}
+.muay{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px;padding:24px 30px;border-radius:18px;border:1.5px solid var(--line-strong)}
+.muay b{font:900 20px/1 var(--display);font-stretch:125%;text-transform:uppercase}
+.muay span{color:var(--text-secondary)}
+.muay .mono{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--ink)}
+
+/* faixa: o elemento assinatura */
+.faixas{background:var(--base);color:var(--on-dark);height:440vh}
+.fx-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.fx-stage::before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.025) 0 25%,transparent 0 50%,rgba(255,255,255,.025) 0 75%,transparent 0) 0 0/240px 240px;pointer-events:none}
+.fx-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.fx-top h2{font-size:clamp(32px,4.4vw,64px);margin-top:16px}
+.tog{display:inline-flex;padding:5px;border-radius:999px;background:var(--base-2);border:1px solid rgba(238,237,233,.14)}
+.tog button{min-height:42px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--on-dark-2);transition:background-color .35s var(--e-out),color .35s var(--e-out)}
+.tog button[aria-pressed="true"]{background:var(--on-dark);color:var(--ink)}
+.beltwrap{position:relative;margin:7vh 0 5vh;animation:breathe 7s var(--e-io) infinite -2s}
+@keyframes breathe{50%{transform:translateY(-5px)}}
+.belt{width:100%;height:auto;display:block;overflow:visible}
+.belt .col{opacity:0;transition:opacity .7s var(--e-out)}
+.belt .col.on{opacity:1}
+.belt .gr{opacity:.16;transition:opacity .45s var(--e-out)}
+.belt .gr.on{opacity:1}
+.beltwrap.drawn .belt{clip-path:inset(0 0 0 0)}
+.belt{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--e-io)}
+.fx-info{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:end}
+.fx-num{font:500 13px/1 var(--mono);letter-spacing:.14em;color:var(--on-dark-2)}
+.fx-num b{display:block;font:900 clamp(54px,7vw,104px)/.9 var(--display);font-stretch:125%;color:var(--on-dark);letter-spacing:-.02em;margin-bottom:10px}
+.fx-txt{position:relative;min-height:150px}
+.fx-txt div{position:absolute;inset:auto 0 0 0;opacity:0;transform:translateY(16px);transition:opacity .6s var(--e-out),transform .6s var(--e-out)}
+.fx-txt div.on{opacity:1;transform:none}
+.fx-txt h3{font-size:clamp(34px,4.6vw,70px)}
+.fx-txt p{color:#c9c9c6;margin-top:12px;font-size:18px;max-width:46ch}
+.fx-dots{display:flex;flex-direction:column;gap:10px;align-self:center}
+.fx-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(238,237,233,.4);transition:transform .4s var(--e-out),background-color .4s var(--e-out)}
+.fx-dots i.on{background:var(--on-dark);transform:scale(1.25)}
+.fx-hint{margin-top:26px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2)}
+.fx-list{display:none}
+@media (max-width:720px){
+  .fx-info{grid-template-columns:1fr;gap:18px}
+  .fx-dots{flex-direction:row;align-self:start}
+  .fx-txt{min-height:190px}
+  .beltwrap{margin:5vh -40px 4vh}
+}
+@media (max-height:640px){.fx-hint{display:none}.beltwrap{margin:3vh 0}}
+
+/* horários */
+.hor .bar{display:flex;flex-wrap:wrap;gap:10px;margin:44px 0 26px}
+.f{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line-strong);font-weight:600;font-size:14.5px;transition:background-color .3s var(--e-out),color .3s var(--e-out),border-color .3s var(--e-out)}
+.f:hover{border-color:var(--ink)}
+.f[aria-pressed="true"]{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.grade{display:grid;grid-template-columns:78px repeat(5,1fr);border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:#f4f3f0}
+.grade .hd{background:var(--base);color:var(--on-dark);font:600 14px/1 var(--body);padding:18px 14px;text-align:center;position:relative}
+.grade .hd.today{background:var(--accent)}
+.grade .hd.today::after{content:"hoje";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.grade .t{font:500 13px/1 var(--mono);display:flex;align-items:center;justify-content:center;border-top:1px solid var(--line);color:var(--text-secondary)}
+.grade .cell{border-top:1px solid var(--line);border-left:1px solid var(--line);padding:10px;min-height:74px;display:flex}
+.grade .cell.todaycol{background:rgba(194,31,40,.045)}
+.aula{flex:1;border-radius:12px;padding:10px 12px;background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:4px;transition:opacity .45s var(--e-out),transform .45s var(--e-out)}
+.aula b{font:900 13px/1.05 var(--display);font-stretch:125%;text-transform:uppercase}
+.aula span{font:500 11.5px/1 var(--mono);letter-spacing:.05em;color:var(--text-secondary)}
+.aula.kids,.aula.baby{background:#f1e7d0}
+.aula.nogi{background:var(--base);color:var(--on-dark)}
+.aula.nogi span{color:var(--on-dark-2)}
+.aula.muay{background:#f3d9d6}
+.aula.muay span{color:#7a2a2a}
+.aula.off{opacity:.14;transform:scale(.96)}
+.dia{display:none}
+.hor .note{color:var(--text-secondary);font-size:15px;margin-top:20px}
+@media (max-width:760px){
+  .grade{display:none}
+  .dia{display:block}
+  .dias{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+  .dias button{min-height:48px;border-radius:12px;background:var(--panel);font-weight:600}
+  .dias button[aria-pressed="true"]{background:var(--ink);color:var(--canvas)}
+  .lista{display:flex;flex-direction:column;gap:8px}
+  .lista .aula{flex-direction:row;align-items:center;justify-content:space-between;padding:16px 18px}
+  .lista .aula .hr{font:500 14px/1 var(--mono)}
+  .lista .vazio{color:var(--text-secondary);padding:18px 4px}
+}
+
+/* família */
+.familia .split{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,90px);align-items:center}
+.frame{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:672/795;background:var(--panel)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame figcaption{position:absolute;left:16px;bottom:16px;right:16px;color:var(--on-dark);background:rgba(8,8,12,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:12px 16px;font:500 12.5px/1.4 var(--mono);letter-spacing:.03em}
+.familia h2{font-size:clamp(34px,4.6vw,66px);margin-top:18px}
+.familia .txt p{color:var(--text-secondary);margin-top:22px;font-size:18px;max-width:46ch}
+.nota{display:flex;align-items:center;gap:22px;margin-top:40px;padding-top:30px;border-top:1.5px solid var(--line)}
+.nota b{font:900 clamp(60px,6vw,88px)/.85 var(--display);font-stretch:125%}
+.nota .s{font-size:22px;letter-spacing:3px;color:#d99a12;position:relative;display:inline-block}
+.nota .s::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);mix-blend-mode:overlay;transform:translateX(-120%);animation:glint 6s var(--e-io) infinite -1s}
+@keyframes glint{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.nota small{display:block;font:500 13px/1.4 var(--mono);color:var(--text-secondary);margin-top:6px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.mini div{background:var(--panel);border-radius:14px;padding:18px}
+.mini b{display:block;font:900 15px/1.1 var(--display);font-stretch:125%;text-transform:uppercase}
+.mini span{font-size:15px;color:var(--text-secondary)}
+
+/* dúvidas */
+.duv .cols{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,90px);align-items:start}
+.duv .head{position:sticky;top:110px}
+.qa{border-top:1.5px solid var(--line-strong)}
+.qa:last-child{border-bottom:1.5px solid var(--line-strong)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:26px 0;font-weight:600;font-size:clamp(17px,1.6vw,20px)}
+.qa button i{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line-strong);position:relative;transition:transform .5s var(--e-out),background-color .3s var(--e-out),border-color .3s var(--e-out)}
+.qa button i::before,.qa button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+.qa button i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--e-out)}
+.qa button[aria-expanded="true"] i{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.qa button[aria-expanded="true"] i::after{transform:translate(-50%,-50%) rotate(0)}
+.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--e-out)}
+.qa .a>div{overflow:hidden}
+.qa .a p{color:var(--text-secondary);padding-bottom:26px;max-width:56ch}
+.qa.open .a{grid-template-rows:1fr}
+
+/* aula experimental: o momento interativo */
+.aulaexp{background:var(--base);color:var(--on-dark);overflow:hidden}
+.aulaexp .top-txt{text-align:center;max-width:820px;margin:0 auto}
+.aulaexp h2{font-size:clamp(38px,6vw,92px);margin-top:18px}
+.aulaexp .top-txt p{color:#c9c9c6;margin:22px auto 0;max-width:46ch;font-size:18px}
+.tie{position:relative;margin:56px auto 0;width:min(760px,100%);text-align:center}
+.tie>svg{width:100%;height:auto;overflow:visible}
+.tie .kn{opacity:0;transform-box:view-box;transform-origin:380px 85px}
+.hold{margin-top:30px;position:relative;min-height:56px;padding:0 30px;border-radius:999px;border:1.5px solid rgba(238,237,233,.5);font-weight:600;font-size:15.5px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold .bg{position:absolute;inset:0;background:var(--on-dark);transform-origin:left;transform:scaleX(var(--t,0))}
+.hold .lb{position:relative;mix-blend-mode:difference;color:#fff}
+.tie .msg{margin-top:18px;min-height:28px;font:500 13px/1.4 var(--mono);letter-spacing:.06em;color:var(--on-dark-2)}
+.tie.tied .msg{color:var(--on-dark)}
+.cta-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+.tie.tied .btn-p{animation:pop .8s var(--e-out)}
+@keyframes pop{40%{transform:scale(1.08)}}
+.info{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:18px;margin-top:100px}
+.info .box{background:var(--base-2);border:1px solid rgba(238,237,233,.1);border-radius:18px;padding:26px}
+.info h3{font-size:15px;line-height:1.1;margin-bottom:12px}
+.info p{color:#c9c9c6;font-size:16px}
+.info .map{padding:0;overflow:hidden;min-height:240px}
+.info iframe{width:100%;height:100%;min-height:240px;border:0;filter:grayscale(1) contrast(1.05) brightness(.9);display:block}
+.info a{color:var(--on-dark)}
+footer{background:var(--base);color:var(--on-dark-2);border-top:1px solid rgba(238,237,233,.1);padding:40px 0 46px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{width:46px;height:46px}
+footer .l{display:flex;align-items:center;gap:14px}
+footer b{color:var(--on-dark);font:900 13px/1.2 var(--display);font-stretch:125%;text-transform:uppercase;display:block}
+
+@media (max-width:900px){
+  .turmas .grid,.familia .split,.duv .cols{grid-template-columns:1fr}
+  .card.adulto{margin-top:0}
+  .duv .head{position:static}
+  .info{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 36px)}
+  .card .body{padding:0 22px 24px}
+  .mini{grid-template-columns:1fr}
+  .muay{padding:20px}
+}
+
+/* movimento reduzido: estados finais, motores parados */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .faixas{height:auto}
+  .fx-stage{position:relative;height:auto;padding:110px 0}
+  .fx-stage>.wrap>.beltwrap,.fx-info,.fx-hint{display:none}
+  .fx-list{display:grid;gap:14px;margin-top:44px}
+  .fx-list div{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
+  .fx-list i{height:22px;border-radius:4px;border:1px solid rgba(238,237,233,.25)}
+  .fx-list b{font:900 18px/1.1 var(--display);font-stretch:125%;text-transform:uppercase;display:block}
+  .fx-list span{color:#c9c9c6;font-size:15.5px}
+  .belt{clip-path:none}
+}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+
+/* aviso de proposta */
+.proposta{position:fixed;left:16px;bottom:58px;z-index:55;max-width:calc(100% - 32px);display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(23,24,27,.94);border:1px solid rgba(238,237,233,.16);color:#d4d4d8;font-size:12.5px;line-height:1.3;text-decoration:none;box-shadow:0 12px 30px -12px rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s,opacity .25s,transform .25s}
+.proposta:hover{border-color:var(--accent)}
+.proposta b{color:#fff}
+.proposta i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.proposta.away{opacity:0;transform:translateY(12px);pointer-events:none}
+@media(max-width:560px){.proposta{left:12px;max-width:calc(100% - 24px);bottom:42px;padding:9px 13px;font-size:11.5px;border-radius:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#hero" aria-label="Wiggers Brothers Jiu-Jitsu, início">
+      <img src="assets/logo.png" alt="" width="40" height="40">
+      <b>Wiggers Brothers<small>Jiu-Jitsu Academy</small></b>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#turmas">Turmas</a>
+      <a href="#faixas">Faixas</a>
+      <a href="#horarios">Horários</a>
+      <a href="#familia">Família</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-p" data-wa="Oi! Vi o site e quero agendar uma aula experimental na Wiggers Brothers." href="#aula"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.3Z"/></svg><span>Aula experimental</span></a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero" aria-label="Abertura">
+  <div class="stage">
+    <div aria-hidden="true">
+      <div class="ph a"><img src="assets/tatame.jpg" alt="" fetchpriority="high"></div>
+      <div class="ph ab"><img src="assets/tatame-blur.jpg" alt=""></div>
+      <div class="ph bb"><img src="assets/equipe-blur.jpg" alt=""></div>
+      <div class="ph b"><img src="assets/equipe.jpg" alt=""></div>
+      <div class="light"></div>
+      <div class="side"></div>
+      <div class="vig"></div>
+      <div class="film"></div>
+    </div>
+
+    <div class="band b1" data-a="0" data-b="0.22" data-ramp="0.07">
+      <div class="inner">
+        <span class="tag">Vila Bom Princípio · Cachoeirinha</span>
+        <p class="lead"><span class="sr">Todo mundo começa de faixa branca.</span><span class="soft" aria-hidden="true">Todo mundo começa de faixa branca.</span><span class="sharp" aria-hidden="true">Todo mundo começa de faixa branca.</span></p>
+      </div>
+    </div>
+    <div class="band b2" data-a="0.25" data-b="0.46" data-ramp="0.07">
+      <div class="inner"><p class="lead" data-mode="grid">Sem pressa. Sem ego. Uma aula de cada vez.</p></div>
+    </div>
+    <div class="band b3" data-a="0.55" data-b="0.75" data-ramp="0.07">
+      <div class="inner"><p class="lead" data-mode="rise">Quem te recebe no tatame já foi iniciante um dia.</p></div>
+    </div>
+    <div class="band b4" data-a="0.79" data-b="1" data-ramp="0.14">
+      <div class="inner">
+        <span class="tag step2">Wiggers Brothers Jiu-Jitsu Academy</span>
+        <h1 class="lead" data-mode="settle">Disciplina que vira família.</h1>
+        <p class="sub step2">Jiu-jitsu para adultos, kids e baby kids, de segunda a sexta, na Vila Bom Princípio em Cachoeirinha.</p>
+        <div class="row step3">
+          <a class="btn btn-p" data-wa="Oi! Vi o site e quero agendar uma aula experimental na Wiggers Brothers." href="#aula">Agendar aula experimental</a>
+          <a class="btn btn-g" href="#horarios">Ver horários</a>
+        </div>
+        <div class="meta step3">
+          <span class="chip"><i class="dot" aria-hidden="true"></i><span class="next">Próxima aula: confira a grade</span></span>
+          <span class="chip"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 no Google</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue" aria-hidden="true">Role para entrar<i></i></div>
+    <div class="beltbar" aria-hidden="true"><div class="fill"></div><span class="blabel">Faixa branca</span></div>
+  </div>
+</section>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ TURMAS ============ -->
+<section class="sec turmas" id="turmas">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">Turmas</span>
+      <h2>Um tatame.<br>Três começos.</h2>
+      <p>Tem turma para quem nunca pisou num tatame, para quem quer voltar a treinar e para os pequenos que precisam gastar energia no lugar certo.</p>
+    </div>
+    <div class="grid">
+      <article class="card kids rv" style="--i:0">
+        <div class="belt-edge" aria-hidden="true"></div>
+        <div class="pic"><img src="assets/kids.jpg" alt="Duas crianças de kimono treinando jiu-jitsu no tatame da academia" loading="lazy"></div>
+        <div class="body">
+          <h3>Kids e Baby Kids</h3>
+          <div class="when"><span>Baby Kids · ter e qui · 17h</span><span>Kids · seg a sex · 18h</span></div>
+          <p>Os pequenos aprendem a cair, levantar e respeitar o colega, brincando. Os maiores ganham foco, confiança e amigos de tatame.</p>
+        </div>
+      </article>
+      <article class="card adulto rv" style="--i:1">
+        <div class="belt-edge" aria-hidden="true"></div>
+        <div class="pic"><img src="assets/adulto.jpg" alt="Duas alunas treinando finalização no tatame" loading="lazy"></div>
+        <div class="body">
+          <h3>Adulto</h3>
+          <div class="when"><span>Manhã · almoço · noite</span><span>NoGi na sexta</span></div>
+          <p>Kimono de segunda a quinta, NoGi na sexta. Você treina no seu ritmo, do primeiro dia até onde quiser chegar.</p>
+        </div>
+      </article>
+    </div>
+    <div class="muay rv">
+      <div><b>Muay Thai</b><br><span>Para quem quer trocar golpes em pé também.</span></div>
+      <span class="mono">Terça e quinta · 21h</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAIXAS (assinatura) ============ -->
+<section class="faixas on-dark" id="faixas" aria-labelledby="fx-title">
+  <div class="fx-stage">
+    <div class="wrap">
+      <div class="fx-top">
+        <div>
+          <span class="kick">O caminho da faixa</span>
+          <h2 id="fx-title">Cada cor é uma história<br>de quem não desistiu.</h2>
+        </div>
+        <div class="tog" role="group" aria-label="Escolher faixas">
+          <button type="button" data-set="adulto" aria-pressed="true">Adulto</button>
+          <button type="button" data-set="kids" aria-pressed="false">Kids</button>
+        </div>
+      </div>
+
+      <div class="beltwrap" aria-hidden="true">
+        <svg class="belt" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <defs>
+            <pattern id="stitch" width="14" height="120" patternUnits="userSpaceOnUse">
+              <path d="M0 14H8M0 30H8M0 46H8M0 62H8M0 78H8M0 94H8M0 106H8" stroke="rgba(0,0,0,.22)" stroke-width="1.4"/>
+            </pattern>
+            <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>
+            </linearGradient>
+          </defs>
+          <g class="cols"></g>
+          <rect x="0" y="6" width="1200" height="108" rx="6" fill="url(#stitch)"/>
+          <rect x="0" y="6" width="1200" height="108" rx="6" fill="url(#shade)"/>
+          <rect x="0" y="6" width="1200" height="108" rx="6" fill="none" stroke="rgba(238,237,233,.22)" stroke-width="1.5"/>
+          <rect class="pont" x="880" y="6" width="220" height="108" fill="#0d0e10"/>
+          <rect x="880" y="6" width="220" height="108" fill="none" stroke="rgba(238,237,233,.16)"/>
+          <g class="graus">
+            <rect class="gr" x="1062" y="6" width="16" height="108" fill="#f4f3ef"/>
+            <rect class="gr" x="1032" y="6" width="16" height="108" fill="#f4f3ef"/>
+            <rect class="gr" x="1002" y="6" width="16" height="108" fill="#f4f3ef"/>
+            <rect class="gr" x="972" y="6" width="16" height="108" fill="#f4f3ef"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="fx-info">
+        <div class="fx-num"><b class="fxn">01</b>de 05</div>
+        <div class="fx-txt" aria-live="polite"></div>
+        <div class="fx-dots" aria-hidden="true"></div>
+      </div>
+      <p class="fx-hint">Role para passar de faixa · cada traço branco é um grau</p>
+      <div class="fx-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HORÁRIOS ============ -->
+<section class="sec hor" id="horarios">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">Horários</span>
+      <h2>Tem horário que cabe<br>na sua rotina.</h2>
+      <p>Manhã, almoço e noite para os adultos. Fim de tarde para as crianças. Escolha a turma e veja os dias.</p>
+    </div>
+    <div class="bar rv" role="group" aria-label="Filtrar turma">
+      <button class="f" type="button" data-f="all" aria-pressed="true">Todas</button>
+      <button class="f" type="button" data-f="adulto" aria-pressed="false">Jiu-Jitsu Adulto</button>
+      <button class="f" type="button" data-f="nogi" aria-pressed="false">NoGi</button>
+      <button class="f" type="button" data-f="kids" aria-pressed="false">Kids</button>
+      <button class="f" type="button" data-f="baby" aria-pressed="false">Baby Kids</button>
+      <button class="f" type="button" data-f="muay" aria-pressed="false">Muay Thai</button>
+    </div>
+    <div class="grade rv" role="table" aria-label="Grade de horários"></div>
+    <div class="dia rv">
+      <div class="dias" role="group" aria-label="Escolher dia"></div>
+      <div class="lista" aria-live="polite"></div>
+    </div>
+    <p class="note rv">Grade de segunda a sexta. Para confirmar a turma ideal para você ou para o seu filho, é só chamar no WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ============ FAMÍLIA ============ -->
+<section class="sec familia" id="familia">
+  <div class="wrap split">
+    <figure class="frame rv">
+      <img src="assets/graduacao.jpg" alt="Alunos kids da Wiggers Brothers segurando certificados de graduação, com os professores ao lado" loading="lazy">
+      <figcaption>Dia de graduação no tatame da Wiggers Brothers.</figcaption>
+    </figure>
+    <div class="txt">
+      <span class="kick rv">Família</span>
+      <h2 class="rv" style="--i:1">Cada faixa nova tem plateia.</h2>
+      <p class="rv" style="--i:2">Certificado na mão, pai e mãe na beira do tatame e o professor do lado. Aqui a graduação é festa, porque cada grau conta meses de treino, queda e recomeço.</p>
+      <p class="rv" style="--i:3">O filho treina às 18h, o pai e a mãe às 19h. Turmas diferentes, o mesmo tatame.</p>
+      <div class="nota rv" style="--i:4">
+        <b>5,0</b>
+        <div><span class="s" aria-hidden="true">★★★★★</span><small>Nota no Google, com 29 avaliações de alunos e famílias.</small></div>
+      </div>
+      <div class="mini rv" style="--i:5">
+        <div><b>Respeito</b><span>Cumprimentar, ouvir e cuidar do colega de treino.</span></div>
+        <div><b>Paciência</b><span>Cada faixa no seu tempo, sem atalho.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÚVIDAS ============ -->
+<section class="sec duv" id="duvidas">
+  <div class="wrap cols">
+    <div class="head rv">
+      <span class="kick">Dúvidas</span>
+      <h2>Antes do primeiro treino.</h2>
+      <p>As perguntas que quase todo mundo faz antes de pisar no tatame.</p>
+    </div>
+    <div class="faq rv" style="--i:1">
+      <div class="qa"><button type="button" aria-expanded="false">Nunca treinei e estou fora de forma. Posso começar?<i aria-hidden="true"></i></button><div class="a"><div><p>Pode, e é assim que quase todo mundo começa. O preparo vem com os treinos. Na primeira aula você aprende o básico no seu ritmo, sem precisar provar nada para ninguém.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Vou me machucar?<i aria-hidden="true"></i></button><div class="a"><div><p>O treino começa pelo básico: cair do jeito certo, respirar e bater para sair da posição. Bateu, o colega solta na hora. Cuidar do parceiro de treino é regra no tatame.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Com que idade meu filho pode começar?<i aria-hidden="true"></i></button><div class="a"><div><p>Temos a turma Baby Kids para os pequenos e a turma Kids para os maiores. Manda no WhatsApp a idade da criança e a gente indica a turma certa.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Preciso ter kimono na primeira aula?<i aria-hidden="true"></i></button><div class="a"><div><p>Não precisa comprar nada antes. Chama no WhatsApp e a gente explica o que trazer no primeiro dia.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Mulher treina aí?<i aria-hidden="true"></i></button><div class="a"><div><p>Treina, sim. As turmas adultas são mistas e tem mulher treinando com a gente no tatame.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">O que é NoGi?<i aria-hidden="true"></i></button><div class="a"><div><p>É o jiu-jitsu sem kimono, de bermuda e camiseta de treino. Na Wiggers Brothers a turma de NoGi treina na sexta, às 10h e às 20h.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AULA EXPERIMENTAL ============ -->
+<section class="sec aulaexp on-dark" id="aula">
+  <div class="wrap">
+    <div class="top-txt">
+      <span class="kick rv">Aula experimental</span>
+      <h2 class="rv" style="--i:1">Sua faixa branca<br>está esperando.</h2>
+      <p class="rv" style="--i:2">Escolha o horário, chame no WhatsApp e venha conhecer o tatame. O resto a gente te ensina lá dentro.</p>
+    </div>
+
+    <div class="tie rv" style="--i:3">
+      <svg viewBox="0 0 760 170" aria-hidden="true">
+        <g class="end l"><rect x="0" y="62" width="330" height="46" rx="4" fill="#f1f0ec"/><path d="M0 74H330M0 84H330M0 94H330" stroke="rgba(0,0,0,.1)"/></g>
+        <g class="end r"><rect x="430" y="62" width="330" height="46" rx="4" fill="#f1f0ec"/><path d="M430 74H760M430 84H760M430 94H760" stroke="rgba(0,0,0,.1)"/></g>
+        <g class="kn">
+          <rect x="-14" y="0" width="28" height="74" rx="3" fill="#e6e5e0" transform="translate(366 96) rotate(24)"/>
+          <rect x="-14" y="0" width="28" height="74" rx="3" fill="#e6e5e0" transform="translate(394 96) rotate(-24)"/>
+          <rect x="344" y="54" width="72" height="62" rx="14" fill="#f4f3ef"/>
+          <path d="M350 70h60M350 85h60M350 100h60" stroke="rgba(0,0,0,.12)"/>
+          <path d="M352 58c10 22 46 32 56 54" stroke="rgba(0,0,0,.18)" stroke-width="2" fill="none"/>
+        </g>
+      </svg>
+      <button class="hold" type="button"><span class="bg" aria-hidden="true"></span><span class="lb">Segure para amarrar a faixa</span></button>
+      <p class="msg" aria-live="polite">Segure o botão até o nó fechar.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" data-wa="Oi! Quero agendar minha aula experimental na Wiggers Brothers. Qual o melhor horário?" href="#aula"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.3Z"/></svg>Agendar pelo WhatsApp</a>
+        <a class="btn btn-g" href="#horarios">Ver horários</a>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="box rv"><h3>Endereço</h3><p>R. das Oliveiras, 175<br>Vila Bom Princípio<br>Cachoeirinha, RS</p><p style="margin-top:12px"><a href="https://www.google.com/maps/search/?api=1&query=Wiggers+Brothers+Jiu-jitsu+Academy+R.+das+Oliveiras+175+Cachoeirinha" target="_blank" rel="noopener">Abrir no mapa</a></p></div>
+      <div class="box rv" style="--i:1"><h3>Aulas</h3><p>Segunda a sexta<br>Das 10h às 21h<br>Adulto, Kids, Baby Kids, NoGi e Muay Thai</p></div>
+      <div class="box map rv" style="--i:2"><iframe title="Mapa da Wiggers Brothers Jiu-Jitsu Academy" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+das+Oliveiras,+175+-+Vila+Bom+Princ%C3%ADpio,+Cachoeirinha+-+RS&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="l"><img src="assets/logo.png" alt="" width="46" height="46"><div><b>Wiggers Brothers Jiu-Jitsu Academy</b>R. das Oliveiras, 175 · Cachoeirinha, RS</div></div>
+    <div>Oss. Até o próximo treino.</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+'use strict';
+/* Número do WhatsApp da academia, só dígitos com DDI e DDD. Ex: 5551999998888 */
+const WHATSAPP = '';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (e0, e1, p) => { const t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* WhatsApp */
+$$('[data-wa]').forEach(a => {
+  a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(a.dataset.wa);
+  a.target = '_blank'; a.rel = 'noopener';
+});
+
+/* abas escondidas pausam tudo */
+document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+
+/* ---------- divisão de texto ---------- */
+function rng(seed){ let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+$$('[data-mode]').forEach((el, n) => {
+  const text = el.textContent.trim(), mode = el.dataset.mode, r = rng(77 + n * 13);
+  const words = text.split(' ');
+  const total = text.replace(/ /g, '').length;
+  let ci = 0;
+  const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+  words.forEach((word, wi) => {
+    const w = document.createElement('span'); w.className = 'w';
+    if (mode === 'rise' || mode === 'settle') w.style.setProperty('--th', (wi / words.length * (mode === 'settle' ? .42 : .5)).toFixed(3));
+    if (mode === 'grid') {
+      [...word].forEach(ch => {
+        const c = document.createElement('span'); c.className = 'c'; c.textContent = ch;
+        c.style.setProperty('--th', (ci / total * .62 + r() * .06).toFixed(3));
+        c.style.setProperty('--jx', (-(26 + r() * 40)).toFixed(1) + 'px');
+        ci++; w.appendChild(c);
+      });
+    } else w.textContent = word;
+    vis.appendChild(w);
+    if (wi < words.length - 1) vis.appendChild(document.createTextNode(' '));
+  });
+  const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
+  el.textContent = ''; el.append(sr, vis);
+});
+
+/* ---------- próxima aula (da grade real) ---------- */
+const TIPOS = {
+  adulto:['Jiu-Jitsu','Adulto'], nogi:['NoGi','Adulto'], kids:['Jiu-Jitsu','Kids'],
+  baby:['Jiu-Jitsu','Baby Kids'], muay:['Muay Thai','Adulto']
+};
+const GRADE = [
+  ['10:00',{1:'adulto',3:'adulto',5:'nogi'}],
+  ['12:00',{2:'adulto',4:'adulto'}],
+  ['17:00',{2:'baby',4:'baby'}],
+  ['18:00',{1:'kids',2:'kids',3:'kids',4:'kids',5:'kids'}],
+  ['19:00',{1:'adulto',2:'adulto',3:'adulto',4:'adulto',5:'adulto'}],
+  ['20:00',{1:'adulto',2:'adulto',3:'adulto',4:'adulto',5:'nogi'}],
+  ['21:00',{2:'muay',4:'muay'}]
+];
+const DIAS = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function proxima(){
+  const now = new Date();
+  for (let add = 0; add < 8; add++) {
+    const d = new Date(now); d.setDate(now.getDate() + add);
+    const wd = d.getDay();
+    for (const [h, m] of GRADE) {
+      if (!m[wd]) continue;
+      const [hh, mm] = h.split(':').map(Number);
+      if (add === 0 && (hh * 60 + mm) <= now.getHours() * 60 + now.getMinutes()) continue;
+      const quando = add === 0 ? 'hoje' : add === 1 ? 'amanhã' : DIAS[wd];
+      const t = TIPOS[m[wd]];
+      return `Próxima aula: ${quando}, ${hh}h · ${t[0]}${t[0] === 'Muay Thai' ? '' : ' ' + t[1]}`;
+    }
+  }
+  return '';
+}
+const nx = proxima(); if (nx) $$('.next').forEach(e => e.textContent = nx);
+
+/* ---------- entradas ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.addEventListener('transitionend', () => e.target.classList.add('done'), { once: true });
+}), { rootMargin: '0px 0px -12% 0px' });
+$$('.rv').forEach(el => io.observe(el));
+
+/* ---------- navegação ---------- */
+const top = $('#top'), heroEl = $('#hero');
+function navState(){ top.classList.toggle('solid', heroEl.getBoundingClientRect().bottom < 80); }
+addEventListener('scroll', navState, { passive: true }); navState();
+
+/* ============ HERO: a câmera entra no dojo ============ */
+const stage = $('.stage');
+const L = { a: $('.ph.a'), ab: $('.ph.ab'), bb: $('.ph.bb'), b: $('.ph.b'), light: $('.light'), side: $('.side'), fill: $('.beltbar .fill') };
+const bands = $$('.band').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, ramp: +el.dataset.ramp || 0, op: -1, k: -1, pe: null }));
+const bar = $('.beltbar'), blabel = $('.blabel');
+bands.slice(0, 3).forEach(bd => { const i = document.createElement('i'); i.style.left = (bd.b * 100) + '%'; bar.appendChild(i); bd.tick = i; });
+const LABELS = ['Faixa branca', 'Primeiro grau', 'Segundo grau', 'Terceiro grau'];
+const cache = new Map();
+function setStyle(el, prop, val){ const key = el; let c = cache.get(key); if (!c) cache.set(key, c = {}); if (c[prop] === val) return; c[prop] = val; el.style[prop] = val; }
+
+function heroProgress(){
+  const r = heroEl.getBoundingClientRect(); const range = heroEl.offsetHeight - innerHeight;
+  return range > 0 ? clamp(-r.top / range, 0, 1) : 0;
+}
+
+let loadK = 0;
+const NARROW = matchMedia('(max-width: 720px), (orientation: portrait) and (max-width: 1024px)');
+NARROW.addEventListener('change', () => { cache.clear(); if (scrubOn) renderHero(shown); });
+function renderHero(p){
+  // fase 1: o tatame vazio, a luz acendendo, a câmera avançando para a parede
+  const sa = lerp(1.04, 1.62, smooth(0, .54, p));
+  setStyle(L.a, 'transform', `translate3d(0,${(-2 * smooth(0, .54, p)).toFixed(2)}%,0) scale(${sa.toFixed(4)})`);
+  setStyle(L.ab, 'transform', `scale(${sa.toFixed(4)})`);
+  setStyle(L.ab, 'opacity', smooth(.38, .5, p).toFixed(3));
+  // fase 2: a batida de desfoque, e a equipe aparece no mesmo lugar
+  const narrow = NARROW.matches;   // celular ou tablet em pé: a equipe fica centralizada, o texto embaixo
+  const sb = lerp(1.36, narrow ? 1.08 : 1.2, smooth(.44, .8, p));
+  const tx = narrow ? 0 : lerp(0, 9, smooth(.76, 1, p));
+  const tb = `translate3d(${tx.toFixed(2)}%,0,0) scale(${sb.toFixed(4)})`;
+  setStyle(L.bb, 'transform', tb); setStyle(L.b, 'transform', tb);
+  setStyle(L.bb, 'opacity', (smooth(.44, .51, p) * (1 - smooth(.58, .64, p))).toFixed(3));
+  setStyle(L.b, 'opacity', smooth(.5, .6, p).toFixed(3));
+  // luz
+  const light = lerp(.66, .42, smooth(0, .2, p)) + .14 * smooth(.44, .5, p) * (1 - smooth(.52, .62, p)) + .08 * smooth(.55, .65, p);
+  setStyle(L.light, 'opacity', light.toFixed(3));
+  setStyle(L.side, 'opacity', smooth(.72, .9, p).toFixed(3));
+  setStyle(L.fill, 'transform', `scaleX(${p.toFixed(4)})`);
+  updateCaptions(p);
+}
+
+function updateCaptions(p){
+  bands.forEach((bd, i) => {
+    const { a, b } = bd, f = Math.min(.035, (b - a) / 4);
+    const inn = i === 0 ? 1 : smooth(a, a + f, p);
+    const out = i === bands.length - 1 ? 1 : 1 - smooth(b - f, b, p);
+    const op = Math.round(inn * out * 1000) / 1000;
+    let k = clamp((p - a) / (bd.ramp || Math.min(.025, (b - a) * .35)), 0, 1);
+    if (i === 0) k = Math.max(k, loadK);
+    if (Math.abs(op - bd.op) > .002 || (op === 0) !== (bd.op === 0)) { bd.op = op; bd.el.style.opacity = op; bd.el.style.visibility = op < .01 ? 'hidden' : 'visible'; }
+    if (Math.abs(k - bd.k) > .008 || (k === 1 && bd.k !== 1) || (k === 0 && bd.k !== 0)) { bd.k = k; bd.el.style.setProperty('--k', k.toFixed(3)); }
+    const pe = op > .6 ? 'auto' : 'none';
+    if (pe !== bd.pe) { bd.pe = pe; bd.el.style.pointerEvents = pe; }
+    if (bd.tick) { const on = p >= b; if (on !== bd.on) { bd.on = on; bd.tick.classList.toggle('on', on); } }
+  });
+  const g = bands.slice(0, 3).filter(bd => p >= bd.b).length;
+  if (blabel.textContent !== LABELS[g]) blabel.textContent = LABELS[g];
+  heroEl.classList.toggle('past', p > .03);
+}
+
+let target = 0, shown = 0, rafId = null, lastTick = 0, heroOn = true, scrubOn = false;
+function tick(now){
+  const dt = Math.min(100, now - (lastTick || now)); lastTick = now;
+  shown += (target - shown) * (1 - Math.pow(1 - .14, dt / 16.667));
+  if (Math.abs(target - shown) < .0004 && loadK >= 1) { shown = target; rafId = null; lastTick = 0; }
+  else rafId = requestAnimationFrame(tick);
+  renderHero(shown);
+}
+function kick(){ if (rafId === null) rafId = requestAnimationFrame(tick); }
+function onScroll(){ target = heroProgress(); if (heroOn) kick(); }
+new IntersectionObserver(es => { heroOn = es[0].isIntersecting; if (heroOn && scrubOn) onScroll(); }).observe(heroEl);
+
+// rampa única de abertura da faixa um
+const t0 = performance.now();
+(function rampLoad(now){
+  loadK = clamp((now - t0 - 350) / 1400, 0, 1);
+  if (scrubOn) kick();
+  if (loadK < 1) requestAnimationFrame(rampLoad);
+})(t0);
+
+const GATES = [
+  '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
+  '(prefers-reduced-motion: reduce)'
+];
+function enableScrub(){
+  if (scrubOn) return; scrubOn = true;
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  bands.forEach(b => { b.op = -1; b.k = -1; b.pe = null; });
+  cache.clear();
+  target = shown = heroProgress();
+  renderHero(shown); onScroll();
+}
+function disableScrub(){
+  if (!scrubOn) return; scrubOn = false;
+  removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll);
+  if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+}
+function applyHeroMode(){ if (GATES.some(q => matchMedia(q).matches)) disableScrub(); else enableScrub(); }
+const MQLS = GATES.map(q => matchMedia(q));
+MQLS.forEach(m => m.addEventListener('change', applyHeroMode));
+applyHeroMode();
+
+/* ============ FAIXAS ============ */
+const SETS = {
+  adulto: [
+    ['Branca', '#f1f0ec', 'Aprender a cair, a respirar e a não ter pressa. Todo faixa preta já passou por aqui.'],
+    ['Azul', '#1f4fa8', 'A técnica começa a aparecer. Você já ajuda quem chegou depois de você.'],
+    ['Roxa', '#5b2f8c', 'Você entende o porquê de cada movimento, e o treino vira estudo.'],
+    ['Marrom', '#6b3e22', 'Detalhe, pressão e paciência. O jogo fica do seu jeito.'],
+    ['Preta', '#121315', 'Anos de tatame depois, chega a hora de ensinar quem está começando.']
+  ],
+  kids: [
+    ['Branca', '#f1f0ec', 'O primeiro dia no tatame. Cumprimentar, ouvir o professor e cair sem medo.'],
+    ['Cinza', '#8e9196', 'Os primeiros golpes e as primeiras amizades de treino.'],
+    ['Amarela', '#e9c22e', 'Mais foco, mais confiança e menos vergonha de tentar.'],
+    ['Laranja', '#e27a25', 'Já sabe ajudar o colega mais novo a aprender.'],
+    ['Verde', '#2f8f4e', 'A última faixa kids. A preparação para o tatame dos adultos.']
+  ]
+};
+const fxSec = $('#faixas'), cols = $('.belt .cols'), txt = $('.fx-txt'), dots = $('.fx-dots'), fxn = $('.fxn'), pont = $('.pont'), grs = $$('.belt .gr'), list = $('.fx-list');
+let setName = 'adulto', fxIdx = -1, fxG = -1;
+function buildSet(){
+  const s = SETS[setName];
+  cols.innerHTML = s.map(b => `<rect class="col" x="0" y="6" width="1200" height="108" rx="6" fill="${b[1]}"/>`).join('');
+  txt.innerHTML = s.map(b => `<div><h3>Faixa ${b[0].toLowerCase()}</h3><p>${b[2]}</p></div>`).join('');
+  dots.innerHTML = s.map(() => '<i></i>').join('');
+  list.innerHTML = s.map(b => `<div><i style="background:${b[1]}"></i><p><b>Faixa ${b[0].toLowerCase()}</b><span>${b[2]}</span></p></div>`).join('');
+  fxIdx = fxG = -1; renderFx();
+}
+function fxProgress(){
+  const r = fxSec.getBoundingClientRect(); const range = fxSec.offsetHeight - innerHeight;
+  return range > 0 ? clamp(-r.top / range, 0, .9999) : 0;
+}
+function renderFx(){
+  const q = RM.matches ? 0 : fxProgress();
+  const idx = Math.min(4, Math.floor(q * 5));
+  const g = Math.min(4, Math.floor((q * 5 - idx) * 5));
+  if (idx !== fxIdx) {
+    fxIdx = idx;
+    $$('.col', cols).forEach((c, i) => c.classList.toggle('on', i === idx));
+    $$('div', txt).forEach((c, i) => c.classList.toggle('on', i === idx));
+    $$('i', dots).forEach((c, i) => c.classList.toggle('on', i <= idx));
+    fxn.textContent = '0' + (idx + 1);
+    // a ponta da faixa preta é vermelha
+    pont.setAttribute('fill', setName === 'adulto' && idx === 4 ? '#b3141d' : '#0d0e10');
+  }
+  if (g !== fxG) { fxG = g; grs.forEach((r, i) => r.classList.toggle('on', i < g)); }
+}
+$$('.tog button').forEach(b => b.addEventListener('click', () => {
+  setName = b.dataset.set;
+  $$('.tog button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  buildSet();
+}));
+let fxRaf = null;
+addEventListener('scroll', () => { if (fxRaf === null) fxRaf = requestAnimationFrame(() => { fxRaf = null; renderFx(); }); }, { passive: true });
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $('.beltwrap').classList.add('drawn'); }), { threshold: .3 }).observe($('.beltwrap'));
+buildSet();
+
+/* ============ HORÁRIOS ============ */
+const grade = $('.grade'), lista = $('.lista'), diasEl = $('.dias');
+const today = new Date().getDay();
+let filtro = 'all', diaSel = today >= 1 && today <= 5 ? today : 1;
+const DN = ['', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'];
+function aulaHTML(t, extra = ''){ const x = TIPOS[t]; return `<div class="aula ${t}" data-t="${t}">${extra}<b>${x[0]}</b><span>${x[0] === 'Muay Thai' ? 'Em pé' : x[1]}</span></div>`; }
+grade.innerHTML = '<div class="hd" role="columnheader">Hora</div>' +
+  DN.slice(1).map((d, i) => `<div class="hd${i + 1 === today ? ' today' : ''}" role="columnheader">${d}</div>`).join('') +
+  GRADE.map(([h, m]) => `<div class="t" role="rowheader">${h}</div>` + [1,2,3,4,5].map(d => `<div class="cell${d === today ? ' todaycol' : ''}" role="cell">${m[d] ? aulaHTML(m[d]) : ''}</div>`).join('')).join('');
+diasEl.innerHTML = [1,2,3,4,5].map(d => `<button type="button" data-d="${d}" aria-pressed="${d === diaSel}">${DN[d].slice(0, 3)}</button>`).join('');
+function renderLista(){
+  const items = GRADE.filter(([, m]) => m[diaSel] && (filtro === 'all' || m[diaSel] === filtro))
+    .map(([h, m]) => `<div class="aula ${m[diaSel]}"><div><b>${TIPOS[m[diaSel]][0]}</b><br><span>${m[diaSel] === 'muay' ? 'Em pé' : TIPOS[m[diaSel]][1]}</span></div><span class="hr">${h}</span></div>`);
+  lista.innerHTML = items.length ? items.join('') : '<p class="vazio">Essa turma não tem aula neste dia. Tente outro dia.</p>';
+}
+function aplicaFiltro(){ $$('.aula', grade).forEach(a => a.classList.toggle('off', filtro !== 'all' && a.dataset.t !== filtro)); renderLista(); }
+$$('.f').forEach(b => b.addEventListener('click', () => { filtro = b.dataset.f; $$('.f').forEach(x => x.setAttribute('aria-pressed', x === b)); aplicaFiltro(); }));
+$$('button', diasEl).forEach(b => b.addEventListener('click', () => { diaSel = +b.dataset.d; $$('button', diasEl).forEach(x => x.setAttribute('aria-pressed', x === b)); renderLista(); }));
+aplicaFiltro();
+
+/* ============ DÚVIDAS ============ */
+$$('.qa button').forEach(b => b.addEventListener('click', () => {
+  const qa = b.parentElement, open = !qa.classList.contains('open');
+  qa.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+}));
+
+/* ============ AMARRE A FAIXA ============ */
+const tie = $('.tie'), hold = $('.hold'), kn = $('.tie .kn'), msg = $('.tie .msg'), lb = $('.hold .lb');
+const endL = $('.end.l'), endR = $('.end.r');
+let t = 0, holding = false, hRaf = null, hLast = 0, tied = false;
+function paintTie(){
+  const e = t * t * (3 - 2 * t);                       // easing: as pontas aceleram e assentam
+  const kt = clamp((t - .5) / .5, 0, 1), ke = 1 - Math.pow(1 - kt, 3);
+  hold.style.setProperty('--t', t.toFixed(3));
+  endL.style.transform = `translateX(${(e * 34).toFixed(1)}px)`;
+  endR.style.transform = `translateX(${(-e * 34).toFixed(1)}px)`;
+  kn.style.opacity = ke.toFixed(3);
+  kn.style.transform = `rotate(${((1 - ke) * -28).toFixed(1)}deg) scale(${(.45 + .55 * ke).toFixed(3)})`;
+}
+function finish(){
+  tied = true; t = 1; paintTie(); tie.classList.add('tied');
+  lb.textContent = 'Faixa amarrada'; msg.textContent = 'Pronto. Agora é só escolher o dia do primeiro treino.';
+}
+function hloop(now){
+  const dt = Math.min(64, now - (hLast || now)); hLast = now;
+  t = clamp(t + (holding ? dt / 1500 : -dt / 900), 0, 1);
+  paintTie();
+  if (t >= 1 && holding) { holding = false; hRaf = null; hLast = 0; finish(); return; }
+  if ((holding || t > 0) && !tied) hRaf = requestAnimationFrame(hloop); else { hRaf = null; hLast = 0; }
+}
+function startHold(e){
+  if (tied) return; if (e) e.preventDefault();
+  if (RM.matches) { finish(); return; }
+  holding = true; msg.textContent = 'Segurando... o nó está fechando.';
+  if (hRaf === null) hRaf = requestAnimationFrame(hloop);
+}
+function endHold(){ if (!holding) return; holding = false; if (!tied) msg.textContent = 'Quase. Segure mais um pouco.'; }
+hold.addEventListener('pointerdown', startHold);
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, endHold));
+hold.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) startHold(e); });
+hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') endHold(); });
+
+/* movimento reduzido ao vivo, nas duas direções */
+function pinToFinalStates(){ $('.beltwrap').classList.add('drawn'); if (holding || t > 0) finish(); }
+RM.addEventListener('change', e => { if (e.matches) pinToFinalStates(); else { applyHeroMode(); fxIdx = fxG = -1; renderFx(); } });
+if (RM.matches) pinToFinalStates();
+})();
+</script>
+<a class="proposta" href="https://sarmentoads.com.br/" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Proposta de site criada pela <b>Sarmento Ads</b>. Este não é o site oficial da Wiggers Brothers.</span></a>
+<script>
+{
+const n=document.querySelector('.proposta');
+const sel='a.btn,button,.chip,.aula,.f,.qa,.map,.hold,iframe,.tog';
+let t=false;
+function chk(){t=false;const r=n.getBoundingClientRect();let hit=false;
+ for(const el of document.querySelectorAll(sel)){const q=el.getBoundingClientRect();if(q.bottom<r.top-4||q.top>r.bottom+4||q.right<r.left||q.left>r.right)continue;if(n.contains(el))continue;hit=true;break}
+ n.classList.toggle('away',hit)}
+const go=()=>{if(!t){t=true;requestAnimationFrame(chk)}};
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);setTimeout(chk,300);setInterval(chk,1500);
+}
+</script>
+</body>
+</html>
