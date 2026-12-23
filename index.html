@@ -275,9 +275,145 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
   .cross{padding:var(--s4)}
 }
 @media (prefers-reduced-motion:reduce){.rv,.stagger>*{opacity:1;transform:none;transition:none}}
+
+/* ===== retoque: cidade de noite, mapa de dia ===== */
+:root{--sol:#00C46A;--tinta:#0B1F16}
+.pular{position:fixed;left:16px;top:-80px;z-index:99;background:var(--sol);color:#03130A;padding:12px 18px;border-radius:10px;font-weight:700}
+.pular:focus{top:12px}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.dia{--bg:#E6EEE8;--bg2:#DAE5DD;--card:#F3F8F4;--line:rgba(11,31,22,.17);--ink:#0B1F16;--mute:#40544A;--dim:#52665B;--green:#00703D;--green2:#00703D;background:var(--bg);color:var(--ink)}
+.dia .eyebrow:before{box-shadow:none}
+h2,h3{text-wrap:balance}
+.sec p{text-wrap:pretty}
+nav{color:#EAF3EE}
+nav.solid{background:rgba(5,14,10,.95)}
+.foot nav{background:none}
+
+/* abertura */
+.sticky{height:100vh;height:100svh}
+.vignette{background:linear-gradient(90deg,rgba(5,11,8,.86) 0%,rgba(5,11,8,.5) 32%,transparent 58%),linear-gradient(0deg,rgba(5,11,8,.92) 0%,rgba(5,11,8,.45) 34%,transparent 58%),linear-gradient(180deg,rgba(5,11,8,.75),transparent 18%)}
+.copy{bottom:clamp(124px,18vh,170px)}
+.copy h1,.copy .h{font-size:clamp(34px,min(5.4vw,10vh),84px);text-shadow:0 2px 30px rgba(5,11,8,.8)}
+.steps{top:34%}
+.step{color:#9DB3A7}
+.step i{background:#5E7368}
+.hero-cta{position:absolute;left:var(--gutter);bottom:clamp(40px,6vh,64px);z-index:4}
+.pbar i{width:100%;transform:scaleX(0);transform-origin:left}
+.ilustra{color:#93A99D;bottom:calc(var(--s4) + 56px)}
+.busca{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:99px;background:#F4F8F5;color:#13241B;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 14px 40px -10px rgba(0,0,0,.8)}
+.busca svg{width:15px;fill:none;stroke:#00703D;stroke-width:2.6;stroke-linecap:round}
+.busca:after{content:"";position:absolute;left:26px;bottom:-22px;width:7px;height:7px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 5px rgba(43,240,142,.25),0 0 18px var(--green2)}
+.busca:nth-child(1){left:57%;top:21%}.busca:nth-child(2){left:76%;top:35%}.busca:nth-child(3){left:60%;top:48%}.busca:nth-child(4){left:77%;top:62%}
+
+/* problema: comparação lado a lado */
+.comp{border-top:2px solid var(--ink)}
+.comp-l{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.comp-l>div{padding:var(--s4) var(--s4) var(--s4) 0}
+.comp-l>div+div{padding-left:var(--s4);background:var(--card)}
+.comp-l h3{font-size:clamp(22px,2.3vw,32px);margin-bottom:12px;position:relative;display:inline}
+.comp-l .ruim h3{background:linear-gradient(#B4471E,#B4471E) 0 56%/0 3px no-repeat;transition:background-size .9s .35s var(--ease)}
+.rv.in .ruim h3{background-size:100% 3px}
+.comp-l p{color:var(--mute);margin-top:12px;max-width:46ch}
+.comp-l .bom p{color:var(--ink)}
+.comp-h{color:var(--mute)}
+.comp-h>div{padding-top:14px;padding-bottom:14px}
+
+/* mapa do raio */
+.raio{display:grid;grid-template-columns:1.25fr 1fr;min-height:620px;background:#D5E1D8}
+.raio canvas{width:100%;height:100%;min-height:380px;display:block}
+.raio-t{background:var(--tinta);color:#EAF3EE;padding:clamp(32px,6vw,88px) var(--gutter) clamp(32px,6vw,88px) clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:var(--s3)}
+.raio-t h2{font-size:clamp(34px,4.2vw,62px)}
+.raio-t p{color:#A9BDB2;max-width:44ch}
+.raio-n{display:flex;align-items:baseline;gap:12px;font-stretch:125%;font-weight:900;font-size:clamp(64px,8vw,116px);line-height:1;color:#2BF08E;font-variant-numeric:tabular-nums}
+.raio-n small{font-size:.32em;color:#EAF3EE}
+.raio-t label{color:#EAF3EE;margin:0;font-size:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;padding:0;border:0;background:transparent;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#2BF08E var(--v,31%),rgba(234,243,238,.25) var(--v,31%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#2BF08E var(--v,31%),rgba(234,243,238,.25) var(--v,31%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;background:#EAF3EE;border:8px solid #00C46A}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#EAF3EE;border:8px solid #00C46A}
+
+/* dois caminhos que se juntam */
+.juncao{display:block;width:100%;height:150px;overflow:visible}
+.juncao path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.juncao{clip-path:inset(0 0 100% 0);transition:clip-path 1.6s .2s var(--ease)}
+.in .juncao{clip-path:inset(0)}
+.destino{width:max-content;max-width:100%;margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--wa);color:#04130B;font-weight:800;padding:18px 28px;border-radius:99px;font-size:18px}
+.destino svg{width:24px;fill:#04130B}
+
+/* para quem */
+.dia .seg{transition:padding .5s var(--ease),background .5s}
+.dia .seg .tags span{background:rgba(0,112,61,.1)}
+.dia .seg .rule{background:rgba(0,112,61,.07)}
+@media (hover:hover){.dia .seg:hover{background:var(--card);padding-left:var(--s3);padding-right:var(--s3)}}
+.seg{grid-template-columns:1fr 1.1fr}
+
+/* como funciona: rota com paradas */
+.rota{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);list-style:none}
+.rota:before,.rota:after{content:"";position:absolute;left:0;right:0;top:11px;height:3px;border-radius:3px;background:var(--line)}
+.rota:after{background:var(--sol);transform:scaleX(0);transform-origin:left;transition:transform 2s .2s var(--ease)}
+.rota.in:after{transform:none}
+.rota li{position:relative;padding-top:var(--s6);z-index:1}
+.rota li:before{content:"";position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:var(--bg);border:6px solid var(--sol)}
+.rota h3{font-size:clamp(22px,2vw,28px);margin:10px 0}
+.rota p{color:var(--mute);font-size:16px;max-width:34ch}
+.rota .mono{color:var(--green)}
+
+/* promessa e dúvidas */
+.promessa{background:var(--sol);color:#03130A}
+.promessa .eyebrow{color:#03130A}.promessa .eyebrow:before{background:#03130A;box-shadow:none}
+.promessa h2{font-size:clamp(42px,8vw,120px);max-width:12ch}
+.promessa p{color:#06291A;font-size:19px;font-weight:500}
+.duv{display:grid;grid-template-columns:1fr 1.5fr;gap:var(--s8);align-items:start}
+.duv .sec-head{position:sticky;top:110px;margin:0}
+.duv h2{font-size:clamp(38px,4.6vw,68px)}
+summary{min-height:44px}
+form small,.painel small,.legal{color:#8CA196}
+#f-raio{color:var(--green2);font-size:14px}
+input:not([type=range]),select{border-color:rgba(208,240,222,.34)}
+footer{margin-top:var(--s6)}
+
+@media (max-width:900px){
+  .sec{padding:88px 0}
+  .steps{top:84px}
+  .vignette{background:linear-gradient(0deg,rgba(5,11,8,.96) 0%,rgba(5,11,8,.72) 38%,transparent 62%),linear-gradient(180deg,rgba(5,11,8,.8),transparent 20%)}
+  .copy{bottom:132px}
+  .copy h1,.copy .h{font-size:clamp(31px,min(9.4vw,6.4vh),46px)}
+  .hero-cta{bottom:44px}
+  .ilustra{bottom:14px}
+  .busca{font-size:13px;padding:9px 13px}
+  .busca:nth-child(1){left:6%;top:18%}.busca:nth-child(2){left:30%;top:28%}.busca:nth-child(3){left:9%;top:39%}.busca:nth-child(4){display:none}
+  .toasts{top:112px;left:var(--gutter);right:var(--gutter);width:auto}
+  .toasts{top:100px;gap:8px}
+  .toast{padding:10px 14px;align-items:center}
+  .toast small,.toast:nth-child(3){display:none}
+  .toast p{font-size:13px;line-height:1.3}
+  .nav-links .btn{padding:10px 14px;font-size:13px}
+  .brand b{font-size:16px}.brand svg{width:24px}
+  .wa-float{font-size:0;gap:0;padding:15px}.wa-float svg{width:24px}
+  .comp-l{grid-template-columns:1fr}
+  .comp-h{display:none}
+  .comp-l>div{padding:var(--s3) 0}
+  .comp-l>div+div{padding:var(--s3);margin-bottom:var(--s3);border-radius:14px}
+  .raio{grid-template-columns:1fr}
+  .raio canvas{height:380px}
+  .raio-t{padding:var(--s6) var(--gutter)}
+  .juncao{height:80px}
+  .seg,.duv{grid-template-columns:1fr}
+  .duv{gap:var(--s4)}.duv .sec-head{position:static}
+  .rota{grid-template-columns:1fr;gap:var(--s4)}
+  .rota:before,.rota:after{left:11px;right:auto;top:0;bottom:0;width:3px;height:auto}
+  .rota:after{transform:scaleY(0);transform-origin:top}
+  .rota li{padding:0 0 0 var(--s6)}
+}
+@media (max-width:900px) and (max-height:700px){.busca:nth-child(3){display:none}}
+@media (pointer:coarse){.foot a,.nav-links a{min-height:44px;display:inline-flex;align-items:center}.nav-links a:not(.btn){display:none}}
+@media (min-width:901px) and (max-height:680px){.steps{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.juncao{clip-path:none}.rota:after{transform:none}}
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <nav id="nav">
   <a class="brand" href="/" aria-label="Sarmento Ads"><svg viewBox="0 0 165 148"><path fill-rule="evenodd" d="M96 0H165V25L107 62H165V86L71 148H0V124L57 86H0V62ZM40 62L97 25H126L68 62ZM39 124L97 86H126L68 124Z"/></svg><b>SARMENTO</b><small>ADS</small></a>
@@ -290,6 +426,7 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
   </div>
 </nav>
 
+<main id="conteudo" tabindex="-1">
 <!-- ============ CENA: do anúncio à conversa ============ -->
 <section id="cena" aria-label="Como o tráfego pago leva clientes da sua região até o seu WhatsApp">
   <div class="sticky">
@@ -302,6 +439,7 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
       <div class="step"><i></i><span>03 Intenção</span></div>
       <div class="step"><i></i><span>04 Conversa</span></div>
     </div>
+    <div class="buscas" aria-hidden="true"><span class="busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>advogado trabalhista perto de mim</span><span class="busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>dentista aberto agora</span><span class="busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>clínica de fisioterapia no centro</span><span class="busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>oficina mecânica perto</span></div>
     <div class="toasts" aria-hidden="true">
       <div class="toast"><div class="av"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></div><div><b>Nova conversa</b><p>Oi! Vi o anúncio. Vocês atendem caso de rescisão?</p><small>VIA GOOGLE · AGORA</small></div></div>
       <div class="toast"><div class="av"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></div><div><b>Nova conversa</b><p>Tem horário para avaliação esta semana?</p><small>VIA INSTAGRAM · AGORA</small></div></div>
@@ -313,6 +451,7 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
       <p class="h" data-a=".51" data-b=".74">E filtra quem tem <span class="serif">intenção de contratar.</span></p>
       <p class="h" data-a=".76" data-b="2">A conversa chega <span class="serif">no seu WhatsApp.</span></p>
     </div>
+    <a class="btn btn-primary hero-cta" href="#contato">Quero meu diagnóstico grátis</a>
     <span class="mono ilustra">Ilustração do funcionamento</span>
     <div class="scroll-hint mono">Role<span></span></div>
     <div class="pbar"><i id="pbar"></i></div>
@@ -320,23 +459,35 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
 </section>
 
 <!-- ============ ERROS ============ -->
-<section class="sec" id="erros">
+<section class="sec dia" id="erros">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="mono eyebrow">O problema</span>
       <h2>Impulsionar post <span class="serif">não é</span> tráfego pago.</h2>
-      <p>A maioria dos escritórios e clínicas já tentou anunciar e desistiu. Quase sempre o motivo é um destes três:</p>
+      <p>Já tentou anunciar e desistiu? Quase sempre o motivo é um destes três.</p>
     </div>
-    <div class="erros stagger">
-      <div class="erro"><span class="x">ERRO 01</span><h3>Botão "impulsionar"</h3><p>O Instagram mostra seu post para quem curte, não para quem contrata. Vira curtida, não vira cliente.</p><div class="fix"><b>O que fazemos:</b> campanhas no Gerenciador de Anúncios, com objetivo de conversa e público pela região.</div></div>
-      <div class="erro"><span class="x">ERRO 02</span><h3>Anúncio sem medição</h3><p>Sem saber de onde veio cada contato, não dá para saber o que está funcionando. O dinheiro some sem resposta.</p><div class="fix"><b>O que fazemos:</b> Pixel, conversões e rastreio de WhatsApp configurados antes do primeiro real.</div></div>
-      <div class="erro"><span class="x">ERRO 03</span><h3>Público errado</h3><p>Anunciar para o Brasil inteiro quando você atende num raio de 10 km é pagar para alcançar quem nunca vai aparecer.</p><div class="fix"><b>O que fazemos:</b> segmentação por raio, bairro e palavra-chave de quem já está procurando.</div></div>
+    <div class="comp">
+      <div class="comp-l comp-h mono"><div>O erro</div><div>O que eu faço</div></div>
+      <div class="comp-l rv"><div class="ruim"><h3>Apertar "impulsionar"</h3><p>O Instagram mostra o post para quem curte. Quem contrata nem fica sabendo.</p></div><div class="bom"><h3>Campanha feita para conversa</h3><p>Montada no Gerenciador de Anúncios, com público da sua região e o WhatsApp como destino.</p></div></div>
+      <div class="comp-l rv"><div class="ruim"><h3>Anunciar sem medir</h3><p>Sem saber de onde veio cada contato, o dinheiro some e ninguém explica.</p></div><div class="bom"><h3>Medição antes do primeiro real</h3><p>Pixel, conversões e rastreio do WhatsApp prontos antes de o anúncio ir ao ar.</p></div></div>
+      <div class="comp-l rv"><div class="ruim"><h3>Falar com o Brasil inteiro</h3><p>Quem mora longe vê o anúncio, você paga, e a pessoa nunca vai aparecer.</p></div><div class="bom"><h3>Só quem pode chegar até você</h3><p>Anúncio por raio, por bairro e pela palavra que a pessoa digita no Google.</p></div></div>
     </div>
   </div>
 </section>
 
+<!-- ============ RAIO (momento interativo) ============ -->
+<section class="raio" id="raio-sec" aria-label="Escolha o raio de atendimento">
+  <canvas id="raio-mapa" aria-hidden="true"></canvas>
+  <div class="raio-t">
+    <h2>De quão longe <span class="serif" style="color:var(--green2)">vem o seu cliente?</span></h2>
+    <div class="raio-n"><span id="raio-km">10</span><small>km de raio</small></div>
+    <div><label for="raio">Arraste para mudar o raio do anúncio</label><input type="range" id="raio" min="1" max="30" value="10"></div>
+    <p>São <b id="raio-area" style="color:#EAF3EE">314</b> km² em volta do seu endereço. O anúncio aparece aí dentro, e o seu dinheiro também fica aí.</p>
+    <div><a class="btn btn-primary" href="#contato">Quero anunciar nesse raio</a></div>
+  </div>
+</section>
+
 <!-- ============ PLATAFORMAS ============ -->
-<section class="sec" id="plataformas" style="padding-top:0">
+<section class="sec" id="plataformas">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="mono eyebrow">Google + Meta</span>
@@ -350,7 +501,7 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
           <p>A pessoa digita o problema dela no Google. Seu escritório ou clínica aparece no topo, com botão para ligar ou chamar.</p>
           <ul><li>Pesquisa por palavra-chave</li><li>Google Maps e "perto de mim"</li><li>Ligação e WhatsApp com um toque</li></ul>
         </div>
-        <div class="mock"><div class="q">🔍 advogado trabalhista perto de mim</div><div class="ad"><small>Patrocinado</small><b>Advocacia Trabalhista · Atendimento hoje</b><span>Fale com um advogado pelo WhatsApp. Centro · Aberto agora</span></div></div>
+        <div class="mock"><div class="q"><span aria-hidden="true">🔍</span> advogado trabalhista perto de mim</div><div class="ad"><small>Patrocinado</small><b>Advocacia Trabalhista · Atendimento hoje</b><span>Fale com um advogado pelo WhatsApp. Centro · Aberto agora</span></div></div>
       </div>
       <div class="pcard m">
         <div>
@@ -362,38 +513,37 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
         <div class="feed"><div class="fh"><i></i><b>Sua clínica</b>&nbsp;· Patrocinado</div><div class="fimg">Avaliação com horário marcado esta semana</div><div class="fcta"><span>Gravataí e região</span><b>Enviar mensagem</b></div></div>
       </div>
     </div>
+    <div class="rv" aria-hidden="true"><svg class="juncao" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" stroke="#00C46A" d="M25 0C25 60 50 40 50 100"/><path pathLength="1" stroke="#7DA2FF" d="M75 0C75 60 50 40 50 100"/></svg><div class="destino"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Seu WhatsApp</div></div>
   </div>
 </section>
 
 <!-- ============ PARA QUEM ============ -->
-<section class="sec" id="para-quem" style="padding-top:0">
+<section class="sec dia" id="para-quem">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="mono eyebrow">Para quem</span>
       <h2>Feito para quem <span class="serif">atende perto.</span></h2>
     </div>
     <div class="segs">
-      <div class="seg rv"><span class="n">01</span><h3>Escritórios de advocacia</h3><div><p>Aparecer para quem pesquisa a sua área de atuação na sua cidade, com anúncios informativos e sóbrios.</p><div class="tags"><span>Trabalhista</span><span>Família</span><span>Previdenciário</span><span>Empresarial</span></div><div class="rule">Campanhas dentro do Provimento 205/2021 da OAB: sem promessa de resultado e sem captação indevida.</div></div></div>
-      <div class="seg rv"><span class="n">02</span><h3>Clínicas e consultórios</h3><div><p>Agenda cheia com pacientes da região, para os procedimentos que você quer vender mais.</p><div class="tags"><span>Odontologia</span><span>Estética</span><span>Fisioterapia</span><span>Medicina</span></div><div class="rule">Anúncios respeitando as regras de publicidade do seu conselho profissional.</div></div></div>
-      <div class="seg rv"><span class="n">03</span><h3>Negócios locais</h3><div><p>Quem precisa de movimento na porta ou no WhatsApp: serviços, lojas, oficinas, restaurantes e prestadores da sua região.</p><div class="tags"><span>Serviços</span><span>Comércio</span><span>Oficinas</span><span>Alimentação</span></div></div></div>
+      <div class="seg rv"><h3>Escritórios de advocacia</h3><div><p>Aparecer para quem pesquisa a sua área de atuação na sua cidade, com anúncios informativos e sóbrios.</p><div class="tags"><span>Trabalhista</span><span>Família</span><span>Previdenciário</span><span>Empresarial</span></div><div class="rule">Campanhas dentro do Provimento 205/2021 da OAB: sem promessa de resultado e sem captação indevida.</div></div></div>
+      <div class="seg rv"><h3>Clínicas e consultórios</h3><div><p>Anúncios para pacientes da sua região, focados nos procedimentos que você quer atender mais.</p><div class="tags"><span>Odontologia</span><span>Estética</span><span>Fisioterapia</span><span>Medicina</span></div><div class="rule">Anúncios respeitando as regras de publicidade do seu conselho profissional.</div></div></div>
+      <div class="seg rv"><h3>Negócios locais</h3><div><p>Quem precisa de movimento na porta ou no WhatsApp: serviços, lojas, oficinas, restaurantes e prestadores da sua região.</p><div class="tags"><span>Serviços</span><span>Comércio</span><span>Oficinas</span><span>Alimentação</span></div></div></div>
     </div>
   </div>
 </section>
 
 <!-- ============ MÉTODO ============ -->
-<section class="sec" id="metodo" style="padding-top:0">
+<section class="sec" id="metodo">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="mono eyebrow">Como funciona</span>
       <h2>Do diagnóstico ao <span class="serif">primeiro contato.</span></h2>
     </div>
-    <div class="rv"><div class="linha"><i></i></div></div>
-    <div class="metodo stagger">
-      <div class="mstep"><div class="k">01</div><h3>Diagnóstico grátis</h3><p>Analiso seu negócio, sua região e seus concorrentes. Você sai sabendo onde está perdendo cliente.</p><div class="mono when">Antes de pagar nada</div></div>
-      <div class="mstep"><div class="k">02</div><h3>Estrutura</h3><p>Contas, Pixel, conversões, perfil do Google e o caminho até o WhatsApp prontos para medir tudo.</p><div class="mono when">Semana 1</div></div>
-      <div class="mstep"><div class="k">03</div><h3>Campanhas no ar</h3><p>Anúncios no Google e no Instagram com textos e criativos feitos para o seu público.</p><div class="mono when">Semana 1 a 2</div></div>
-      <div class="mstep"><div class="k">04</div><h3>Otimização</h3><p>Acompanho os números toda semana, corto o que não traz contato e reforço o que funciona.</p><div class="mono when">Todo mês</div></div>
-    </div>
+    <ol class="rota stagger">
+      <li><span class="mono">Antes de pagar nada</span><h3>Diagnóstico grátis</h3><p>Analiso seu negócio, sua região e seus concorrentes. Você sai sabendo onde está perdendo cliente.</p></li>
+      <li><span class="mono">Semana 1</span><h3>Estrutura</h3><p>Contas, Pixel, conversões, perfil do Google e o caminho até o WhatsApp prontos para medir tudo.</p></li>
+      <li><span class="mono">Semana 1 a 2</span><h3>Campanhas no ar</h3><p>Anúncios no Google e no Instagram com textos e criativos feitos para o seu público.</p></li>
+      <li><span class="mono">Todo mês</span><h3>Otimização</h3><p>Acompanho os números toda semana, corto o que não traz contato e reforço o que funciona.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -401,7 +551,6 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
 <section class="sec" id="incluso" style="padding-top:0">
   <div class="wrap inc">
     <div class="rv">
-      <span class="mono eyebrow">O que está incluso</span>
       <h2 style="margin:var(--s3) 0 var(--s4)">Você enxerga <span class="serif">cada real.</span></h2>
       <ul>
         <li><i>✓</i>Gestão de campanhas no Google Ads e no Meta Ads</li>
@@ -432,9 +581,9 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="sec" id="faq">
-  <div class="wrap">
-    <div class="sec-head rv"><span class="mono eyebrow">Perguntas</span><h2>Dúvidas <span class="serif">frequentes.</span></h2></div>
+<section class="sec dia" id="faq">
+  <div class="wrap duv">
+    <div class="sec-head rv"><h2>Dúvidas <span class="serif">frequentes.</span></h2></div>
     <div class="faq rv">
       <details><summary>Advogado pode anunciar no Google e no Instagram?</summary><p>Pode, desde que a publicidade seja informativa e siga o Provimento 205/2021 da OAB: sem promessa de resultado, sem mercantilização e sem captação indevida de clientela. Monto as campanhas dentro dessas regras.</p></details>
       <details><summary>Quanto preciso investir em anúncios?</summary><p>Depende da sua cidade, da concorrência e do serviço. Definimos o valor juntos no diagnóstico gratuito, começando por um orçamento que caiba no seu caixa e aumentando conforme os números aparecem. O dinheiro dos anúncios é pago direto ao Google e à Meta, separado da gestão.</p></details>
@@ -446,11 +595,11 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
 </section>
 
 <!-- ============ CONTATO ============ -->
-<section class="sec" id="contato" style="padding-top:0">
+<section class="sec" id="contato">
   <div class="wrap contato">
     <div class="side rv">
       <span class="mono eyebrow">Diagnóstico gratuito</span>
-      <h2>Descubra quanto cliente <span class="serif">você está deixando</span> na mesa.</h2>
+      <h2>Descubra onde você está <span class="serif">perdendo clientes.</span></h2>
       <p>Preencha em 30 segundos. Eu analiso o seu negócio e te chamo no WhatsApp com o que faria no seu lugar.</p>
       <ul><li>Sem compromisso</li><li>Análise da sua região e dos concorrentes</li><li>Resposta pelo WhatsApp</li></ul>
     </div>
@@ -467,7 +616,8 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
             <div><label for="f-seg">Segmento</label><select id="f-seg" required><option value="">Escolha</option><option>Advocacia</option><option>Clínica / saúde</option><option>Negócio local</option><option>Outro</option></select></div>
             <div><label for="f-inv">Já anuncia hoje?</label><select id="f-inv"><option value="Nunca anunciei">Nunca anunciei</option><option value="Só impulsiono posts">Só impulsiono posts</option><option value="Anuncio, sem resultado">Anuncio, sem resultado</option><option value="Anuncio e quero escalar">Anuncio e quero escalar</option></select></div>
           </div>
-          <div id="f-msg" class="form-msg err" hidden></div>
+          <div id="f-raio" hidden></div>
+          <div id="f-msg" role="alert" class="form-msg err" hidden></div>
           <button class="btn btn-primary" id="f-btn" type="submit" style="justify-content:center">Quero meu diagnóstico grátis →</button>
           <small>Seus dados são usados só para responder o seu pedido.</small>
         </div>
@@ -485,6 +635,8 @@ footer{padding:var(--s8) 0 var(--s6);border-top:1px solid var(--line);margin-top
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -507,99 +659,176 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
 
-/* ============ cena: canvas amarrado ao scroll ============ */
+/* ============ cena: cidade à noite amarrada ao scroll ============ */
+const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+let raioEscolhido=null;
 (function(){
   const sec=document.getElementById('cena'),cv=document.getElementById('mapa'),x=cv.getContext('2d');
   const steps=[...document.querySelectorAll('.step')],hs=[...document.querySelectorAll('.copy .h')];
   const toasts=[...document.querySelectorAll('.toast')],pbar=document.getElementById('pbar');
-  const hint=document.querySelector('.scroll-hint');
-  let W,H,D,pts=[],streets=[],pin,R,target=0,p=0;
+  const hint=document.querySelector('.scroll-hint'),buscas=[...document.querySelectorAll('.busca')];
+  const ANG=-.21,Z=1.3;
+  let W,H,D,pts=[],carros=[],cidade,pin,R,target=0,p=0,visivel=true,rodando=false,larg=0;
   function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+  // desenha a cidade uma vez só, num canvas à parte
+  function desenhaCidade(mob){
+    const r=rnd(77),c=document.createElement('canvas');c.width=W*Z;c.height=H*Z;const g=c.getContext('2d');
+    g.scale(Z,Z);g.fillStyle='#07130E';g.fillRect(0,0,W,H);
+    const L=Math.hypot(W,H)*1.15,q=(mob?58:84)*D,rua=(mob?7:9)*D,av=(mob?14:20)*D;
+    g.save();g.translate(W/2,H/2);g.rotate(ANG);
+    const xs=[],ys=[];let u=-L/2,i=0;
+    while(u<L/2){const w=q*(.75+r()*.8);xs.push([u,w]);u+=w+(i%4===3?av:rua);i++}
+    u=-L/2;i=0;while(u<L/2){const h=q*(.55+r()*.5);ys.push([u,h]);u+=h+(i%4===3?av:rua);i++}
+    // brilho das avenidas
+    carros=[];
+    xs.forEach(([a,w],k)=>{if(k%4===3){const m=a+w+av/2;g.fillStyle='rgba(255,214,150,.13)';g.fillRect(m-av*.32,-L/2,av*.64,L);carros.push({v:1,m,L})}});
+    ys.forEach(([a,h],k)=>{if(k%4===3){const m=a+h+av/2;g.fillStyle='rgba(255,214,150,.13)';g.fillRect(-L/2,m-av*.32,L,av*.64);carros.push({v:0,m,L})}});
+    // quarteirões, prédios e janelas acesas
+    for(const [bx,bw] of xs)for(const [by,bh] of ys){
+      if(r()<.05){g.fillStyle='#0C3322';g.beginPath();g.rect(bx,by,bw,bh);g.fill();
+        g.fillStyle='rgba(60,150,100,.28)';for(let n=0;n<9;n++){g.beginPath();g.arc(bx+r()*bw,by+r()*bh,(3+r()*4)*D,0,6.3);g.fill()}continue}
+      g.fillStyle='#0D2219';g.fillRect(bx,by,bw,bh);
+      const n=2+Math.floor(r()*3),lw=bw/n;
+      for(let k=0;k<n;k++)for(let j=0;j<2;j++){
+        const pad=2.2*D,lx=bx+k*lw+pad,ly=by+j*bh/2+pad,ww=lw-pad*2,hh=bh/2-pad*2,t=r();
+        g.fillStyle=t<.33?'#1A4230':t<.66?'#205039':'#163728';g.fillRect(lx,ly,ww,hh);
+        g.fillStyle='rgba(160,220,190,.10)';g.fillRect(lx,ly,ww,1*D);
+        const jan=Math.floor(r()*4);for(let m=0;m<jan;m++){g.fillStyle='rgba(255,'+(205+Math.floor(r()*30))+',150,'+(.25+r()*.5)+')';g.fillRect(lx+r()*(ww-3*D),ly+r()*(hh-3*D),2*D,2*D)}
+      }
+    }
+    g.restore();
+    // rio
+    const rio=()=>{g.beginPath();g.moveTo(W*.78,-20);g.bezierCurveTo(W*.7,H*.3,W*1.02,H*.45,W*.9,H*1.05)};
+    g.lineCap='round';rio();g.strokeStyle='#0F2C2C';g.lineWidth=(mob?46:92)*D;g.stroke();
+    rio();g.strokeStyle='#0B2126';g.lineWidth=(mob?38:80)*D;g.stroke();
+    rio();g.strokeStyle='rgba(120,200,200,.12)';g.lineWidth=1.5*D;g.setLineDash([30*D,46*D]);g.stroke();
+    return c;
+  }
   function build(){
-    D=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;
-    const mob=innerWidth<900, r=rnd(42);
-    pin={x:W*(mob?.5:.55),y:H*(mob?.5:.48)};R=Math.min(W,H)*(mob?.36:.3);
-    streets=[];const g=Math.max(W,H)/(mob?9:14);
-    for(let i=-1;i<W/g+2;i++)streets.push([i*g+r()*g*.4,0,i*g+r()*g*.4-H*.15,H]);
-    for(let j=-1;j<H/g+2;j++)streets.push([0,j*g+r()*g*.3,W,j*g+r()*g*.3+W*.05]);
-    const N=mob?520:1100;pts=[];
+    D=Math.min(devicePixelRatio||1,1.75);const alt=cv.clientHeight||innerHeight;larg=innerWidth;
+    W=cv.width=Math.round(innerWidth*D);H=cv.height=Math.round(alt*D);
+    const mob=innerWidth<900,r=rnd(42);
+    pin={x:W*(mob?.5:.66),y:H*(mob?.42:.44)};R=Math.min(W,H)*(mob?.34:.29);
+    cidade=desenhaCidade(mob);
+    const N=mob?260:620;pts=[];
     for(let i=0;i<N;i++){
-      const hx=r()*W,hy=r()*H,d=Math.hypot(hx-pin.x,hy-pin.y);
-      pts.push({hx,hy,d,delay:r()*.18,intent:r()<.3,sz:(r()*1.4+1)*D,ph:r()*6.28,ang:r()*6.28});
+      const perto=r()<.35,an=r()*6.28,ra=Math.sqrt(r())*R*1.15;
+      const hx=perto?pin.x+Math.cos(an)*ra:r()*W,hy=perto?pin.y+Math.sin(an)*ra:r()*H;
+      pts.push({hx,hy,d:Math.hypot(hx-pin.x,hy-pin.y),delay:r()*.18,intent:r()<.3,sz:(r()*1.1+1.1)*D,ph:r()*6.28,ang:r()*6.28});
     }
   }
   function prog(){const b=sec.getBoundingClientRect();return clamp(-b.top/(b.height-innerHeight),0,1)}
   function draw(t){
-    x.clearRect(0,0,W,H);
-    // ruas
-    const sA=seg(p,0,.15);
-    x.strokeStyle='rgba(120,180,150,'+(0.07*sA+0.02)+')';x.lineWidth=1*D;x.beginPath();
-    for(const s of streets){x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3])}x.stroke();
-    const regiao=ease(seg(p,.26,.46)), filtro=ease(seg(p,.51,.68)), viagem=ease(seg(p,.76,.95));
-    const curR=R*regiao;
-    // raio
+    if(calmo.matches)t=1200;
+    const regiao=ease(seg(p,.24,.44)),filtro=ease(seg(p,.51,.68)),viagem=ease(seg(p,.76,.95));
+    const z=1+.28*ease(seg(p,.08,.6)),curR=R*regiao;
+    x.setTransform(1,0,0,1,0,0);x.fillStyle='#07130E';x.fillRect(0,0,W,H);
+    // a câmera desce em direção ao negócio
+    x.translate(pin.x,pin.y);x.scale(z,z);x.translate(-pin.x,-pin.y);
+    x.drawImage(cidade,0,0,W,H);
+    // carros nas avenidas
+    x.save();x.translate(W/2,H/2);x.rotate(ANG);
+    carros.forEach((c,i)=>{for(let k=0;k<5;k++){
+      const s=((t*.045*D*(1+(i%3)*.25)+k*c.L/5+i*137*D)%c.L)-c.L/2,dir=(i+k)%2?1:-1,o=dir*4*D,cor=dir>0?'rgba(255,236,200,.85)':'rgba(255,110,90,.7)';
+      x.fillStyle=cor;c.v?x.fillRect(c.m+o,s*dir,1.8*D,7*D):x.fillRect(s*dir,c.m+o,7*D,1.8*D)}});
+    x.restore();
+    // fora do raio escurece
     if(regiao>0){
-      x.beginPath();x.arc(pin.x,pin.y,curR,0,6.29);
-      x.fillStyle='rgba(0,196,106,'+(0.05*(1-viagem))+')';x.fill();
-      x.strokeStyle='rgba(43,240,142,'+(0.55*(1-viagem))+')';x.lineWidth=1.5*D;x.setLineDash([6*D,8*D]);x.stroke();x.setLineDash([]);
-      // varredura de radar
-      const a=t/900;x.save();x.beginPath();x.moveTo(pin.x,pin.y);x.arc(pin.x,pin.y,curR,a,a+.5);x.closePath();
-      const gr=x.createRadialGradient(pin.x,pin.y,0,pin.x,pin.y,curR);gr.addColorStop(0,'rgba(43,240,142,0)');gr.addColorStop(1,'rgba(43,240,142,'+(.18*(1-viagem))+')');
-      x.fillStyle=gr;x.fill();x.restore();
+      x.fillStyle='rgba(4,12,8,'+(.62*regiao)+')';x.beginPath();x.rect(-W,-H,W*3,H*3);x.arc(pin.x,pin.y,Math.max(curR,1),0,6.2832,true);x.fill();
+      x.beginPath();x.arc(pin.x,pin.y,curR,0,6.2832);x.fillStyle='rgba(0,196,106,'+(.10*(1-viagem))+')';x.fill();
+      x.strokeStyle='rgba(43,240,142,'+(.85*(1-viagem*.7))+')';x.lineWidth=1.6*D;x.stroke();
+      const a=t/1100;x.beginPath();x.moveTo(pin.x,pin.y);x.arc(pin.x,pin.y,curR,a,a+.6);x.closePath();
+      const gr=x.createRadialGradient(pin.x,pin.y,0,pin.x,pin.y,Math.max(curR,1));gr.addColorStop(0,'rgba(43,240,142,0)');gr.addColorStop(1,'rgba(43,240,142,'+(.2*(1-viagem))+')');
+      x.fillStyle=gr;x.fill();
     }
-    // pontos
+    // pessoas
     for(const q of pts){
-      const app=ease(seg(p,q.delay*.6,q.delay*.6+.1)); if(app<=0)continue;
-      const dentro=q.d<curR;
-      let alpha=.35*app, col='190,215,205', sz=q.sz;
-      if(dentro){col='43,240,142';alpha=.9;sz=q.sz*1.3}
-      if(filtro>0){ if(dentro&&q.intent){alpha=1;sz=q.sz*(1.3+filtro*.6)} else {alpha*=1-filtro*.75} }
-      let px=q.hx+Math.sin(t/1400+q.ph)*2*D, py=q.hy+Math.cos(t/1600+q.ph)*2*D;
+      const dentro=q.d<curR;let alpha=.8,col='226,240,233',sz=q.sz;
+      if(regiao>0&&!dentro)alpha*=1-regiao*.7;
+      if(dentro){col='43,240,142';alpha=.95;sz*=1.25}
+      if(filtro>0){if(dentro&&q.intent)sz*=1+filtro*.7;else alpha*=1-filtro*.8}
+      let px=q.hx+Math.sin(t/1400+q.ph)*2*D,py=q.hy+Math.cos(t/1600+q.ph)*2*D;
       if(dentro&&q.intent&&viagem>0){
-        const k=ease(clamp((viagem-q.delay*.8)/.6,0,1));
-        const mx=(px+pin.x)/2+Math.cos(q.ang)*60*D, my=(py+pin.y)/2+Math.sin(q.ang)*60*D;
-        px=(1-k)*(1-k)*px+2*(1-k)*k*mx+k*k*pin.x; py=(1-k)*(1-k)*py+2*(1-k)*k*my+k*k*pin.y;
-        sz*=1-k*.6; if(k>.97)continue;
-        if(k>0&&k<.97){x.strokeStyle='rgba(43,240,142,'+(.25*(1-k))+')';x.lineWidth=1*D;x.beginPath();x.moveTo(px,py);x.lineTo(lerp(px,pin.x,.12),lerp(py,pin.y,.12));x.stroke()}
-      } else if(viagem>0){alpha*=1-viagem*.6}
-      x.fillStyle='rgba('+col+','+alpha+')';x.beginPath();x.arc(px,py,sz,0,6.29);x.fill();
+        const k=ease(clamp((viagem-q.delay*.8)/.6,0,1));if(k>.97)continue;
+        const mx=(px+pin.x)/2+Math.cos(q.ang)*60*D,my=(py+pin.y)/2+Math.sin(q.ang)*60*D;
+        px=(1-k)*(1-k)*px+2*(1-k)*k*mx+k*k*pin.x;py=(1-k)*(1-k)*py+2*(1-k)*k*my+k*k*pin.y;sz*=1-k*.5;
+        if(k>0){x.strokeStyle='rgba(43,240,142,'+(.4*(1-k))+')';x.lineWidth=D;x.beginPath();x.moveTo(px,py);x.lineTo(lerp(px,pin.x,.14),lerp(py,pin.y,.14));x.stroke()}
+      }
+      if(dentro&&q.intent){x.fillStyle='rgba(43,240,142,'+(.16*alpha)+')';x.beginPath();x.arc(px,py,sz*3,0,6.2832);x.fill()}
+      x.fillStyle='rgba('+col+','+alpha+')';x.beginPath();x.arc(px,py,sz,0,6.2832);x.fill();
     }
-    // pino do negócio -> vira o balão do WhatsApp
-    const pinA=ease(seg(p,.2,.3));
+    // negócio, que vira o balão do WhatsApp
+    const pinA=ease(seg(p,.18,.27));
     if(pinA>0){
-      const pulse=(Math.sin(t/300)+1)/2, wa=viagem;
-      const rr=(14+wa*22)*D;
-      x.beginPath();x.arc(pin.x,pin.y,rr+pulse*12*D,0,6.29);x.fillStyle='rgba(37,211,102,'+(.18*pinA)+')';x.fill();
-      x.beginPath();x.arc(pin.x,pin.y,rr,0,6.29);
-      x.fillStyle=wa>.05?'rgba(37,211,102,'+pinA+')':'rgba(0,196,106,'+pinA+')';x.shadowColor='#25D366';x.shadowBlur=30*D;x.fill();x.shadowBlur=0;
-      if(wa>.2){ // ícone de balão
-        x.fillStyle='rgba(255,255,255,'+clamp((wa-.2)*2,0,1)+')';const s=rr*.5;
-        x.beginPath();x.arc(pin.x,pin.y-s*.1,s,0,6.29);x.fill();
-        x.beginPath();x.moveTo(pin.x-s*.7,pin.y+s*.5);x.lineTo(pin.x-s*1.05,pin.y+s*1.05);x.lineTo(pin.x-s*.1,pin.y+s*.8);x.fill();
-      } else { x.fillStyle='rgba(4,19,11,'+pinA+')';x.beginPath();x.arc(pin.x,pin.y,rr*.35,0,6.29);x.fill() }
-      x.font='600 '+(12*D)+'px "JetBrains Mono",monospace';x.textAlign='center';
-      x.fillStyle='rgba(234,243,238,'+(pinA*(1-wa))+')';x.fillText('SEU NEGÓCIO',pin.x,pin.y+rr+26*D);
+      const pulse=(Math.sin(t/300)+1)/2,wa=viagem,rr=(12+wa*20)*D;
+      x.beginPath();x.arc(pin.x,pin.y,rr+pulse*11*D,0,6.2832);x.fillStyle='rgba(37,211,102,'+(.24*pinA)+')';x.fill();
+      x.beginPath();x.arc(pin.x,pin.y,rr,0,6.2832);x.fillStyle='rgba(37,211,102,'+pinA+')';x.shadowColor='#25D366';x.shadowBlur=30*D;x.fill();x.shadowBlur=0;
+      if(wa>.2){const s=rr*.5;x.fillStyle='rgba(255,255,255,'+clamp((wa-.2)*2,0,1)+')';
+        x.beginPath();x.arc(pin.x,pin.y-s*.1,s,0,6.2832);x.fill();
+        x.beginPath();x.moveTo(pin.x-s*.7,pin.y+s*.5);x.lineTo(pin.x-s*1.05,pin.y+s*1.05);x.lineTo(pin.x-s*.1,pin.y+s*.8);x.fill()
+      }else{x.fillStyle='rgba(4,19,11,'+pinA+')';x.beginPath();x.arc(pin.x,pin.y,rr*.35,0,6.2832);x.fill()}
+      const na=pinA*(1-wa);if(na>.01){x.font='500 '+(11*D)+'px "JetBrains Mono",monospace';x.textAlign='center';const tw=x.measureText('SEU NEGÓCIO').width+18*D,ty=pin.y+rr+14*D;
+        x.fillStyle='rgba(5,14,10,'+(.85*na)+')';x.fillRect(pin.x-tw/2,ty,tw,22*D);x.fillStyle='rgba(234,243,238,'+na+')';x.fillText('SEU NEGÓCIO',pin.x,ty+15*D)}
     }
   }
+  let ultimo=-1;
   function ui(){
+    if(p===ultimo)return;ultimo=p;
     const idx=p<.25?0:p<.5?1:p<.75?2:3;
     steps.forEach((s,i)=>{s.classList.toggle('on',i===idx);s.classList.toggle('done',i<idx)});
-    hs.forEach(h=>{const a=+h.dataset.a,b=+h.dataset.b,m=.05;const o=clamp(Math.min((p-a)/m,(b-p)/m),0,1);h.style.opacity=o;h.style.transform='translateY('+(1-o)*30+'px)'});
-    toasts.forEach((el,i)=>{const o=ease(seg(p,.84+i*.045,.88+i*.045));el.style.opacity=o;el.style.transform='translateY('+(1-o)*20+'px) scale('+(.96+.04*o)+')'});
-    pbar.style.width=(p*100)+'%';hint.style.opacity=1-clamp(p*10,0,1);
+    hs.forEach(h=>{const a=+h.dataset.a,b=+h.dataset.b,m=.04,o=clamp(Math.min((p-a)/m,(b-p)/m),0,1);h.style.opacity=o;h.style.transform='translateY('+(1-o)*30+'px)'});
+    buscas.forEach((b,i)=>{const o=1-ease(seg(p,.1+i*.02,.17+i*.02));b.style.opacity=o;b.style.transform='translateY('+(1-o)*-14+'px)'});
+    toasts.forEach((el,i)=>{const o=ease(seg(p,.84+i*.04,.88+i*.04));el.style.opacity=o;el.style.transform='translateY('+(1-o)*20+'px) scale('+(.96+.04*o)+')'});
+    pbar.style.transform='scaleX('+p+')';hint.style.opacity=1-clamp(p*10,0,1);
   }
-  function frame(t){p+= (target-p)*.12; if(Math.abs(target-p)<.0005)p=target; draw(t);ui(); requestAnimationFrame(frame)}
-  function onScroll(){target=prog(); if(document.hidden){p=target;draw(performance.now());ui()}}
-  build();target=p=prog();ui();
+  function frame(t){
+    if(!visivel){rodando=false;return}
+    p+=(target-p)*.14;if(Math.abs(target-p)<.0005)p=target;draw(t);ui();
+    if(calmo.matches&&p===target){rodando=false;return}
+    requestAnimationFrame(frame);
+  }
+  function liga(){if(!rodando&&visivel){rodando=true;requestAnimationFrame(frame)}}
+  function onScroll(){target=prog();if(document.hidden){p=target;draw(performance.now());ui()}else liga()}
+  build();target=p=prog();draw(0);ui();
+  new IntersectionObserver(e=>{visivel=e[0].isIntersecting;liga()}).observe(sec);
   addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',()=>{build();onScroll()});
-  requestAnimationFrame(frame);
+  // no celular a barra do navegador muda só a altura: não redesenha à toa
+  addEventListener('resize',()=>{if(innerWidth===larg&&innerWidth<900)return;build();ultimo=-1;target=prog();draw(performance.now());ui();liga()});
+  if(document.fonts)document.fonts.ready.then(()=>draw(performance.now()));
+  liga();
+})();
+
+/* ============ mapa do raio: o visitante arrasta ============ */
+(function(){
+  const cv=document.getElementById('raio-mapa'),x=cv.getContext('2d'),inp=document.getElementById('raio'),km=document.getElementById('raio-km'),area=document.getElementById('raio-area');
+  const nota=document.getElementById('f-raio');let casas=[],alvo=+inp.value,cur=0,on=false;
+  let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<420;i++)casas.push([r()*2-1,r()*2-1,r()]);
+  function draw(){
+    const D=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+    if(cv.width!==Math.round(w*D)){cv.width=Math.round(w*D);cv.height=Math.round(h*D)}
+    x.setTransform(D,0,0,D,0,0);x.fillStyle='#D5E1D8';x.fillRect(0,0,w,h);
+    const cx=w/2,cy=h/2,M=Math.min(w,h)/2,L=Math.hypot(w,h);
+    x.save();x.translate(cx,cy);x.rotate(-.21);
+    for(let i=-14;i<=14;i++){const g=L/22;x.lineWidth=i%4?2:7;x.strokeStyle='#F1F6F2';x.beginPath();x.moveTo(i*g,-L);x.lineTo(i*g,L);x.moveTo(-L,i*g*.8);x.lineTo(L,i*g*.8);x.stroke()}
+    x.restore();
+    x.strokeStyle='#A9CBC9';x.lineWidth=M*.16;x.beginPath();x.moveTo(w*.86,-20);x.bezierCurveTo(w*.7,h*.35,w*1.02,h*.5,w*.8,h+20);x.stroke();
+    const R=M*(.14+cur/30*.8);
+    x.beginPath();x.arc(cx,cy,R,0,6.2832);x.fillStyle='rgba(0,150,82,.2)';x.fill();x.strokeStyle='#007A43';x.lineWidth=2;x.stroke();
+    for(const c of casas){const px=cx+c[0]*w/2,py=cy+c[1]*h/2,d=Math.hypot(px-cx,py-cy)<R;x.fillStyle=d?'#006B3A':'rgba(11,31,22,.26)';x.beginPath();x.arc(px,py,d?3:2,0,6.2832);x.fill()}
+    x.beginPath();x.arc(cx,cy,11,0,6.2832);x.fillStyle='#0B1F16';x.fill();x.beginPath();x.arc(cx,cy,4,0,6.2832);x.fillStyle='#2BF08E';x.fill();
+  }
+  function passo(){cur+=(alvo-cur)*.16;if(Math.abs(alvo-cur)<.02||calmo.matches)cur=alvo;draw();if(cur!==alvo)requestAnimationFrame(passo);else on=false}
+  function muda(){alvo=+inp.value;km.textContent=alvo;area.textContent=Math.round(Math.PI*alvo*alvo).toLocaleString('pt-BR');inp.style.setProperty('--v',(alvo-1)/29*100+'%');inp.setAttribute('aria-valuetext',alvo+' quilômetros');if(!on){on=true;document.hidden?(cur=alvo,on=false,draw()):requestAnimationFrame(passo)}}
+  inp.addEventListener('input',()=>{muda();raioEscolhido=alvo;nota.hidden=false;nota.textContent='Raio escolhido no mapa: '+alvo+' km'});
+  inp.addEventListener('change',()=>{if(window.saTrack)saTrack('clique','Mapa do raio · '+inp.value+' km')});
+  addEventListener('resize',draw);cur=alvo;muda();draw();
 })();
 
 /* ============ nav, reveals, botão flutuante ============ */
 (function(){
   const nav=document.getElementById('nav'),wa=document.getElementById('wa-float');
-  const onS=()=>{nav.classList.toggle('solid',scrollY>40);wa.classList.toggle('show',scrollY>innerHeight*1.2)};
+  const onS=()=>{nav.classList.toggle('solid',scrollY>40);wa.classList.toggle('show',scrollY>document.getElementById('cena').offsetHeight-innerHeight*.5)};
   addEventListener('scroll',onS,{passive:true});onS();
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
   document.querySelectorAll('.rv,.stagger,#metodo .rv,#incluso').forEach(el=>io.observe(el));
@@ -620,7 +849,7 @@ const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
     btn.disabled=true;btn.textContent='Enviando…';
     const cidade=$('f-cidade').value.trim(),inv=$('f-inv').value;
     const lead={nome,whatsapp:wa,email:null,nome_negocio:$('f-negocio').value.trim()||null,segmento:seg,possui_site:null,site_url:null,
-      desafio:'Tráfego pago · '+inv+(cidade?' · '+cidade:''),status:'novo'};
+      desafio:'Tráfego pago · '+inv+(cidade?' · '+cidade:'')+(raioEscolhido?' · raio '+raioEscolhido+' km':''),status:'novo'};
     let err=null;try{if(!db)throw 1;({error:err}=await db.from('leads').insert([lead]))}catch(x){err=x}
     if(err){btn.disabled=false;btn.textContent='Quero meu diagnóstico grátis →';
       return erro('Não consegui enviar agora. Fale direto no WhatsApp: (51) 98021-1154.')}
@@ -677,7 +906,7 @@ const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
   track('visita', document.title.slice(0, 60));
 
   // até onde a pessoa rolou: registra cada seção uma vez por sessão
-  const secoes = [['cena','Topo'],['erros','Problema'],['plataformas','Google e Meta'],['para-quem','Para quem'],['metodo','Como funciona'],['faq','Dúvidas'],['contato','Formulário']];
+  const secoes = [['cena','Topo'],['erros','Problema'],['raio-sec','Mapa do raio'],['plataformas','Google e Meta'],['para-quem','Para quem'],['metodo','Como funciona'],['faq','Dúvidas'],['contato','Formulário']];
   const vistas = new Set();
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
