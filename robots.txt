@@ -4,5 +4,6 @@ Allow: /
 Disallow: /admin.html
 Disallow: /crm/
 Disallow: /propostas/
+Disallow: /sitesportfolio
 
 Sitemap: https://sarmentoads.com.br/sitemap.xml
