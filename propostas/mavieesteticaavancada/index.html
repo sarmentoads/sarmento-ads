@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://sarmentoads.com.br/propostas/mavieesteticaavancada/assets/og.jpg">
 <meta property="og:url" content="https://sarmentoads.com.br/propostas/mavieesteticaavancada/">
 <meta name="description" content="Estética avançada no centro de Gravataí com a Dra. Raquel Machado.">
-<link rel="icon" href="assets/fly.png">
+<link rel="icon" href="assets/fly.svg">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-weight:300;font-style:normal;font-display:swap;src:url(assets/cormorant-garamond-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:'Cormorant Garamond';font-weight:300;font-style:italic;font-display:swap;src:url(assets/cormorant-garamond-latin-300-italic.woff2) format('woff2')}
@@ -161,7 +161,6 @@ footer{padding:60px 24px 110px;text-align:center;font-size:13px;opacity:.75}
 .tag{max-width:150px;font-size:9px}
 }
 .still #hero{height:auto}.still .stage{position:relative;min-height:620px}.still .band,.still #portrait,.still #art,.still .cue,.still .prog{display:none}.still #finale{opacity:1;pointer-events:auto}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 #resultados{background:var(--wine);text-align:center}
 #resultados h2{margin-bottom:48px}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:34px}
@@ -182,7 +181,7 @@ footer{padding-bottom:110px!important}
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <nav id="nav">
-  <a class="brand" href="#"><img src="assets/fly.png" alt="">MA VIE</a>
+  <a class="brand" href="#"><img src="assets/fly.svg" alt="">MA VIE</a>
   <div class="links"><a href="#protocolos">Protocolos</a><a href="#sobre">A Dra.</a><a href="#resultados">Resultados</a><a href="#avaliacoes">Avaliações</a><a href="#clinica">Clínica</a></div>
   <a class="btn" data-wa>Agendar</a>
 </nav>
@@ -194,12 +193,12 @@ footer{padding-bottom:110px!important}
     <div class="shade"></div>
     <canvas id="dust" aria-hidden="true"></canvas>
     <div id="portrait"><div class="ring"></div><div class="ph"><img src="assets/raquel.jpg" alt="Dra. Raquel Machado"></div></div>
-    <img id="art" src="assets/fly.png" alt="">
+    <img id="art" src="assets/fly.svg" alt="">
     <div class="band" data-a="0" data-b="0.17"><span class="kick">Estética avançada · Gravataí</span><h1 data-split>A vida é sua. | *A *pele *também.</h1><p>Role devagar e veja a borboleta ganhar forma.</p></div>
     <div class="band" data-a="0.22" data-b="0.40"><span class="kick">Ponto de partida</span><h2 data-split>Cada pele tem a *sua *história.</h2><p>Por isso tudo começa com uma conversa e uma avaliação.</p></div>
     <div class="band" data-a="0.45" data-b="0.61"><span class="kick">O jeito MA VIE</span><h2 data-split>Explicado com calma. *Feito *com *cuidado.</h2><p>Você entende cada etapa antes de começar.</p></div>
     <div class="band" data-a="0.66" data-b="0.83"><span class="kick">Quem cuida de você</span><h2 data-split>Dra. Raquel *Machado.</h2><p>Há mais de 26 anos na área da saúde.</p></div>
-    <div id="finale"><img src="assets/logo.png" alt="MA VIE Estética Avançada"><p>Ma vie. Minha vida, em francês.</p><a class="btn" data-wa>Agendar minha avaliação</a></div>
+    <div id="finale"><img src="assets/logo.svg" alt="MA VIE Estética Avançada"><p>Ma vie. Minha vida, em francês.</p><a class="btn" data-wa>Agendar minha avaliação</a></div>
     <div class="cue" id="cue"></div><div class="prog"><i id="bar"></i></div>
   </div>
 </div>
@@ -227,7 +226,7 @@ footer{padding-bottom:110px!important}
     <span class="kick">Como funciona</span><h2>Segure e veja <em>florescer</em>.</h2>
     <button id="hold" aria-label="Segure para revelar as etapas do atendimento">
       <svg viewBox="0 0 250 250" aria-hidden="true"><circle cx="125" cy="125" r="118" stroke="#ffffff1f"/><circle id="arc" cx="125" cy="125" r="118" stroke="#f0d9a0" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
-      <img src="assets/fly.png" alt="">
+      <img src="assets/fly.svg" alt="">
     </button>
     <div class="holdtxt" id="holdtxt">Toque e segure</div>
     <div class="steps" id="steps">
@@ -293,7 +292,7 @@ footer{padding-bottom:110px!important}
 </section>
 
 <section id="fim">
-  <div class="frame rv"><img src="assets/logo.png" alt="MA VIE Estética Avançada"><h2>A sua vez de <em>florescer</em>.</h2><a class="btn" data-wa>Agendar pelo WhatsApp</a></div>
+  <div class="frame rv"><img src="assets/logo.svg" alt="MA VIE Estética Avançada"><h2>A sua vez de <em>florescer</em>.</h2><a class="btn" data-wa>Agendar pelo WhatsApp</a></div>
 </section>
 </main>
 <footer>MA VIE Estética Avançada · Dra. Raquel Machado · <span style="white-space:nowrap">(51) 98936-4585</span><br>Prévia de demonstração criada pela Sarmento Ads. Textos a confirmar pela clínica.</footer>
@@ -371,10 +370,10 @@ function drawDust(p,t){
 
 let target=0,shown=0,last=0,raf=0,visible=true,load0=0,lastP=-1;
 const prog=()=>clamp(-hero.getBoundingClientRect().top/(hero.offsetHeight-stage.clientHeight));
-function frame(now){raf=0;if(!visible||document.hidden||reduce.matches)return;
+function frame(now){raf=0;if(!visible||document.hidden)return;
  const dt=Math.min(100,now-(last||now));last=now;load0=load0||now;
  shown+=(target-shown)*(1-Math.pow(.86,dt/16.667));if(Math.abs(target-shown)<.0004)shown=target;
- const p=shown,t=now/1000,load=ss((now-load0)/1000,.15,1.9);
+ const p=shown,t=now/(reduce.matches?2600:1000),load=ss((now-load0)/1000,.15,1.9);
  if(uP){gl.uniform2f(uR,silk.width,silk.height);gl.uniform1f(uT,t);gl.uniform1f(uP,p);gl.uniform1f(uM,mob?1:0);gl.drawArrays(gl.TRIANGLES,0,3)}
  drawDust(p,t);
  /* borboleta real */
@@ -395,14 +394,14 @@ function frame(now){raf=0;if(!visible||document.hidden||reduce.matches)return;
  const fn=ss(p,.87,.95);fin.style.opacity=fn.toFixed(3);fin.style.transform=`translateY(${(1-fn)*34}px)`;fin.classList.toggle('on',fn>.6);
  cue.style.visibility=p>.03?'hidden':'visible';bar.style.transform=`scaleY(${p})`;
  raf=requestAnimationFrame(frame)}
-const run=()=>{if(!raf&&visible&&!document.hidden&&!reduce.matches){last=0;raf=requestAnimationFrame(frame)}};
+const run=()=>{if(!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(frame)}};
 
 const nav=$('#nav'),wa=$('#wa'),tag=$('#tag'),man=$('#man'),par=$('#par');
 man.innerHTML=man.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ms=[...man.children];
 function onScroll(){target=prog();const past=hero.getBoundingClientRect().bottom<80;
  nav.classList.toggle('solid',past);wa.classList.toggle('on',past&&$('#fim').getBoundingClientRect().top>innerHeight*.5);
- const r=man.getBoundingClientRect(),k=reduce.matches?1:clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.3));ms.forEach((s,i)=>s.classList.toggle('lit',i<k*ms.length));
- if(!reduce.matches){const q=par.parentElement.getBoundingClientRect();par.style.transform=`translateY(${-clamp((innerHeight-q.top)/(innerHeight+q.height))*10.7}%)`}
+ const r=man.getBoundingClientRect(),k=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.3));ms.forEach((s,i)=>s.classList.toggle('lit',i<k*ms.length));
+ {const q=par.parentElement.getBoundingClientRect();par.style.transform=`translateY(${-clamp((innerHeight-q.top)/(innerHeight+q.height))*10.7}%)`}
  run()}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{size();onScroll()});
@@ -418,10 +417,7 @@ function ht(now){const dt=Math.min(60,now-(hl||now));hl=now;H=clamp(H+(holding?d
 const go=v=>e=>{if(e.type==='keydown'&&e.key!==' '&&e.key!=='Enter')return;if(e.cancelable&&e.type!=='blur')e.preventDefault();holding=v;if(!hr){hl=0;hr=requestAnimationFrame(ht)}};
 hold.addEventListener('pointerdown',go(true));['pointerup','pointerleave','pointercancel','keyup','blur'].forEach(n=>hold.addEventListener(n,go(false)));hold.addEventListener('keydown',go(true));hold.addEventListener('contextmenu',e=>e.preventDefault());
 
-function mode(){root.classList.toggle('still',reduce.matches);if(reduce.matches){done=true;H=1;paint();fin.classList.add('on');fin.style.opacity=1;fin.style.transform='none';
-  requestAnimationFrame(()=>{size();if(uP){gl.uniform2f(uR,silk.width,silk.height);gl.uniform1f(uT,4);gl.uniform1f(uP,.9);gl.uniform1f(uM,mob?1:0);gl.drawArrays(gl.TRIANGLES,0,3)}ctx.clearRect(0,0,W,Hh)})}size();onScroll()}
-reduce.addEventListener('change',mode);
-const im=new Image();im.onload=()=>{makeParts(im);mode()};im.src=art.src;
+const im=new Image();im.onload=()=>{makeParts(im);size();onScroll()};im.src=art.src;
 size();onScroll();
 })();
 </script>
