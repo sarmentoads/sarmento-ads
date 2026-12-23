@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>if(!location.pathname.endsWith('/')&&!/\.[a-z0-9]+$/i.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a1419">
+<title>MA VIE Estética Avançada · Dra. Raquel Machado | Gravataí</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proposta de site: MA VIE Estética Avançada">
+<meta property="og:description" content="Estética avançada no centro de Gravataí com a Dra. Raquel Machado.">
+<meta property="og:image" content="https://sarmentoads.com.br/propostas/mavieesteticaavancada/assets/og.jpg">
+<meta property="og:url" content="https://sarmentoads.com.br/propostas/mavieesteticaavancada/">
+<meta name="description" content="Estética avançada no centro de Gravataí com a Dra. Raquel Machado.">
+<link rel="icon" href="assets/fly.png">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:300;font-style:normal;font-display:swap;src:url(assets/cormorant-garamond-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:300;font-style:italic;font-display:swap;src:url(assets/cormorant-garamond-latin-300-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-style:normal;font-display:swap;src:url(assets/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:300;font-style:normal;font-display:swap;src:url(assets/jost-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:400;font-style:normal;font-display:swap;src:url(assets/jost-latin-400-normal.woff2) format('woff2')}
+
+:root{--wine:#2a1419;--wine2:#3a1e25;--rose:#a27175;--blush:#d9b3b0;--ivory:#f6efe9;--ink:#2c1b1f;--gold:#c7a15a;--gold2:#f0d9a0;
+--fd:'Cormorant Garamond',Georgia,serif;--ff:'Jost',system-ui,sans-serif;--e:cubic-bezier(.2,.7,.15,1);
+--foil:linear-gradient(100deg,#9c7633,#f4dfa6 28%,#b88f45 50%,#fbeec4 72%,#9c7633)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--wine);color:var(--ivory);font:300 17px/1.7 var(--ff);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+h1,h2,h3,blockquote{font-family:var(--fd);font-weight:300;line-height:1.04;letter-spacing:-.005em}
+h2{font-size:clamp(40px,5.4vw,78px)}
+em{font-style:italic}
+.kick{font-size:11px;font-weight:400;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:22px}
+.w{width:min(1180px,100% - 48px);margin:auto}
+.foil{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 9s ease-in-out infinite alternate;padding:0 .06em .12em}
+@keyframes foil{to{background-position:100% 0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 34px;font:400 12px var(--ff);letter-spacing:.26em;text-transform:uppercase;color:#2a1419;background:var(--foil);background-size:220% 100%;transition:background-position .9s var(--e),transform .5s var(--e),box-shadow .5s var(--e)}
+.btn:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:0 18px 40px -16px #c7a15acc}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:60;background:var(--ivory);color:var(--ink);padding:10px}
+
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(20px,4vw,52px);transition:background .6s,padding .6s,backdrop-filter .6s}
+nav.solid{background:#2a1419d9;backdrop-filter:blur(14px);padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;font:400 22px var(--fd);letter-spacing:.3em}
+.brand img{width:40px}
+.links{display:flex;gap:34px;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.links a{opacity:.8;transition:opacity .3s,color .3s}.links a:hover{opacity:1;color:var(--gold2)}
+nav .btn{min-height:42px;padding:0 20px}
+
+#hero{height:560vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 80% at 68% 40%,#8d5a62,#2a1419)}
+#silk,#dust{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#1c0c10d9 0%,#1c0c1088 34%,transparent 58%),linear-gradient(0deg,#2a1419 0,transparent 22%),linear-gradient(180deg,#1c0c10aa,transparent 18%)}
+#art{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity;opacity:0;filter:drop-shadow(0 0 22px #f0d9a055)}
+#portrait{position:absolute;right:clamp(24px,9vw,150px);bottom:0;height:86%;aspect-ratio:760/1136;opacity:0;will-change:transform,opacity,clip-path}
+#portrait .ph{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden}
+#portrait img{width:100%;height:100%;object-fit:cover;will-change:transform}
+#portrait .ring{position:absolute;inset:-16px -16px 0;border:1px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0}
+.band{position:absolute;left:clamp(22px,7vw,110px);top:50%;width:min(600px,88vw);transform:translateY(-50%);opacity:0;pointer-events:none;text-shadow:0 2px 18px #1c0c10cc}
+.band h1,.band h2{font-size:clamp(46px,6.6vw,104px);line-height:1}
+.band p{font-size:18px;margin-top:26px;max-width:36ch;opacity:calc(var(--k,0)*1.6 - .6)}
+.band .wd{display:inline-block;--c:clamp(0,calc((var(--k,0) - var(--d,0))*2.6),1);opacity:var(--c);transform:translateY(calc((1 - var(--c))*.55em)) rotate(calc((1 - var(--c))*4deg))}
+.band em .wd,.band .wd.em{font-style:italic;color:var(--gold2)}
+#finale{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:30px;padding:70px 24px 0;opacity:0;pointer-events:none}
+#finale.on{pointer-events:auto}
+#finale img{width:min(560px,80vw,86vh)}
+#finale p{font:italic 300 clamp(22px,2.6vw,32px) var(--fd)}
+.cue{position:absolute;left:50%;bottom:22px;width:1px;height:58px;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:cue 2.6s var(--e) infinite}
+@keyframes cue{0%{transform:scaleY(0);opacity:0}40%{transform:scaleY(1);opacity:1}100%{transform:translateY(30px);opacity:0}}
+.prog{position:absolute;right:20px;top:34%;height:32%;width:1px;background:#ffffff26}.prog i{position:absolute;inset:0;background:var(--gold2);transform-origin:top;transform:scaleY(0)}
+
+section{position:relative;padding:clamp(90px,13vw,180px) 0}
+.light{background:var(--ivory);color:var(--ink)}
+.light .kick{color:#8a6527}
+#manifesto{text-align:center}
+#manifesto p{font:300 clamp(34px,4.6vw,66px)/1.22 var(--fd);max-width:20em;margin:auto}
+#manifesto p span{opacity:.13;transition:opacity .5s}
+#manifesto p span.lit{opacity:1}
+.thread{display:block;margin:0 auto;width:min(420px,70%);height:80px;fill:none;stroke:var(--gold);stroke-width:1}
+.thread path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--e)}
+.in .thread path,.thread.in path{stroke-dashoffset:0}
+
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.split header{position:sticky;top:120px}
+.row{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:42px 0;border-top:1px solid #2c1b1f22;position:relative}
+.row:before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--e)}
+.row:hover:before{transform:scaleX(1)}
+.row i{font:italic 300 28px var(--fd);color:#8a6527}
+.row h3{font-size:clamp(30px,3.4vw,46px);margin-bottom:8px;transition:transform .6s var(--e)}
+.row:hover h3{transform:translateX(10px)}
+.row p{max-width:44ch;opacity:.8}
+
+#ritual{text-align:center;background:radial-gradient(70% 60% at 50% 42%,#5a3039,var(--wine) 75%)}
+#hold{position:relative;width:250px;height:250px;margin:54px auto 16px;display:block;border:0;background:none;color:inherit;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hold svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#hold circle{fill:none;stroke-width:1.5}
+#hold img{position:absolute;inset:52px;width:146px;height:146px;object-fit:contain;transform:scale(calc(.82 + .28*var(--h,0)));opacity:calc(.5 + .5*var(--h,0));filter:drop-shadow(0 0 calc(var(--h,0)*24px) #f0d9a0)}
+.holdtxt{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:72px;text-align:left}
+.steps div{border-top:1px solid #ffffff22;padding-top:22px;opacity:.28;transform:translateY(8px);transition:opacity .7s var(--e),transform .7s var(--e),border-color .7s}
+.steps div.on{opacity:1;transform:none;border-color:var(--gold)}
+.steps h3{font-size:30px;margin-bottom:6px}
+.steps p{font-size:15px}
+
+#sobre{background:var(--rose)}
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.num{font:italic 300 clamp(150px,24vw,330px)/.8 var(--fd);text-align:center}
+.num small{display:block;font:400 12px var(--ff);letter-spacing:.42em;text-transform:uppercase;margin-top:34px}
+blockquote{font-size:clamp(30px,3.6vw,52px);line-height:1.16;font-style:italic}
+.sig{margin-top:28px;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+
+.score{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.score b{font:300 clamp(100px,14vw,190px)/1 var(--fd)}
+.stars{color:#a67c2e;letter-spacing:6px;font-size:20px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px}
+.quotes figure{border-left:1px solid var(--gold);padding-left:34px}
+.quotes figure+figure{margin-top:110px}
+.quotes blockquote{font-size:clamp(24px,2.5vw,34px);line-height:1.34}
+figcaption{margin-top:22px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+
+#clinica{padding-bottom:clamp(90px,10vw,140px)}
+.clin{display:grid;grid-template-columns:1.05fr .95fr;align-items:center}
+.shot{overflow:hidden;aspect-ratio:4/5;border-radius:999px 999px 0 0}
+.shot img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.info{background:var(--wine2);padding:clamp(30px,5vw,70px);margin-left:-60px;position:relative;border:1px solid #c7a15a55}
+.hr{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff1f;padding:14px 0}
+
+details{border-top:1px solid #2c1b1f26}details:last-of-type{border-bottom:1px solid #2c1b1f26}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:30px 0;font:400 clamp(23px,2.4vw,32px)/1.2 var(--fd)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:#8a6527;transition:transform .5s var(--e)}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 32px;max-width:60ch;opacity:.82}
+
+#fim{background:var(--rose);text-align:center;padding-inline:20px}
+.frame{position:relative;border:1px solid var(--gold2);max-width:980px;margin:auto;padding:clamp(56px,9vw,110px) 24px}
+.frame:before,.frame:after{content:"";position:absolute;top:30%;height:40%;width:12px;background:linear-gradient(180deg,#8f6b2b,#f7e6b4 30%,#b38a41 65%,#f0d9a0)}
+.frame:before{left:-6px}.frame:after{right:-6px}
+.frame img{width:min(340px,70%);margin-bottom:34px}
+.frame h2{margin-bottom:40px}
+footer{padding:60px 24px 110px;text-align:center;font-size:13px;opacity:.75}
+.wa{position:fixed;right:18px;bottom:18px;z-index:41;display:flex;align-items:center;gap:10px;background:#2a1419ee;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:13px 22px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .5s,transform .5s var(--e)}
+.wa.on{opacity:1;transform:none;pointer-events:auto}
+.tag{position:fixed;left:12px;bottom:12px;z-index:41;font-size:10px;line-height:1.4;letter-spacing:.06em;background:#000000a8;padding:7px 11px;border-radius:6px;max-width:210px;color:#fff}
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--e),transform 1.2s var(--e)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+.links{display:none}nav .btn{display:none}
+.shade{background:linear-gradient(0deg,#1c0c10f2 0,#1c0c10b0 30%,transparent 55%),linear-gradient(180deg,#1c0c10aa,transparent 16%)}
+.band{top:auto;bottom:13svh;transform:none;left:22px;width:calc(100% - 44px)}
+.band p{font-size:16px;margin-top:14px}
+#portrait{right:50%;transform-origin:bottom;height:50%;bottom:auto;top:11%;margin-right:calc(50svh * -.3346)}
+#portrait .ring{inset:-9px -9px 0}
+.split,.about,.quotes,.clin{grid-template-columns:1fr;gap:44px}
+.split header{position:static}
+.quotes figure+figure{margin-top:0}
+.steps{grid-template-columns:1fr 1fr}
+.info{margin:-60px 14px 0;gap:0}
+.tag{max-width:150px;font-size:9px}
+}
+.still #hero{height:auto}.still .stage{position:relative;min-height:620px}.still .band,.still #portrait,.still #art,.still .cue,.still .prog{display:none}.still #finale{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.tag{font-size:11px;max-width:min(400px,calc(100% - 180px));border-radius:99px;padding:9px 16px;bottom:18px;background:#1b0c10e8;border:1px solid #c7a15a66}
+.tag b{font-weight:400;color:var(--gold2)}
+@media (max-width:600px){.tag{font-size:10px;border-radius:14px;padding:8px 12px}}
+footer{padding-bottom:110px!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<nav id="nav">
+  <a class="brand" href="#"><img src="assets/fly.png" alt="">MA VIE</a>
+  <div class="links"><a href="#protocolos">Protocolos</a><a href="#sobre">A Dra.</a><a href="#avaliacoes">Avaliações</a><a href="#clinica">Clínica</a></div>
+  <a class="btn" data-wa>Agendar</a>
+</nav>
+
+<main id="main" tabindex="-1">
+<div id="hero">
+  <div class="stage">
+    <canvas id="silk" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div id="portrait"><div class="ring"></div><div class="ph"><img src="assets/raquel.jpg" alt="Dra. Raquel Machado"></div></div>
+    <img id="art" src="assets/fly.png" alt="">
+    <div class="band" data-a="0" data-b="0.17"><span class="kick">Estética avançada · Gravataí</span><h1 data-split>A vida é sua. | *A *pele *também.</h1><p>Role devagar e veja a borboleta ganhar forma.</p></div>
+    <div class="band" data-a="0.22" data-b="0.40"><span class="kick">Ponto de partida</span><h2 data-split>Cada pele tem a *sua *história.</h2><p>Por isso tudo começa com uma conversa e uma avaliação.</p></div>
+    <div class="band" data-a="0.45" data-b="0.61"><span class="kick">O jeito MA VIE</span><h2 data-split>Explicado com calma. *Feito *com *cuidado.</h2><p>Você entende cada etapa antes de começar.</p></div>
+    <div class="band" data-a="0.66" data-b="0.83"><span class="kick">Quem cuida de você</span><h2 data-split>Dra. Raquel *Machado.</h2><p>Há mais de 26 anos na área da saúde.</p></div>
+    <div id="finale"><img src="assets/logo.png" alt="MA VIE Estética Avançada"><p>Ma vie. Minha vida, em francês.</p><a class="btn" data-wa>Agendar minha avaliação</a></div>
+    <div class="cue" id="cue"></div><div class="prog"><i id="bar"></i></div>
+  </div>
+</div>
+
+<section id="manifesto" class="light">
+  <div class="w"><span class="kick">Manifesto</span>
+  <p id="man">Cuidar de si não é pressa nem excesso. É escolher, com calma, o que faz você se olhar no espelho e se reconhecer.</p>
+  <svg class="thread rv" viewBox="0 0 420 80" aria-hidden="true"><path pathLength="1" d="M0 50C70 50 110 10 170 22s20 60 -10 40 30-62 52-42-4 50 24 46 30-52 74-40 40 24 110 14"/></svg></div>
+</section>
+
+<section id="protocolos" class="light" style="padding-top:0">
+  <div class="w split">
+    <header class="rv"><span class="kick">Protocolos</span><h2>Cuidado desenhado para <em>você</em>.</h2></header>
+    <div>
+      <article class="row rv"><i>01</i><div><h3>Limpeza de pele</h3><p>Renova e prepara a pele. É também um bom primeiro encontro com a clínica.</p></div></article>
+      <article class="row rv"><i>02</i><div><h3>Marcas de acne</h3><p>Protocolo personalizado, montado depois de olhar de perto a textura e o histórico da sua pele.</p></div></article>
+      <article class="row rv"><i>03</i><div><h3>Papada</h3><p>Tratamento indicado caso a caso, para quem quer cuidar do contorno do rosto.</p></div></article>
+      <article class="row rv"><i>04</i><div><h3>Preenchimento</h3><p>Planejado com atenção à naturalidade e ao que combina com os seus traços.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="ritual">
+  <div class="w">
+    <span class="kick">Como funciona</span><h2>Segure e veja <em>florescer</em>.</h2>
+    <button id="hold" aria-label="Segure para revelar as etapas do atendimento">
+      <svg viewBox="0 0 250 250" aria-hidden="true"><circle cx="125" cy="125" r="118" stroke="#ffffff1f"/><circle id="arc" cx="125" cy="125" r="118" stroke="#f0d9a0" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+      <img src="assets/fly.png" alt="">
+    </button>
+    <div class="holdtxt" id="holdtxt">Toque e segure</div>
+    <div class="steps" id="steps">
+      <div><h3>Conversa</h3><p>Você conta o que incomoda e o que quer manter.</p></div>
+      <div><h3>Avaliação</h3><p>A pele é observada antes de qualquer indicação.</p></div>
+      <div><h3>Protocolo</h3><p>Cada etapa é explicada antes de começar.</p></div>
+      <div><h3>Retorno</h3><p>Acompanhamento para ver como a pele respondeu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="w about">
+    <div class="num rv">26<small>anos na saúde, e contando</small></div>
+    <div class="rv"><span class="kick" style="color:var(--gold2)">A Dra.</span>
+      <blockquote>“Nunca me acomodei. Sempre fui em busca de conhecimento e de novos horizontes.”</blockquote>
+      <p class="sig">Dra. Raquel Machado</p></div>
+  </div>
+</section>
+
+<section id="avaliacoes" class="light">
+  <div class="w">
+    <span class="kick">Quem já passou por aqui</span>
+    <div class="score rv"><b>5,0</b><div><div class="stars">★★★★★</div><p>37 avaliações no Google (dez/2026)</p></div></div>
+    <div class="quotes">
+      <figure class="rv"><blockquote>“Me explicou com calma e com clareza tudo que iríamos fazer. Me senti segura e os resultados foram ótimos!”</blockquote><figcaption>Gislaine G. · Google</figcaption></figure>
+      <figure class="rv"><blockquote>“Quero agradecer a Dra. Raquel Machado pelo atendimento acolhedor e por me entregar o resultado que sempre sonhei com o protocolo para marcas de acne personalizado.”</blockquote><figcaption>Gizelli O. · Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="clinica">
+  <div class="w clin">
+    <div class="shot rv"><img id="par" src="assets/sala.jpg" alt="Sala de atendimento da MA VIE"></div>
+    <div class="info rv"><span class="kick">A clínica</span><h2 style="margin-bottom:26px">No centro de <em>Gravataí</em>.</h2>
+      <p>Av. José Loureiro da Silva, 2251, sala 206<br>Centro, Gravataí/RS</p>
+      <div style="margin:26px 0 34px"><div class="hr"><span>Segunda a sexta</span><span>8h às 20h</span></div><div class="hr"><span>Sábado</span><span>9h às 18h</span></div></div>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=MA+VIE+Est%C3%A9tica+Avan%C3%A7ada+Gravata%C3%AD">Como chegar</a></div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="w split">
+    <header class="rv"><span class="kick">Antes de agendar</span><h2>Suas <em>dúvidas</em>.</h2></header>
+    <div class="rv">
+      <details><summary>Nunca fiz nenhum procedimento. Por onde começo?</summary><p>Pela avaliação. Você conta o que incomoda e a sua pele é observada antes de qualquer indicação.</p></details>
+      <details><summary>Tenho medo de ficar com o rosto artificial.</summary><p>Diga isso logo na conversa. O plano parte do que você quer mudar e também do que quer manter.</p></details>
+      <details><summary>Já tentei outros tratamentos. Vale avaliar de novo?</summary><p>Vale conversar. Conte o que já fez, porque isso ajuda a decidir o próximo passo. O resultado varia de pessoa para pessoa.</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende do protocolo indicado para você. O valor é explicado antes de começar.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="fim">
+  <div class="frame rv"><img src="assets/logo.png" alt="MA VIE Estética Avançada"><h2>A sua vez de <em>florescer</em>.</h2><a class="btn" data-wa>Agendar pelo WhatsApp</a></div>
+</section>
+</main>
+<footer>MA VIE Estética Avançada · Dra. Raquel Machado · <span style="white-space:nowrap">(51) 98936-4585</span><br>Prévia de demonstração criada pela Sarmento Ads. Textos a confirmar pela clínica.</footer>
+<a class="wa" id="wa" data-wa>WhatsApp</a>
+<a class="tag" id="tag" href="https://sarmentoads.com.br/" target="_blank" rel="noopener">Proposta de site criada pela <b>Sarmento Ads</b>. Este não é o site oficial da MA VIE.</a>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;root.classList.add('js');
+$$('[data-wa]').forEach(a=>{a.href='https://wa.me/5551989364585?text='+encodeURIComponent('Olá! Vim pelo site e gostaria de agendar uma avaliação.');a.target='_blank';a.rel='noopener'});
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t;
+let seed=7;const R=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+
+$$('[data-split]').forEach(h=>{const words=h.textContent.trim().split(' ');h.setAttribute('aria-label',h.textContent.replace(/\*|\| /g,''));h.textContent='';
+  words.forEach((w,i)=>{if(w==='|'){h.append(document.createElement('br'));return}const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.className='wd'+(w[0]==='*'?' em':'');s.textContent=w.replace('*','');s.style.setProperty('--d',(i/words.length*.55).toFixed(3));h.append(s,' ')})});
+
+const hero=$('#hero'),stage=$('.stage'),art=$('#art'),por=$('#portrait'),pimg=por.querySelector('img'),fin=$('#finale'),bands=$$('.band'),dust=$('#dust'),ctx=dust.getContext('2d'),silk=$('#silk'),cue=$('#cue'),bar=$('#bar');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* seda: shader */
+const gl=silk.getContext('webgl',{antialias:false});let uR,uT,uP,uM;
+if(gl){
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 r;uniform float t,p,m;
+ float H(vec2 q){float a=t*.11+p*3.2;vec2 w=q;
+  w+=.34*vec2(sin(q.y*2.1+a),cos(q.x*1.7-a*.8));
+  w+=.18*vec2(sin(w.y*3.7-a*1.3),cos(w.x*3.1+a));
+  return sin(w.x*3.4+w.y*2.2+a*.6)*.5+sin(w.x*1.6-w.y*4.1-a*.4)*.28+sin((w.x+w.y)*6.3+a)*.07;}
+ void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=(gl_FragCoord.xy-.5*r)/r.y*(1.25-.25*p);
+  float e=.006,h=H(q);vec3 n=normalize(vec3(-(H(q+vec2(e,0.))-h)/e*.34,-(H(q+vec2(0.,e))-h)/e*.34,1.));
+  vec3 L=normalize(vec3(.55,.6,.6));float d=clamp(dot(n,L),0.,1.);float s=pow(clamp(dot(n,normalize(L+vec3(0.,0.,1.))),0.,1.),28.);
+  vec3 c=mix(vec3(.13,.055,.075),vec3(.56,.35,.38),smoothstep(.05,1.,d));
+  c+=vec3(.95,.76,.50)*s*.42;
+  float glow=exp(-3.2*length((uv-mix(vec2(.70,.56),vec2(.5,.5),smoothstep(.82,1.,p)))*vec2(r.x/r.y,1.)));c+=vec3(.42,.25,.20)*glow*.55;
+  c*=mix(mix(.46,1.,smoothstep(.02,.72,uv.x)),1.,m);c*=1.-.5*pow(length(uv-.5),2.);
+  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)*.014;
+  gl_FragColor=vec4(c,1.);}`));
+ gl.linkProgram(pr);
+ if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  uR=gl.getUniformLocation(pr,'r');uT=gl.getUniformLocation(pr,'t');uP=gl.getUniformLocation(pr,'p');uM=gl.getUniformLocation(pr,'m')}else silk.style.display='none';
+}else silk.style.display='none';
+
+/* pó dourado */
+const sprite=document.createElement('canvas');sprite.width=sprite.height=32;{const g=sprite.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,246,214,1)');r.addColorStop(.22,'rgba(240,210,140,.85)');r.addColorStop(1,'rgba(200,150,70,0)');g.fillStyle=r;g.fillRect(0,0,32,32)}
+let W,Hh,mob,parts=[],S,cx,cy;
+const N=()=>mob?1300:2600;
+function size(){W=stage.clientWidth;Hh=stage.clientHeight;mob=W<=860;
+ const d=Math.min(devicePixelRatio||1,1.6);dust.width=W*d;dust.height=Hh*d;ctx.setTransform(d,0,0,d,0,0);
+ silk.width=Math.round(W*(mob?.6:.55));silk.height=Math.round(Hh*(mob?.6:.55));if(gl)gl.viewport(0,0,silk.width,silk.height);
+ S=mob?Math.min(W*.84,Hh*.44):Math.min(W*.42,Hh*.68);cx=mob?W*.5:W*.69;cy=mob?Hh*.32:Hh*.49;
+ art.style.width=S+'px'}
+function makeParts(img){
+ const c=document.createElement('canvas'),w=300,h=Math.round(300*img.naturalHeight/img.naturalWidth);c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0,w,h);
+ const d=g.getImageData(0,0,w,h).data,pts=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>90)pts.push([x/w-.5,(y/w)-h/w/2]);
+ parts=Array.from({length:2600},()=>{const t=pts[R()*pts.length|0];return{tx:t[0],ty:t[1],x:R()*1.3-.15,y:R()*1.2-.1,z:.25+R()*R()*1.6,ph:R()*6.283,d:R(),a:R()*6.283,v:.25+R()}})}
+function drawDust(p,t){
+ ctx.clearRect(0,0,W,Hh);ctx.globalCompositeOperation='lighter';
+ const n=Math.min(N(),parts.length),fly=ss(p,.61,.80),end=ss(p,.82,.95);
+ for(let i=0;i<n;i++){const o=parts[i];
+  const g=ss(p,.13+o.d*.13,.30+o.d*.13);
+  let x=o.x*W+Math.sin(t*.25*o.v+o.ph)*30,y=((o.y-t*.008*o.v-p*.5*o.z)%1.2+1.2)%1.2*Hh-.1*Hh+Math.cos(t*.3+o.ph)*14;
+  const tx=cx+o.tx*S+Math.sin(t*1.3+o.ph)*1.3,ty=cy+o.ty*S+Math.cos(t*1.1+o.ph)*1.3+Math.sin(t*.9)*6;
+  const sw=Math.sin(g*3.14159)*(1-g*.3)*120*o.v;
+  x=mix(x,tx,g)+Math.cos(o.a+g*4)*sw;y=mix(y,ty,g)+Math.sin(o.a+g*4)*sw;
+  if(fly>0){const k=fly*fly*(.35+o.z);x+=Math.cos(o.a)*k*W*.45;y+=Math.sin(o.a)*k*Hh*.45-fly*40*o.v}
+  const solid=ss(p,.40,.50)*(1-fly);
+  let al=mix(.35+.35*Math.sin(t*1.6*o.v+o.ph),.9,g*(1-fly));
+  al*=1-solid*.86;al*=1-end*.55;
+  const s=(o.z*mix(5.2,3.4,g*(1-fly)))*(1+fly*1.4*o.z)*(mob?.85:1);
+  if(al>.02){ctx.globalAlpha=clamp(al);ctx.drawImage(sprite,x-s,y-s,s*2,s*2)}}
+ ctx.globalAlpha=1}
+
+let target=0,shown=0,last=0,raf=0,visible=true,load0=0,lastP=-1;
+const prog=()=>clamp(-hero.getBoundingClientRect().top/(hero.offsetHeight-stage.clientHeight));
+function frame(now){raf=0;if(!visible||document.hidden||reduce.matches)return;
+ const dt=Math.min(100,now-(last||now));last=now;load0=load0||now;
+ shown+=(target-shown)*(1-Math.pow(.86,dt/16.667));if(Math.abs(target-shown)<.0004)shown=target;
+ const p=shown,t=now/1000,load=ss((now-load0)/1000,.15,1.9);
+ if(uP){gl.uniform2f(uR,silk.width,silk.height);gl.uniform1f(uT,t);gl.uniform1f(uP,p);gl.uniform1f(uM,mob?1:0);gl.drawArrays(gl.TRIANGLES,0,3)}
+ drawDust(p,t);
+ /* borboleta real */
+ const ai=ss(p,.39,.50),fo=ss(p,.61,.75),h=art.offsetHeight;
+ const ax=cx-S/2+fo*W*.3,ay=cy-h/2+Math.sin(t*.9)*6-fo*Hh*.7;
+ art.style.opacity=(ai*(1-ss(p,.66,.75))).toFixed(3);
+ art.style.transform=`translate3d(${ax}px,${ay}px,0) rotate(${fo*14+Math.sin(t*.7)*1.2}deg) scale(${1-fo*.45})`;
+ /* retrato */
+ const po=ss(p,.63,.74)*(1-ss(p,.835,.89));
+ por.style.opacity=po.toFixed(3);
+ por.style.clipPath=`inset(${(1-ss(p,.63,.76))*100}% -20px 0 -20px)`;
+ pimg.style.transform=`scale(${1.16-.16*ss(p,.63,.83)})`;
+ /* textos */
+ bands.forEach((b,i)=>{const a=+b.dataset.a,e=+b.dataset.b,f=.028;
+  const op=(i?ss(p,a,a+f):1)*(1-ss(p,e-f,e));
+  const k=i?clamp((p-a)/.06):Math.max(load,clamp(p/.06));
+  b.style.opacity=op.toFixed(3);b.style.setProperty('--k',k.toFixed(3))});
+ const fn=ss(p,.87,.95);fin.style.opacity=fn.toFixed(3);fin.style.transform=`translateY(${(1-fn)*34}px)`;fin.classList.toggle('on',fn>.6);
+ cue.style.visibility=p>.03?'hidden':'visible';bar.style.transform=`scaleY(${p})`;
+ raf=requestAnimationFrame(frame)}
+const run=()=>{if(!raf&&visible&&!document.hidden&&!reduce.matches){last=0;raf=requestAnimationFrame(frame)}};
+
+const nav=$('#nav'),wa=$('#wa'),tag=$('#tag'),man=$('#man'),par=$('#par');
+man.innerHTML=man.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ms=[...man.children];
+function onScroll(){target=prog();const past=hero.getBoundingClientRect().bottom<80;
+ nav.classList.toggle('solid',past);wa.classList.toggle('on',past&&$('#fim').getBoundingClientRect().top>innerHeight*.5);
+ const r=man.getBoundingClientRect(),k=reduce.matches?1:clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.3));ms.forEach((s,i)=>s.classList.toggle('lit',i<k*ms.length));
+ if(!reduce.matches){const q=par.parentElement.getBoundingClientRect();par.style.transform=`translateY(${-clamp((innerHeight-q.top)/(innerHeight+q.height))*10.7}%)`}
+ run()}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{size();onScroll()});
+document.addEventListener('visibilitychange',run);
+new IntersectionObserver(e=>{visible=e[0].isIntersecting;run()}).observe(hero);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
+
+/* segurar */
+const hold=$('#hold'),arc=$('#arc'),steps=$$('#steps div'),htxt=$('#holdtxt');let H=0,holding=false,hr=0,hl=0,done=false;
+const paint=()=>{hold.style.setProperty('--h',H.toFixed(3));arc.style.strokeDashoffset=1-H;steps.forEach((s,i)=>s.classList.toggle('on',done||H>(i+.6)/4.2))};
+function ht(now){const dt=Math.min(60,now-(hl||now));hl=now;H=clamp(H+(holding?dt/1900:-dt/900));if(H>=1){done=true;htxt.textContent='Floresceu'}if(done&&!holding)H=1;paint();
+ hr=(holding&&H<1)||(!holding&&!done&&H>0)?requestAnimationFrame(ht):0}
+const go=v=>e=>{if(e.type==='keydown'&&e.key!==' '&&e.key!=='Enter')return;if(e.cancelable&&e.type!=='blur')e.preventDefault();holding=v;if(!hr){hl=0;hr=requestAnimationFrame(ht)}};
+hold.addEventListener('pointerdown',go(true));['pointerup','pointerleave','pointercancel','keyup','blur'].forEach(n=>hold.addEventListener(n,go(false)));hold.addEventListener('keydown',go(true));hold.addEventListener('contextmenu',e=>e.preventDefault());
+
+function mode(){root.classList.toggle('still',reduce.matches);if(reduce.matches){done=true;H=1;paint();fin.classList.add('on');fin.style.opacity=1;fin.style.transform='none';
+  requestAnimationFrame(()=>{size();if(uP){gl.uniform2f(uR,silk.width,silk.height);gl.uniform1f(uT,4);gl.uniform1f(uP,.9);gl.uniform1f(uM,mob?1:0);gl.drawArrays(gl.TRIANGLES,0,3)}ctx.clearRect(0,0,W,Hh)})}size();onScroll()}
+reduce.addEventListener('change',mode);
+const im=new Image();im.onload=()=>{makeParts(im);mode()};im.src=art.src;
+size();onScroll();
+})();
+</script>
+</body>
+</html>
