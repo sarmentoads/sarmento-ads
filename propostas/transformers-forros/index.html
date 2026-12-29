@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>if(!location.pathname.endsWith('/')&&!/\.[a-z0-9]+$/i.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transformers Forros e Divisórias | Gravataí/RS</title>
+<meta name="description" content="Divisórias Eucatex, forro EPS e drywall. 30 anos em construção a seco. Somos de Gravataí e atendemos em todo o Rio Grande do Sul.">
+<meta name="theme-color" content="#10121A">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<!-- Proposta: trocar pelo domínio do cliente depois da compra -->
+<meta property="og:title" content="Proposta de site: Transformers Forros e Divisórias">
+<meta property="og:description" content="Divisórias Eucatex, forro EPS e drywall em Gravataí e em todo o Rio Grande do Sul.">
+<meta property="og:image" content="https://sarmentoads.com.br/propostas/transformers-forros/assets/hero-ending.jpg">
+<meta property="og:url" content="https://sarmentoads.com.br/propostas/transformers-forros/">
+<link rel="preload" href="assets/onest-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Transformers Forros e Divisórias","telephone":"+55-51-98480-8941","address":{"@type":"PostalAddress","addressLocality":"Gravataí","addressRegion":"RS","addressCountry":"BR"},"areaServed":{"@type":"State","name":"Rio Grande do Sul"},"openingHours":["Mo-Fr 08:00-18:00","Sa 08:00-12:00"]}</script>
+<style>
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(assets/onest-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(assets/onest-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Onest;font-weight:800;font-display:swap;src:url(assets/onest-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(assets/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+:root{
+  --canvas:#EFECE4; --panel:#F8F6F1; --ink:#10121A; --accent:#2236D9; --accent-hover:#1828AE;
+  --accent-muted:rgba(34,54,217,.16); --yellow:#FFC531; --text2:#4A4D57; --line:#C9CCD1;
+  --ease:cubic-bezier(.2,.7,.15,1); --ease2:cubic-bezier(.45,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:var(--ink);font:400 17px/1.55 Onest,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:-80px;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--accent-muted) 1px,transparent 1px),linear-gradient(90deg,var(--accent-muted) 1px,transparent 1px);
+  background-size:80px 80px;opacity:.45;animation:drift 90s linear infinite}
+@keyframes drift{to{transform:translate(80px,80px)}}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,64px)}
+p{margin:0}
+.mono{font:500 12px/1.3 Plex,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:100;background:var(--yellow);padding:10px 14px;border-radius:6px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.on-dark :focus-visible,.hero :focus-visible{outline-color:var(--yellow)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:4px;
+  font:600 16px/1 Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer;position:relative;transition:transform .25s var(--ease),background-color .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-y{background:var(--yellow);color:var(--ink)}.btn-y:hover{background:#FFD25C}
+.btn-b{background:var(--accent);color:#fff}.btn-b:hover{background:var(--accent-hover)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(239,236,228,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(16,18,26,.1)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav img{height:44px;width:auto;display:block;margin-left:-6px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:600}
+.nav ul a{text-decoration:none;padding:8px 0;display:block}
+.nav ul a:hover{color:var(--accent)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;height:780vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#3a3936}
+.poster,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:50% 50%}
+.stage video{opacity:0;transition:opacity .6s var(--ease);transform:translateZ(0)}
+.video-ready video{opacity:1}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 95% at 55% 45%,rgba(16,18,26,0) 55%,rgba(16,18,26,.38) 100%)}
+.band{position:absolute;left:4vw;bottom:calc(14px + 5vh);width:min(468px,39vw);opacity:0;visibility:hidden;color:var(--canvas)}
+.card{background:rgba(16,18,26,.93);border-radius:4px;border-top:4px solid var(--accent);box-shadow:0 24px 60px rgba(16,18,26,.35)}
+.card .field{display:flex;justify-content:space-between;gap:12px;padding:12px 24px;border-bottom:1px solid rgba(239,236,228,.16);color:#B9BDD0}
+.card .body{padding:20px 24px 24px}
+.card h1,.card h2{font-size:clamp(30px,3.3vw,46px)}
+.card h1{font-size:clamp(34px,3.6vw,54px)}
+.card p{margin-top:12px;color:#DADBE0}
+.card .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:20px}
+.card .hint{color:#B9BDD0;display:flex;align-items:center;gap:8px}
+.card .hint i{display:block;width:2px;height:20px;background:var(--yellow);animation:nudge 2.4s var(--ease2) -1s infinite}
+@keyframes nudge{0%,100%{transform:translateY(-4px) scaleY(.6)}50%{transform:translateY(4px) scaleY(1)}}
+
+/* title animations, driven by --k */
+.w{display:inline-block;--kc:clamp(0,(var(--k,0) - var(--th,0))*2.8,1);opacity:var(--kc)}
+.fx-up .w{transform:translateY(calc((1 - var(--kc))*22px))}
+.fx-grid .w{transform:translateX(calc((1 - var(--kc))*28px))}
+.fx-slide .w{transform:translateX(calc((1 - var(--kc))*-44px))}
+.fx-drop .w{transform:translateY(calc((1 - var(--kc))*-28px))}
+.fx-draw .w{transform:translateY(calc((1 - var(--kc))*10px))}
+.chalk{display:block;height:4px;margin-top:14px;background:var(--accent);transform-origin:left;transform:scaleX(clamp(0,(var(--k,0) - .25)*1.6,1))}
+.fx-draw .chalk{background:#6F80FF}
+
+.trena{position:absolute;left:0;right:0;bottom:0;height:14px;overflow:hidden;pointer-events:none}
+.trena b{position:absolute;inset:0;display:block;transform:translateX(-100%);
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 60px) left bottom/100% 9px no-repeat,
+    repeating-linear-gradient(90deg,rgba(16,18,26,.65) 0 1px,transparent 1px 12px) left bottom/100% 5px no-repeat,var(--yellow)}
+.trena b::after{content:"";position:absolute;right:0;top:0;bottom:0;width:7px;background:#9AA0AA}
+.ring{position:absolute;right:24px;bottom:34px;width:40px;height:40px;transform:rotate(-90deg);color:var(--yellow);transition:opacity .4s;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.video-ready .ring,.video-failed .ring,.static .ring{opacity:0}
+
+/* static hero */
+.static.hero{height:auto}
+.static .stage{position:relative;height:100svh;min-height:560px}
+.static video,.static .trena,.static .band:not(.b1),.static .hint{display:none}
+.static .b1{opacity:1;visibility:visible;--k:1}
+
+/* sections */
+main section.pad{padding:clamp(72px,11vw,140px) 0}
+.kicker{color:var(--accent);margin-bottom:16px;display:block}
+.lede{color:var(--text2);font-size:19px;margin-top:18px;max-width:46ch}
+.rule{display:block;width:100%;height:18px;overflow:visible}
+.rule path{stroke:var(--accent);stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease2)}
+.rule circle{fill:var(--yellow);opacity:0;transition:opacity .4s var(--ease) 1.2s}
+.rule.in path{stroke-dashoffset:0}.rule.in circle{opacity:1}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* plan */
+.plan{background:var(--accent);color:#fff;position:relative;overflow:hidden}
+.plan .kicker{color:var(--yellow)}
+.plan h2{font-size:clamp(30px,3.3vw,46px)}
+.quote h2{font-size:clamp(31px,3.8vw,52px)}
+.plan .lede{color:#E4E7FF}
+.plan-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"intro sheet" "result sheet";grid-template-rows:auto auto;gap:0 56px;align-content:center}
+.plan-intro{grid-area:intro;align-self:end}.plan-result{grid-area:result;align-self:start}.plan .sheet{grid-area:sheet;align-self:center}
+.count{display:flex;align-items:baseline;gap:14px;margin:36px 0 22px}
+.count b{font-weight:800;font-size:96px;line-height:.9;letter-spacing:-.04em;color:var(--yellow);min-width:.7em}
+.count span{font-size:24px;font-weight:600}
+.plan .row{display:flex;flex-wrap:wrap;gap:12px}
+.link-btn{background:none;border:1px solid rgba(255,255,255,.5);color:#fff}
+.link-btn:hover{background:rgba(255,255,255,.1)}
+.sheet{border:1px solid rgba(255,255,255,.35);padding:14px;border-radius:4px;
+  background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/28px 28px}
+.sheet svg{display:block;width:100%;height:auto}
+.sheet .sheet-foot{display:flex;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);color:#D5DAFF}
+.wall{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:square}
+.room{cursor:pointer;outline:none}
+.room .hit{fill:rgba(255,255,255,0);transition:fill .35s var(--ease)}
+.room:hover .hit{fill:rgba(255,255,255,.1)}
+.room .ghost{fill:none;stroke:var(--yellow);stroke-width:3;stroke-dasharray:10 9;transition:opacity .3s}
+.room .built{fill:none;stroke:#fff;stroke-width:8;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .9s var(--ease2),opacity .2s}
+.room .door{fill:none;stroke:var(--yellow);stroke-width:3;opacity:0;transition:opacity .35s var(--ease)}
+.room text{fill:#fff;font:600 22px Onest,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.room .plus{fill:var(--yellow)}
+.room[aria-pressed="true"] .hit{fill:rgba(16,18,26,.28)}
+.room[aria-pressed="true"] .ghost{opacity:0}
+.room[aria-pressed="true"] .built{stroke-dashoffset:0;opacity:1}
+.room[aria-pressed="true"] .door{opacity:1;transition-delay:.7s}
+.room[aria-pressed="true"] .plus{fill:#fff}
+.room:focus-visible .hit{stroke:#fff;stroke-width:3}
+
+/* services */
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.head .lede{margin:0}
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.serv article{padding:28px 28px 8px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.serv article:first-child{border-left:0;padding-left:0}
+.serv article:last-child{padding-right:0}
+.draw{width:100%;height:auto;margin-bottom:24px;background:var(--panel);border-radius:4px}
+.draw *{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.draw .d{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease2)}
+.draw .hl{stroke:var(--accent);stroke-width:3}
+.draw .fill{fill:var(--accent-muted);stroke:none;opacity:0;transition:opacity .8s var(--ease) 1.1s}
+.in .draw .d{stroke-dashoffset:0}.in .draw .fill{opacity:1}
+.serv h3{font-size:28px;margin-bottom:12px}
+.serv p{color:var(--text2);margin-bottom:20px}
+.serv a.more{margin-top:auto;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.serv a.more span{transition:transform .25s var(--ease)}
+.serv a.more:hover span{transform:translateX(6px)}
+
+/* steps */
+.steps-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px}
+.steps-grid .intro{position:sticky;top:120px;align-self:start}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before,.steps .fill{content:"";position:absolute;left:19px;top:20px;bottom:40px;width:3px;background:var(--line)}
+.steps .fill{background:var(--accent);transform-origin:top;transform:scaleY(0)}
+.steps li{position:relative;padding:0 0 56px 72px}
+.steps li:last-child{padding-bottom:0}
+.steps li i{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--canvas);border:3px solid var(--line);display:grid;place-items:center;font:500 14px Plex,monospace;font-style:normal;transition:background-color .35s var(--ease),border-color .35s,color .35s}
+.steps li.on i{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps h3{font-size:26px;margin:6px 0 8px}
+.steps p{color:var(--text2);max-width:44ch}
+
+/* years */
+.years{background:var(--ink);color:var(--canvas)}
+.years .kicker{color:var(--yellow)}
+.years-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.big{font-weight:800;font-size:clamp(170px,26vw,330px);line-height:.82;letter-spacing:-.07em;margin-left:-8px}
+.big+h2{margin-top:20px}
+.years .lede{color:#C7C9D1}
+.photo{margin:0;position:relative}
+.photo .frame{overflow:hidden;border-radius:4px}
+.photo img{display:block;width:100%;height:auto;transform:scale(1.08);transition:transform 2.4s var(--ease)}
+.photo.in img{transform:none}
+.photo figcaption{color:#9B9EAA;margin-top:12px}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:2px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-weight:600;font-size:20px;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 26px Plex,monospace;color:var(--accent);transition:transform .3s var(--ease);flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 40px 24px 0;color:var(--text2);animation:open .45s var(--ease)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+
+/* form */
+.quote{background:var(--yellow)}
+.quote-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:start}
+.quote .lede{color:var(--ink)}
+.quote dl{margin:40px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+.quote dt{padding-top:3px}
+.quote dd{margin:0;font-weight:600}
+form{background:var(--panel);border-radius:4px;padding:28px;display:grid;gap:18px;box-shadow:0 24px 60px rgba(16,18,26,.18)}
+label,legend{font-weight:600;font-size:15px;display:block;margin-bottom:6px;padding:0}
+input[type=text],textarea{width:100%;font:400 16px Onest,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid #777B86;border-radius:4px;padding:13px 14px}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{margin:0;position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #777B86;border-radius:999px;cursor:pointer;font-weight:600;transition:background-color .25s var(--ease),color .25s,border-color .25s}
+.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.note{font-size:14px;color:var(--text2)}
+.note a{color:var(--accent);font-weight:600}
+
+footer{background:var(--ink);color:#C7C9D1;padding:64px 0 120px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end}
+footer img{width:min(300px,70vw);height:auto;display:block;margin:0 0 16px -12px}
+footer a{color:#fff}
+footer small{display:block;width:100%;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;color:#8D909C;font-size:13px}
+
+.float{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;box-shadow:0 10px 30px rgba(16,18,26,.35);
+  opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.float.show{opacity:1;transform:none;pointer-events:auto}
+
+@media (max-width:980px){
+  .nav ul{display:none}
+  .steps-grid,.years-grid,.faq-grid,.quote-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .plan-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "sheet" "result";gap:28px}
+  .count{margin:0 0 18px}
+  .steps-grid .intro{position:static}
+  .serv{grid-template-columns:minmax(0,1fr)}
+  .serv article,.serv article:first-child,.serv article:last-child{border-left:0;border-bottom:1px solid var(--line);padding:28px 0}
+  .draw{max-width:480px}
+  .float{display:flex}
+}
+@media (max-width:720px){ .nav .btn{display:none} .nav .wrap{justify-content:center} .nav img{height:46px} .room text{font-size:30px} .sheet{padding:8px} }
+@media (orientation:portrait) and (max-width:1024px){
+  .band{left:10px;right:10px;width:auto;bottom:22px;max-width:560px}
+  .poster,.stage video{object-position:60% 50%;background-position:60% 50%}
+  .card{border-top-width:3px}
+  .card .field{padding:9px 16px;font-size:10px}
+  .card .body{padding:14px 16px 16px}
+  .card h1{font-size:clamp(29px,8.4vw,48px)}
+  .card h2{font-size:clamp(25px,7vw,40px)}
+  .card p{font-size:15px;margin-top:8px;line-height:1.45}
+  .card .row{margin-top:12px;gap:12px}
+  .card .btn{min-height:46px;width:100%;padding:0 12px;text-align:center;font-size:clamp(14px,4.3vw,17px)}
+  .card .hint{width:100%;justify-content:center}
+  .chalk{margin-top:8px;height:3px}
+  .ring{right:14px;bottom:auto;top:78px;width:30px;height:30px}
+  .trena{height:10px}
+  .static .stage{min-height:620px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  .band{width:min(400px,48vw);bottom:18px}
+  .card .field{display:none}
+  .card .body{padding:14px 18px}
+  .card h1,.card h2{font-size:26px}
+  .card p{font-size:14px;margin-top:6px}
+  .card .row{margin-top:10px}.card .hint{display:none}
+  .static .stage{min-height:420px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.photo img{opacity:1;transform:none}
+  .rule path,.draw .d{stroke-dashoffset:0}
+  .rule circle,.draw .fill{opacity:1}
+  .w{opacity:1;transform:none!important}
+  .chalk{transform:none}
+  .steps .fill{transform:none!important}
+}
+#formNote a{color:var(--accent);font-weight:600;text-decoration:underline}
+.tag{position:fixed;right:12px;top:74px;z-index:45;max-width:min(360px,calc(100% - 24px));padding:7px 12px;border-radius:8px;background:rgba(16,18,26,.86);color:#EFECE4;font-size:11.5px;line-height:1.4;text-decoration:none;text-align:right;transition:opacity .25s,visibility .25s}
+.tag b{color:var(--yellow);font-weight:600}
+.tag.off{opacity:0;visibility:hidden}
+@media (max-width:720px){.tag{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;font-size:10.5px}}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}.hero{height:100svh}.b1{opacity:1;visibility:visible;--k:1}.draw .d,.rule path{stroke-dashoffset:0}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#topo" aria-label="Transformers Forros e Divisórias, início"><img src="assets/logo.svg" alt="Transformers Forros e Divisórias" width="175" height="44"></a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#planta">Teste na planta</a></li>
+        <li><a href="#servicos">O que instalamos</a></li>
+        <li><a href="#como">Como funciona</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-b wa" href="https://wa.me/5551984808941" data-msg="Olá! Vim pelo site e quero um orçamento." target="_blank" rel="noopener">Pedir orçamento</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div id="topo"></div>
+<section class="hero" id="hero" aria-label="A montagem de uma sala, etapa por etapa">
+  <div class="stage">
+    <div class="poster" aria-hidden="true"></div>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <div class="vig" aria-hidden="true"></div>
+
+    <div class="band b1 fx-up" data-a="0" data-b="0.15">
+      <div class="card">
+        <div class="field mono"><span>Gravataí/RS</span><span>30 anos de mercado</span></div>
+        <div class="body">
+          <h1 data-split data-br="3">Toda obra começa numa linha.</h1>
+          <span class="chalk" aria-hidden="true"></span>
+          <p>Divisórias Eucatex, forro EPS e drywall para dividir e renovar o seu espaço.</p>
+          <div class="row">
+            <a class="btn btn-y wa" href="https://wa.me/5551984808941" data-msg="Olá! Vim pelo site e quero um orçamento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+            <span class="hint mono"><i aria-hidden="true"></i>Role e veja montar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band fx-draw" data-a="0.165" data-b="0.315">
+      <div class="card">
+        <div class="field mono"><span>Etapa 1 de 4</span><span>Marcação</span></div>
+        <div class="body">
+          <h2 data-split data-br="1">Primeiro, o risco no chão.</h2>
+          <span class="chalk" aria-hidden="true"></span>
+          <p>A sala nova já aparece no piso antes de qualquer peça subir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band fx-grid" data-a="0.33" data-b="0.48">
+      <div class="card">
+        <div class="field mono"><span>Etapa 2 de 4</span><span>Estrutura</span></div>
+        <div class="body">
+          <h2 data-split>Depois, os perfis.</h2>
+          <p>Guia no chão, montante em pé. Tudo no prumo e no nível.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band fx-slide" data-a="0.495" data-b="0.655">
+      <div class="card">
+        <div class="field mono"><span>Etapa 3 de 4</span><span>Divisórias</span></div>
+        <div class="body">
+          <h2 data-split>Painel, vidro e porta.</h2>
+          <p>A divisória Eucatex encaixa e a sala nova fica de pé.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band fx-drop" data-a="0.67" data-b="0.815">
+      <div class="card">
+        <div class="field mono"><span>Etapa 4 de 4</span><span>Forro</span></div>
+        <div class="body">
+          <h2 data-split>O teto fecha.</h2>
+          <p>Forro EPS: leve, branco e ajuda a segurar o calor do telhado.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band fx-up" data-a="0.845" data-b="1">
+      <div class="card">
+        <div class="field mono"><span>Obra pronta</span><span>Transformers</span></div>
+        <div class="body">
+          <h2 data-split data-br="2">Muda tudo. Sem parar nada.</h2>
+          <span class="chalk" aria-hidden="true"></span>
+          <p>De sala vazia a escritório pronto.</p>
+          <div class="row">
+            <a class="btn btn-y wa" href="https://wa.me/5551984808941" data-msg="Olá! Vi a montagem no site e quero um orçamento." target="_blank" rel="noopener">Quero o meu orçamento</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trena" aria-hidden="true"><b></b></div>
+    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
+  </div>
+</section>
+
+<section class="pad plan on-dark" id="planta">
+  <div class="wrap plan-grid">
+    <div class="plan-intro rv">
+      <span class="kicker mono">Teste na planta</span>
+      <h2>Hoje, um salão.<br>Amanhã, quatro salas.</h2>
+      <p class="lede">Toque nas linhas amarelas e veja o mesmo espaço virar sala de reunião, escritório e atendimento.</p>
+    </div>
+    <div class="plan-result rv">
+      <p class="count" aria-live="polite"><b id="num">1</b><span id="word">salão aberto</span></p>
+      <div class="row">
+        <a class="btn btn-y wa" id="planCta" href="https://wa.me/5551984808941" data-msg="Olá! Quero um orçamento para dividir o meu salão." target="_blank" rel="noopener">Pedir orçamento</a>
+        <button class="btn link-btn" id="planReset" type="button">Começar de novo</button>
+      </div>
+    </div>
+    <div class="sheet rv" style="--d:.12s">
+      <svg viewBox="0 0 640 440" role="group" aria-label="Planta de um salão. Toque em cada área para levantar uma sala.">
+        <path class="wall" d="M20 20H620V420H390M320 420H20V20"/>
+        <path d="M20 90V150M20 290V350" stroke="#2236D9" stroke-width="4" fill="none"/>
+        <path d="M14 90H26M14 150H26M14 290H26M14 350H26" stroke="#fff" stroke-width="2" fill="none"/>
+        <path d="M390 420A70 70 0 0 0 320 350V420" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+
+        <g class="room" role="button" tabindex="0" aria-pressed="false" aria-label="Sala no canto de cima, à direita">
+          <rect class="hit" x="390" y="24" width="226" height="180"/>
+          <path class="ghost" d="M390 24V204H616"/>
+          <path class="built" pathLength="1" d="M390 24V204H450M510 204H616"/>
+          <path class="door" d="M450 204V144A60 60 0 0 1 510 204"/>
+          <text><tspan class="plus" x="503" y="74">+</tspan><tspan x="503" y="114">Reunião</tspan></text>
+        </g>
+        <g class="room" role="button" tabindex="0" aria-pressed="false" aria-label="Sala no canto de baixo, à direita">
+          <rect class="hit" x="430" y="240" width="186" height="176"/>
+          <path class="ghost" d="M616 240H430V416"/>
+          <path class="built" pathLength="1" d="M616 240H430V290M430 350V416"/>
+          <path class="door" d="M430 290H490A60 60 0 0 1 430 350"/>
+          <text><tspan class="plus" x="523" y="366">+</tspan><tspan x="523" y="402">Escritório</tspan></text>
+        </g>
+        <g class="room" role="button" tabindex="0" aria-pressed="false" aria-label="Sala no canto de cima, à esquerda">
+          <rect class="hit" x="24" y="24" width="216" height="180"/>
+          <path class="ghost" d="M240 24V204H24"/>
+          <path class="built" pathLength="1" d="M240 24V204H180M120 204H24"/>
+          <path class="door" d="M180 204V144A60 60 0 0 0 120 204"/>
+          <text><tspan class="plus" x="132" y="74">+</tspan><tspan x="132" y="114">Atendimento</tspan></text>
+        </g>
+      </svg>
+      <div class="sheet-foot mono"><span>Planta ilustrativa</span><span>Sem escala</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="servicos">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker mono">O que instalamos</span><h2>Três serviços. Tudo a seco.</h2></div>
+      <p class="lede">Sem tijolo e sem cimento. A peça chega pronta e é montada no local.</p>
+    </div>
+    <div class="serv">
+      <article class="rv">
+        <svg class="draw" viewBox="0 0 360 240" aria-hidden="true">
+          <rect class="fill" x="44" y="84" width="86" height="60"/><rect class="fill" x="230" y="84" width="86" height="60"/>
+          <path class="d" pathLength="1" d="M20 208H340M40 208V36H320V208"/>
+          <path class="d" pathLength="1" d="M134 36V208M226 36V208M40 80H320M40 148H134M226 148H320"/>
+          <path class="d hl" pathLength="1" d="M148 208V92H212V208"/>
+          <path class="d" pathLength="1" d="M196 152H206"/>
+          <path class="d" pathLength="1" d="M56 132L86 96M70 134L90 110M242 132L272 96"/>
+        </svg>
+        <h3>Divisória Eucatex</h3>
+        <p>Painel em perfil de aço, com porta e vidro onde você quiser. Monta rápido e dá para mudar de lugar depois.</p>
+        <a class="more wa" href="https://wa.me/5551984808941" data-msg="Olá! Quero um orçamento de divisória Eucatex." target="_blank" rel="noopener">Orçar divisória <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="rv" style="--d:.1s">
+        <svg class="draw" viewBox="0 0 360 240" aria-hidden="true">
+          <path class="fill" d="M141 106H219L235 134H125Z"/>
+          <path class="d" pathLength="1" d="M20 196L112 56H248L340 196Z"/>
+          <path class="d" pathLength="1" d="M146 56L100 196M180 56V196M214 56L260 196"/>
+          <path class="d" pathLength="1" d="M94 83H266M76 111H284M55 143H305M36 172H324"/>
+          <path class="d hl" pathLength="1" d="M141 106H219L225 134H135Z"/>
+          <path class="d" pathLength="1" d="M112 56V30M180 56V30M248 56V30M70 30H290"/>
+        </svg>
+        <h3>Forro EPS</h3>
+        <p>Placas brancas e leves sobre perfil. Ajuda a reduzir o calor do telhado e esconde a fiação.</p>
+        <a class="more wa" href="https://wa.me/5551984808941" data-msg="Olá! Quero um orçamento de forro EPS." target="_blank" rel="noopener">Orçar forro <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="rv" style="--d:.2s">
+        <svg class="draw" viewBox="0 0 360 240" aria-hidden="true">
+          <rect class="fill" x="180" y="36" width="140" height="172"/>
+          <path class="d" pathLength="1" d="M20 208H340M40 36H320M40 46H180M40 198H180"/>
+          <path class="d" pathLength="1" d="M48 36V208M60 46V198M96 46V198M108 46V198M144 46V198M156 46V198"/>
+          <path class="d hl" pathLength="1" d="M180 36H320V208H180Z"/>
+          <path class="d" pathLength="1" d="M250 36V208"/>
+          <path class="d" pathLength="1" d="M190 58h.5M190 98h.5M190 138h.5M190 178h.5M240 58h.5M240 98h.5M240 138h.5M240 178h.5M260 58h.5M260 98h.5M260 138h.5M260 178h.5M308 58h.5M308 98h.5M308 138h.5M308 178h.5"/>
+        </svg>
+        <h3>Drywall</h3>
+        <p>Chapa de gesso sobre estrutura de aço. Depois da massa e da pintura, fica com cara de parede.</p>
+        <a class="more wa" href="https://wa.me/5551984808941" data-msg="Olá! Quero um orçamento de drywall." target="_blank" rel="noopener">Orçar drywall <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" aria-hidden="true">
+  <svg class="rule" viewBox="0 0 1000 18" preserveAspectRatio="none"><path pathLength="1" d="M0 9H1000"/></svg>
+</div>
+
+<section class="pad" id="como">
+  <div class="wrap steps-grid">
+    <div class="intro rv">
+      <span class="kicker mono">Como funciona</span>
+      <h2>Do primeiro oi à sala pronta.</h2>
+      <p class="lede">Quatro passos, e você sabe o que vem depois de cada um.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <span class="fill" aria-hidden="true"></span>
+      <li><i aria-hidden="true">1</i><h3>Você chama no WhatsApp</h3><p>Conta o que precisa e manda umas fotos do espaço.</p></li>
+      <li><i aria-hidden="true">2</i><h3>A gente mede</h3><p>Conferimos as medidas no local, para nada faltar e nada sobrar.</p></li>
+      <li><i aria-hidden="true">3</i><h3>Você recebe o orçamento</h3><p>Você vê o que vai ser feito e quanto custa antes de começar.</p></li>
+      <li><i aria-hidden="true">4</i><h3>Montagem</h3><p>Construção a seco, sem cimento e sem parede de tijolo para esperar secar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad years on-dark">
+  <div class="wrap years-grid">
+    <div class="rv">
+      <span class="kicker mono">De Gravataí para o RS</span>
+      <p class="big" aria-hidden="true">30</p>
+      <h2><span class="sr">30 </span>anos virando espaços.</h2>
+      <p class="lede">Construção a seco é o que a gente faz há três décadas. Somos de Gravataí e atendemos em todo o Rio Grande do Sul.</p>
+    </div>
+    <figure class="photo rv" style="--d:.1s">
+      <div class="frame"><img src="assets/hero-ending.jpg" alt="Sala comercial com divisória branca de vidro e porta, e forro claro com luminárias" width="1600" height="900" loading="lazy"></div>
+      <figcaption class="mono">Ilustração em 3D</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pad faq" id="duvidas">
+  <div class="wrap faq-grid">
+    <div class="rv">
+      <span class="kicker mono">Dúvidas</span>
+      <h2>Antes de chamar.</h2>
+    </div>
+    <div class="rv" style="--d:.1s">
+      <details name="faq"><summary>Quanto custa?</summary><p>Depende do tamanho, da quantidade de portas e vidros e do tipo de material. Mande as medidas ou umas fotos pelo WhatsApp e a gente monta o orçamento do seu caso.</p></details>
+      <details name="faq"><summary>Divisória Eucatex ou drywall?</summary><p>A Eucatex é um painel pronto montado em perfil: vai rápido e pode ser remanejada depois. O drywall é chapa de gesso com massa e pintura: fica com cara de parede. Conte o uso da sala e a gente indica.</p></details>
+      <details name="faq"><summary>Faz muita sujeira?</summary><p>Bem menos que uma obra de tijolo, porque não tem cimento nem argamassa. No drywall sobra um pouco de pó na hora de lixar as emendas.</p></details>
+      <details name="faq"><summary>Dá para montar sem parar a minha empresa?</summary><p>Dá para combinar a montagem por etapas. Explique como funciona o seu dia na hora do orçamento.</p></details>
+      <details name="faq"><summary>Vocês atendem a minha cidade?</summary><p>Somos de Gravataí e atendemos em todo o Rio Grande do Sul.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="pad quote" id="orcamento">
+  <div class="wrap quote-grid">
+    <div class="rv">
+      <h2>Conta o tamanho do espaço.<br>A gente risca a primeira linha.</h2>
+      <dl>
+        <dt class="mono">WhatsApp</dt><dd>(51) 98480-8941</dd>
+        <dt class="mono">Semana</dt><dd>Segunda a sexta, 8h às 18h</dd>
+        <dt class="mono">Sábado</dt><dd>8h às 12h</dd>
+        <dt class="mono">Onde</dt><dd>Gravataí e todo o RS</dd>
+      </dl>
+    </div>
+    <form class="rv" id="form" style="--d:.1s" novalidate>
+      <div><label for="nome">Seu nome</label><input id="nome" type="text" autocomplete="name"></div>
+      <div><label for="cidade">Cidade</label><input id="cidade" type="text" autocomplete="address-level2"></div>
+      <fieldset>
+        <legend>O que você precisa?</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="s" id="s1" value="divisória Eucatex"><span>Divisória Eucatex</span></label>
+          <label><input type="checkbox" name="s" id="s2" value="forro EPS"><span>Forro EPS</span></label>
+          <label><input type="checkbox" name="s" id="s3" value="drywall"><span>Drywall</span></label>
+        </div>
+      </fieldset>
+      <div><label for="det">Tamanho e o que quer fazer</label><textarea id="det" placeholder="Exemplo: salão de 6 x 10 m, quero duas salas com porta"></textarea></div>
+      <button class="btn btn-b" type="submit">Abrir no WhatsApp</button>
+      <p class="note" id="formNote" aria-live="polite">O WhatsApp abre com a mensagem pronta. Você confere e envia. Nada fica salvo no site.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <div>
+      <img src="assets/logo-branco.svg" alt="Transformers Forros e Divisórias" width="300" height="76" loading="lazy">
+      <p>Muda tudo. Sem parar nada.</p>
+    </div>
+    <p>WhatsApp <a class="wa" href="https://wa.me/5551984808941" data-msg="Olá! Vim pelo site." target="_blank" rel="noopener">(51) 98480-8941</a><br>Gravataí/RS, atendimento em todo o Rio Grande do Sul</p>
+    <small>As imagens do topo e a planta são ilustrações. Proposta de site criada pela <a href="https://sarmentoads.com.br/" target="_blank" rel="noopener">Sarmento Ads</a>. Este não é o site oficial da Transformers.</small>
+  </div>
+</footer>
+
+<a class="btn btn-b float wa" id="float" href="https://wa.me/5551984808941" data-msg="Olá! Vim pelo site e quero um orçamento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smoothstep = (p, a, b) => { const t = clamp((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+/* WhatsApp links */
+const PHONE = '5551984808941';
+const waUrl = msg => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+$$('a.wa').forEach(a => a.href = waUrl(a.dataset.msg));
+
+/* split titles into words */
+$$('[data-split]').forEach(h => {
+  const words = h.textContent.trim().split(/\s+/);
+  h.setAttribute('aria-label', words.join(' '));
+  h.textContent = '';
+  words.forEach((w, i) => {
+    const s = document.createElement('span');
+    s.className = 'w'; s.textContent = w; s.setAttribute('aria-hidden', 'true');
+    s.style.setProperty('--th', (i / words.length * 0.55).toFixed(3));
+    h.append(s, ' ');
+    if (i + 1 === +h.dataset.br) h.append(document.createElement('br'));
+  });
+});
+
+/* ---------- hero scrub ---------- */
+const hero = $('#hero'), stage = $('.stage'), video = $('video', stage), poster = $('.poster'), ring = $('.ring'), tape = $('.trena b');
+const bands = $$('.band').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, op: -1, k: -1 }));
+/* scroll progress -> video second, so each caption sits on its own building step */
+const CURVE = [[0, 0], [.15, .45], [.315, 1.65], [.48, 3.7], [.655, 6.5], [.815, 10.1], [.885, 11], [1, 11.6]];
+const timeAt = p => {
+  for (let i = 1; i < CURVE.length; i++) {
+    const [p1, t1] = CURVE[i];
+    if (p <= p1) { const [p0, t0] = CURVE[i - 1]; return t0 + (t1 - t0) * (p - p0) / (p1 - p0); }
+  }
+  return 11.6;
+};
+const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+const mqLow = matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 560px)');
+const mqTall = matchMedia('(orientation: portrait) and (max-width: 1024px)');
+const saveData = !!(navigator.connection && navigator.connection.saveData);
+const isStatic = () => mqReduce.matches || mqLow.matches || saveData;
+
+let target = 0, shown = 0, raf = null, last = 0, onScreen = true, loadK = 0, live = false;
+let seekBusy = false, pending = null, loadedFor = '', token = 0, objectUrl = '';
+
+const progress = () => {
+  const r = hero.getBoundingClientRect();
+  const range = r.height - stage.offsetHeight;
+  return range > 0 ? clamp(-r.top / range, 0, 1) : 0;
+};
+function requestSeek(t) {
+  if (!video.duration) return;
+  t = clamp(t, 0, video.duration - 0.04);
+  if (seekBusy) { pending = t; return; }
+  if (Math.abs(video.currentTime - t) < 0.008) return;
+  seekBusy = true;
+  video.currentTime = t;
+}
+video.addEventListener('seeked', () => { seekBusy = false; if (pending !== null) { const t = pending; pending = null; requestSeek(t); } });
+
+function paint(p) {
+  bands.forEach((c, i) => {
+    const f = Math.min(0.022, (c.b - c.a) / 3);
+    const op = (i === 0 ? 1 : smoothstep(p, c.a, c.a + f)) * (i === bands.length - 1 ? 1 : 1 - smoothstep(p, c.b - f, c.b));
+    let k = clamp((p - c.a) / 0.035, 0, 1);
+    if (i === 0) k = Math.max(k, loadK);
+    if (Math.abs(op - c.op) > 0.005 || (op === 0 && c.op !== 0) || (op === 1 && c.op !== 1)) {
+      c.op = op;
+      c.el.style.opacity = op.toFixed(3);
+      c.el.style.visibility = op > 0.01 ? 'visible' : 'hidden';
+    }
+    if (Math.abs(k - c.k) > 0.008 || (k === 1 && c.k !== 1) || (k === 0 && c.k !== 0)) { c.k = k; c.el.style.setProperty('--k', k.toFixed(3)); }
+  });
+  tape.style.transform = 'translateX(' + ((p - 1) * 100).toFixed(2) + '%)';
+}
+function tick(now) {
+  const dt = Math.min(100, now - (last || now)); last = now;
+  shown += (target - shown) * (1 - Math.pow(1 - 0.16, dt / 16.667));
+  if (Math.abs(target - shown) < 0.0004) { shown = target; raf = null; last = 0; }
+  else raf = requestAnimationFrame(tick);
+  requestSeek(timeAt(shown));
+  paint(shown);
+}
+function wake() { if (live && raf === null && onScreen) raf = requestAnimationFrame(tick); }
+function onScroll() { target = progress(); wake(); }
+
+function introRamp() {
+  const t0 = performance.now();
+  (function step(now) {
+    loadK = clamp((now - t0 - 150) / 900, 0, 1);
+    if (live) paint(shown);
+    if (loadK < 1 && live) requestAnimationFrame(step);
+  })(t0);
+}
+
+async function loadVideo(url) {
+  const mine = ++token;
+  stage.classList.remove('video-ready', 'video-failed');
+  ring.style.setProperty('--ld', 126);
+  let src = url;
+  try {
+    const ctrl = new AbortController();
+    let dog = setTimeout(() => ctrl.abort(), 20000);
+    const res = await fetch(url, { signal: ctrl.signal });
+    if (!res.ok) throw new Error(res.status);
+    const total = +res.headers.get('Content-Length') || 0;
+    const reader = res.body.getReader(), chunks = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      clearTimeout(dog); dog = setTimeout(() => ctrl.abort(), 20000);
+      chunks.push(value); got += value.length;
+      if (total) ring.style.setProperty('--ld', Math.round(126 * (1 - Math.min(1, got / total))));
+    }
+    clearTimeout(dog);
+    if (mine !== token) return;
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    src = objectUrl = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
+  } catch (e) {
+    if (location.protocol === 'file:') { if (mine === token) stage.classList.add('video-failed'); return; }
+  }
+  if (mine !== token) return;
+  attach(src, url, mine);
+}
+function attach(src, direct, mine) {
+  seekBusy = false; pending = null;
+  video.onerror = () => {
+    seekBusy = false; pending = null;
+    if (mine !== token) return;
+    if (src !== direct) attach(direct, direct, mine);      /* some hosts block blob: media */
+    else stage.classList.add('video-failed');
+  };
+  video.onloadeddata = () => {
+    if (mine !== token) return;
+    const ready = () => { stage.classList.add('video-ready'); requestSeek(timeAt(shown)); };
+    const p = video.play();                                 /* wakes up the decoder on phones */
+    if (p) p.then(() => { video.pause(); ready(); }).catch(ready); else ready();
+  };
+  video.preload = 'auto';
+  video.src = src;
+  video.load();
+}
+
+function setPoster(name) { poster.style.backgroundImage = "url('assets/" + name + "')"; }
+function applyMode() {
+  const tall = mqTall.matches;
+  if (isStatic()) {
+    live = false; if (raf !== null) cancelAnimationFrame(raf); raf = null; token++;
+    hero.classList.add('static');
+    bands.forEach(c => { c.el.removeAttribute('style'); c.op = -1; c.k = -1; });
+    setPoster(tall ? 'hero-ending-mobile.jpg' : 'hero-ending.jpg');
+    return;
+  }
+  hero.classList.remove('static');
+  const kind = tall ? 'mobile' : 'desktop';
+  setPoster(tall ? 'hero-poster-mobile.jpg' : 'hero-poster.jpg');
+  const first = !live;
+  live = true;
+  bands.forEach(c => { c.op = -1; c.k = -1; });
+  shown = target = progress(); paint(shown);
+  if (first) introRamp();
+  if (loadedFor !== kind) {
+    loadedFor = kind;
+    loadVideo(tall ? 'assets/hero-mobile.mp4' : 'assets/hero.mp4');
+  } else requestSeek(timeAt(shown));
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll, { passive: true });
+[mqReduce, mqLow, mqTall].forEach(m => m.addEventListener('change', applyMode));
+new IntersectionObserver(e => { onScreen = e[0].isIntersecting; if (onScreen) onScroll(); }).observe(hero);
+applyMode();
+
+/* ---------- reveals ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  setTimeout(() => e.target.style.removeProperty('--d'), 1200);
+}), { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+$$('.rv,.rule').forEach(el => io.observe(el));
+
+/* ---------- floor plan ---------- */
+const rooms = $$('.room'), num = $('#num'), word = $('#word'), cta = $('#planCta');
+const NAMES = ['Reunião', 'Escritório', 'Atendimento'];
+function updatePlan() {
+  const on = rooms.map((r, i) => r.getAttribute('aria-pressed') === 'true' ? NAMES[i] : null).filter(Boolean);
+  rooms.forEach(r => $('.plus', r).textContent = r.getAttribute('aria-pressed') === 'true' ? '✓' : '+');
+  const n = on.length + 1;
+  num.textContent = n;
+  word.textContent = n === 1 ? 'salão aberto' : n === 4 ? 'salas. É outro espaço.' : 'salas no mesmo lugar';
+  const msg = n === 1 ? 'Olá! Quero um orçamento para dividir o meu salão.'
+    : 'Olá! Testei a planta no site e quero um orçamento para dividir meu espaço em ' + n + ' salas (' + on.join(', ').toLowerCase() + ' e salão).';
+  cta.href = waUrl(msg);
+  cta.textContent = n === 1 ? 'Pedir orçamento' : 'Pedir orçamento para ' + n + ' salas';
+}
+rooms.forEach(r => {
+  const toggle = () => { r.setAttribute('aria-pressed', r.getAttribute('aria-pressed') !== 'true'); updatePlan(); };
+  r.addEventListener('click', toggle);
+  r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+});
+$('#planReset').addEventListener('click', () => { rooms.forEach(r => r.setAttribute('aria-pressed', 'false')); updatePlan(); });
+
+/* ---------- steps line + floating button ---------- */
+const steps = $('#steps'), line = $('.fill', steps), items = $$('li', steps), float = $('#float'), quote = $('#orcamento');
+let queued = false;
+function pageTick() {
+  queued = false;
+  const h = innerHeight, r = steps.getBoundingClientRect();
+  const q = mqReduce.matches ? 1 : clamp((h * 0.65 - r.top) / Math.max(1, r.height - 40), 0, 1);
+  line.style.transform = 'scaleY(' + q.toFixed(3) + ')';
+  items.forEach(li => li.classList.toggle('on', mqReduce.matches || li.getBoundingClientRect().top < h * 0.68));
+  const past = hero.getBoundingClientRect().bottom < h * 0.5;
+  const p = $('#planta').getBoundingClientRect(), inPlan = p.top < h * 0.6 && p.bottom > h * 0.4;
+  float.classList.toggle('show', past && !inPlan && quote.getBoundingClientRect().top > h * 0.7);
+}
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(pageTick); } }, { passive: true });
+pageTick();
+
+/* ---------- form ---------- */
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => $('#' + id).value.trim();
+  const serv = $$('input[name=s]:checked').map(i => i.value);
+  const parts = ['Olá! Quero um orçamento.'];
+  if (v('nome')) parts.push('Nome: ' + v('nome'));
+  if (v('cidade')) parts.push('Cidade: ' + v('cidade'));
+  if (serv.length) parts.push('Preciso de: ' + serv.join(', '));
+  if (v('det')) parts.push('Detalhes: ' + v('det'));
+  const url = waUrl(parts.join('\n'));
+  window.open(url, '_blank', 'noopener');
+  const note = $('#formNote');
+  note.textContent = 'Mensagem pronta. Se o WhatsApp não abriu, ';
+  const a = document.createElement('a');
+  a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'toque aqui';
+  note.append(a, '.');
+});
+
+document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+})();
+</script>
+<a class="tag" id="tag" href="https://sarmentoads.com.br/" target="_blank" rel="noopener">Proposta de site criada pela <b>Sarmento Ads</b>. Este não é o site oficial da Transformers.</a>
+<script>addEventListener('scroll',()=>document.getElementById('tag').classList.toggle('off',scrollY>60),{passive:true});document.getElementById('tag').classList.toggle('off',scrollY>60)</script>
+</body>
+</html>
