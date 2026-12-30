@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Plano de 90 dias · Sarmento Ads</title>
+<meta name="description" content="Janeiro, fevereiro e março numa página só, com a meta, a verba e o que fazer em cada mês.">
+<meta name="theme-color" content="#080A09">
+<meta property="og:title" content="Plano de 90 dias de marketing">
+<meta property="og:description" content="Janeiro, fevereiro e março numa página só, com a meta, a verba e o que fazer em cada mês.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 185 168'%3E%3Cpath fill='%2300C46A' fill-rule='evenodd' d='M96 0H165V25L107 62H165V86L71 148H0V124L57 86H0V62ZM40 62L97 25H126L68 62ZM39 124L97 86H126L68 124Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/materiais/assets/estilo.css">
+<style>
+.capa h1{font-size:clamp(38px,5.4vw,66px)}
+.capa{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.capa p.sub{margin-top:22px;max-width:44ch;font-size:19px;color:#CBD5CF}
+.cartas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;transform:rotate(-4deg)}
+.carta{position:relative;overflow:hidden;aspect-ratio:.68;border-radius:18px;border:1px solid #ffffff2b;background:#151816;padding:14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;box-shadow:0 24px 50px #0009;transition:transform .3s;animation:sobe .7s both cubic-bezier(.2,.8,.2,1)}
+.carta:nth-child(2){animation-delay:.1s}.carta:nth-child(3){animation-delay:.2s}
+.carta:hover{transform:translateY(-8px)}
+.carta:first-child{background:var(--verde);color:var(--tinta);border-color:transparent}
+.carta small{font:500 13px "JetBrains Mono",monospace}
+.carta b{display:block;font-stretch:125%;font-weight:900;font-size:clamp(23px,3.3vw,42px);line-height:1;letter-spacing:-.03em}
+.carta span{display:block;margin-top:6px;font-weight:600;font-size:14px;line-height:1.2}
+@keyframes sobe{from{opacity:0;transform:translateY(40px)}}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;margin-top:36px}
+.meta label{font-weight:700}
+.campo{display:flex;align-items:baseline;gap:8px;border-bottom:3px solid var(--tinta);margin-top:4px;font-stretch:125%;font-weight:900;font-size:clamp(24px,3.4vw,38px)}
+.campo:focus-within{border-color:#00A057}
+.campo input{width:100%;min-height:56px;border:0;background:none;color:inherit;font:inherit;outline:0;letter-spacing:-.02em}
+.campo input::placeholder{color:#0a0d0b40}
+.conta{margin-top:36px;padding:24px 28px;border-radius:20px;background:var(--preto);color:var(--claro);font-size:19px;max-width:none}
+.conta b{color:var(--verde);font-stretch:125%;font-weight:900;white-space:nowrap}
+.barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:12px var(--g);background:var(--preto);color:var(--claro);font-weight:700;font-size:15px}
+.barra div{flex:1;height:10px;border-radius:9px;background:#ffffff24;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--verde);border-radius:9px;transition:width .4s}
+.mes{border-radius:26px;padding:clamp(22px,4vw,44px);margin-top:20px;border:1px solid #0a0d0b33;scroll-margin-top:64px}
+.mes:first-of-type{background:var(--preto);color:var(--claro);margin-top:36px}
+.mes header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:18px}
+.mes h3{font-size:clamp(44px,7vw,76px)}
+.mes:first-of-type h3{color:var(--verde)}
+.mes header p{font-weight:600;font-size:18px}.mes header output{margin-left:auto;font-weight:700}
+.mes ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.mes li{border-top:1px solid #8a8f8b55}
+.mes li label{display:flex;gap:14px;padding:14px 0;min-height:56px;cursor:pointer;line-height:1.4}
+.mes input{appearance:none;flex:none;width:26px;height:26px;border:2.5px solid currentColor;border-radius:7px;cursor:pointer;display:grid;place-items:center}
+.mes:first-of-type input{border-color:var(--verde)}
+.mes input:checked{background:var(--verde);border-color:var(--verde)}
+.mes input:checked:after{content:"";width:7px;height:13px;border:solid var(--tinta);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.mes input:checked+span{text-decoration:line-through;text-decoration-color:var(--verde);text-decoration-thickness:2px;opacity:.65}
+.semana{display:grid;grid-template-columns:1fr 1.3fr;gap:20px 56px;margin-top:clamp(48px,7vw,80px);align-items:start}
+.semana p{font-size:19px}
+@media(max-width:820px){.capa h1{font-size:clamp(36px,10vw,66px)}.capa,.semana{grid-template-columns:minmax(0,1fr)}.cartas{order:-1;max-width:420px;margin:0 auto;width:94%}}
+@media(max-width:640px){.mes ul{grid-template-columns:minmax(0,1fr)}.carta{padding:11px}.carta span{font-size:13px}.meta{gap:22px 18px}}
+@media(max-width:480px){.meta{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 165 148"><path fill-rule="evenodd" d="M96 0H165V25L107 62H165V86L71 148H0V124L57 86H0V62ZM40 62L97 25H126L68 62ZM39 124L97 86H126L68 124Z"/></symbol></svg>
+
+<div class="faixa escuro">
+  <div class="topo"><div class="marca"><svg viewBox="0 0 165 148" aria-hidden="true"><use href="#s"/></svg>SARMENTO ADS</div></div>
+  <div class="capa">
+    <div>
+      <h1>Plano de <mark>90 dias</mark> de marketing</h1>
+      <p class="sub">Janeiro, fevereiro e março numa página só, com a meta, a verba e o que fazer em cada mês. Preencha aqui e vá riscando.</p>
+      <div class="botoes"><a class="bt" href="#meta">Começar meu plano</a><a class="bt vazio" href="/materiais/plano-2027/plano-90-dias-sarmento-ads.pdf" target="_blank" rel="noopener">PDF pra imprimir</a></div>
+    </div>
+    <div class="cartas">
+      <a class="carta" href="#jan"><small>Mês 1</small><div><b>JAN</b><span>Arrumar a casa</span></div></a>
+      <a class="carta" href="#fev"><small>Mês 2</small><div><b>FEV</b><span>Medir e ajustar</span></div></a>
+      <a class="carta" href="#mar"><small>Mês 3</small><div><b>MAR</b><span>Dobrar o que funciona</span></div></a>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="faixa osso" id="meta">
+  <h2>Primeiro, a sua <mark>meta</mark></h2>
+  <p style="margin-top:16px;max-width:60ch">Se ainda não fez essa conta, comece pela planilha da verba: comente VERBA no post do @sarmentoads.</p>
+  <div class="meta">
+    <label for="clientes">Clientes novos no trimestre<span class="campo"><input id="clientes" inputmode="numeric" placeholder="0" autocomplete="off"></span></label>
+    <label for="lucro">Lucro por cliente<span class="campo">R$ <input id="lucro" inputmode="numeric" placeholder="0" autocomplete="off"></span></label>
+    <label for="verba">Verba por mês<span class="campo">R$ <input id="verba" inputmode="numeric" placeholder="0" autocomplete="off"></span></label>
+    <label for="carro">Serviço carro-chefe<span class="campo"><input id="carro" placeholder="O que mais dá lucro" autocomplete="off" maxlength="60"></span></label>
+  </div>
+  <p class="conta" id="conta" aria-live="polite"></p>
+</section>
+
+<div class="barra"><span id="feitas"></span><div><i id="prog"></i></div></div>
+<section class="faixa osso" style="padding-top:clamp(40px,6vw,72px)">
+  <h2>Agora, o que <mark>fazer</mark></h2>
+  <div id="meses"></div>
+  <div class="semana">
+    <h2>Toda semana, 15&nbsp;minutos</h2>
+    <p>Risque o que fez e veja o que vem depois. Anote quatro números: <b>conversas, orçamentos, vendas e o custo de cada um</b>. Plano guardado na gaveta não acontece: salve esta página ou cole a versão impressa perto de onde você trabalha.</p>
+  </div>
+</section>
+</main>
+
+<section class="faixa escuro fim">
+  <h2>Me responde no <mark>direct</mark></h2>
+  <a class="pergunta" href="https://ig.me/m/sarmentoads"><svg viewBox="0 0 165 148" aria-hidden="true"><use href="#s"/></svg>Qual é a sua meta de clientes novos pro 1º trimestre?<i aria-hidden="true">→</i></a>
+  <p>É na mesma conversa em que eu te enviei este plano. Com a meta na mão, eu te digo se a verba e o atendimento que você tem hoje dão conta dela.</p>
+</section>
+<footer><b style="color:var(--claro)">Thales Sarmento</b>, da Sarmento Ads. No marketing desde 2018, com site e tráfego pago pra negócio local e prestador de serviço. Gravataí/RS.<br>O que você preenche fica salvo só no seu aparelho.</footer>
+
+<script>
+{
+const MESES = [
+  ["jan", "Arrumar a casa", ["Até o dia 5: revisar o site no celular (checklist SITE)", "Até o dia 5: arrumar o Perfil da Empresa no Google (guia MAPA)", "Definir a meta do trimestre e a verba que ela pede", "Deixar a campanha pronta pra rodar no 1º dia útil", "Salvar as mensagens prontas no WhatsApp (ATENDIMENTO)", "Reescrever a bio e organizar os destaques do Instagram", "Pedir avaliação no Google pros últimos 10 clientes", "Começar a anotar de onde veio cada cliente"]],
+  ["fev", "Medir e ajustar", ["Anotar os 4 números toda semana (planilha NÚMEROS)", "Comparar o custo por cliente com o que você aceita pagar", "Testar 2 criativos novos contra o que está rodando", "Fazer follow-up de todo orçamento sem resposta", "Postar pelo menos 3 vezes por semana, com trabalho real", "Responder todas as avaliações do Google", "Cortar o que não trouxe conversa em 3 semanas", "Revisar o tempo de resposta do WhatsApp"]],
+  ["mar", "Dobrar o que funciona", ["Aumentar a verba aos poucos só no que trouxe cliente", "Transformar depoimentos de clientes em post e anúncio", "Pedir indicação pra quem fechou nos últimos 60 dias", "Revisar o site com o que os leads mais perguntaram", "Fechar a conta do trimestre: meta x resultado", "Planejar abril, maio e junho com o que aprendeu"]],
+];
+const $ = (id) => document.getElementById(id);
+const CAMPOS = ["clientes", "lucro", "verba", "carro"];
+let dados = {};
+try { dados = JSON.parse(localStorage.getItem("plano-2027")) || {}; } catch {}
+const guardar = () => { try { localStorage.setItem("plano-2027", JSON.stringify(dados)); } catch {} };
+const numero = (id) => Number((dados[id] || "").replace(/\D/g, ""));
+const reais = (n) => "R$ " + Math.round(n).toLocaleString("pt-BR");
+
+$("meses").innerHTML = MESES.map(([id, tema, tarefas]) => `<section class="mes" id="${id}"><header><h3>${id.toUpperCase()}</h3><p>${tema}</p><output id="${id}-n"></output></header><ul>${
+  tarefas.map((t, i) => `<li><label><input type="checkbox" id="${id}${i}"${dados[id + i] ? " checked" : ""}><span>${t}</span></label></li>`).join("")}</ul></section>`).join("");
+
+function atualizar() {
+  let feitas = 0, total = 0;
+  for (const [id, , tarefas] of MESES) {
+    const n = tarefas.filter((_, i) => dados[id + i]).length;
+    $(id + "-n").textContent = `${n} de ${tarefas.length}`;
+    feitas += n; total += tarefas.length;
+  }
+  $("feitas").textContent = `${feitas} de ${total} feitas`;
+  $("prog").style.width = (feitas / total) * 100 + "%";
+  const c = numero("clientes"), l = numero("lucro"), v = numero("verba");
+  $("conta").innerHTML = c && l && v
+    ? `Batendo a meta, são <b>${reais(c * l)}</b> de lucro com clientes novos, antes de descontar o anúncio. A verba dos 3 meses soma <b>${reais(v * 3)}</b>, então cada cliente pode custar até <b>${reais((v * 3) / c)}</b> pra caber nessa verba.`
+    : "Preencha a meta, o lucro e a verba, e a conta do trimestre aparece aqui.";
+}
+for (const id of CAMPOS) {
+  $(id).value = dados[id] || "";
+  $(id).addEventListener("input", (e) => {
+    if (id !== "carro") {
+      const n = e.target.value.replace(/\D/g, "").slice(0, 9);
+      e.target.value = n && Number(n).toLocaleString("pt-BR");
+    }
+    dados[id] = e.target.value; guardar(); atualizar();
+  });
+}
+$("meses").addEventListener("change", (e) => { dados[e.target.id] = e.target.checked; guardar(); atualizar(); });
+atualizar();
+}
+</script>
+</body>
+</html>
