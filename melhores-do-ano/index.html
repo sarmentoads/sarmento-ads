@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Melhores do Ano 2026</title>
-<meta name="claude:search" content="Uma premiação caseira de fim de ano em que cada pessoa vota pelo próprio celular em vinte categorias engraçadas, com botões grandes e um troféu dourado sobre cortina de veludo vermelho. No fim, o voto vira um código lacrado enviado pelo WhatsApp para a apuração. Parecido com uma noite de Oscar em casa.">
+<meta name="claude:search" content="Uma premiação caseira de fim de ano em que cada pessoa vota pelo próprio celular em categorias engraçadas, com botões grandes e um troféu dourado sobre cortina de veludo vermelho. No fim, o voto vira um código lacrado enviado pelo WhatsApp para a apuração. Parecido com uma noite de Oscar em casa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -50,6 +50,8 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .chip .av{--s:46px}
 .chip.ok .av{box-shadow:0 0 0 3px #7be08f,0 6px 14px rgba(0,0,0,.35)}
 .chip.ok span{color:#a9f0b5}
+.chip.old .av{box-shadow:0 0 0 3px #f4c34d,0 6px 14px rgba(0,0,0,.35)}
+.chip.old span{color:var(--gold2)}
 .bar{height:10px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
 .cat{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:6px 0 16px}
@@ -81,11 +83,6 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .sheet>div{background:var(--card);border-radius:24px;padding:22px;max-width:420px;width:100%;display:grid;gap:14px;text-align:center;box-shadow:inset 0 0 0 2px var(--line)}
 .fade{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-a.btn{text-align:center;text-decoration:none;line-height:36px}
-.btn.wa{background:#25d366;color:#05301a;box-shadow:0 5px 0 #138a41,0 10px 24px rgba(0,0,0,.35)}
-.code{font:700 14px/1.4 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.3);border-radius:12px;padding:10px 12px;color:var(--gold2);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
-textarea{width:100%;font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--ink);background:rgba(0,0,0,.28);border:2px solid var(--line);border-radius:16px;padding:12px;resize:vertical}
-textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -125,9 +122,18 @@ const CATS=[
  ["📢","O inimigo do silêncio",""],
  ["🛋️","Detetive do sofá","Julga as decisões dos personagens"],
  ["🎩","O maior talento escondido",""],
- ["🧭","O maior GPS do mundo",""]
+ ["🧭","O maior GPS do mundo",""],
+ ["💰","Quem você chamaria pra cuidar do seu dinheiro?",""],
+ ["🗂️","Quem é o mais organizado da família?",""],
+ ["📑","Quem resolve qualquer burocracia em 5 minutos?",""],
+ ["🏐","Quem é o primeiro a topar um jogo na praia?",""],
+ ["😤","Quem leva qualquer brincadeira a sério demais?",""]
 ];
-const NC=CATS.length;
+/* ordem de exibição (ids das categorias). Os ids 0-19 são a ordem antiga */
+const ORDER=[0,1,20,2,3,4,5,21,6,7,8,22,9,10,23,11,12,13,24,14,15,16,17,18,19];
+const OLD=20;
+const NC=ORDER.length;
+const CAT=k=>CATS[ORDER[k]];
 const KEY="melhores-do-ano-2026-"+MODE;
 const app=document.getElementById("app");
 const fx=document.getElementById("fx");
@@ -137,8 +143,11 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---------- código do voto ---------- */
 const AL="K7QX2ZMR9TBW4PLH8VND3GJ5SCF6YEA0U1IO";
 function encode(voter,arr){const vals=[...arr.map(n=>PEOPLE.findIndex(p=>p.n===n)),PEOPLE.findIndex(p=>p.n===voter)];let sum=0;const s=vals.map((v,k)=>{sum+=v*(k+1);return AL[(v+k*11)%36]}).join("");return "MDA26-"+s+AL[sum%36]}
-function decode(code){const s=code.slice(6);if(s.length!==NC+2)return null;const vals=[];let sum=0;for(let k=0;k<=NC;k++){const i=AL.indexOf(s[k]);if(i<0)return null;const v=((i-k*11)%36+36)%36;if(v>5)return null;vals.push(v);sum+=v*(k+1)}if(AL[sum%36]!==s[NC+1])return null;return {voter:PEOPLE[vals[NC]].n,votes:vals.slice(0,NC).map(v=>PEOPLE[v].n)}}
-function readCodes(text){const out={};const re=new RegExp("MDA26-["+AL+"]{"+(NC+2)+"}","g");let bad=0;for(const m of (text||"").toUpperCase().match(re)||[]){const d=decode(m);if(d)out[d.voter]=d.votes;else bad++}return {out,bad}}
+function decode(code){const s=code.slice(6),n=s.length-2;if(n!==NC&&n!==OLD)return null;const vals=[];let sum=0;for(let k=0;k<=n;k++){const i=AL.indexOf(s[k]);if(i<0)return null;const v=((i-k*11)%36+36)%36;if(v>5)return null;vals.push(v);sum+=v*(k+1)}if(AL[sum%36]!==s[n+1])return null;const ids=n===NC?ORDER:ORDER.filter(x=>x<OLD).sort((a,b)=>a-b);const votes={};ids.forEach((id,k)=>votes[id]=PEOPLE[vals[k]].n);return {voter:PEOPLE[vals[n]].n,votes,full:n===NC}}
+const isFull=b=>!!b&&!Array.isArray(b)&&ORDER.every(id=>id in b);
+function merge(into,voter,votes){if(isFull(into[voter])&&!isFull(votes))return false;into[voter]=votes;return true}
+function readCodes(text){const out={};const re=new RegExp("MDA26-(?:["+AL+"]{"+(NC+2)+"}|["+AL+"]{"+(OLD+2)+"})","g");let bad=0;for(const m of (text||"").toUpperCase().match(re)||[]){const d=decode(m);if(d)merge(out,d.voter,d.votes);else bad++}return {out,bad}}
+function upgrade(v){const o={};for(const n in v||{}){const b=v[n];if(Array.isArray(b)){const x={};b.forEach((name,k)=>x[k]=name);o[n]=x}else o[n]=b}return o}
 
 let S={screen:"home",votes:{},voter:null,i:0,draft:[],r:0,opened:false,sound:true,photos:{},confirm:null,paste:"",mine:null,msg:""};
 
@@ -165,9 +174,10 @@ const P=n=>PEOPLE.find(p=>p.n===n);
 function av(n,s){const p=P(n),ph=S.photos[n];return `<span class="av${ph?" ph":""}" style="--c:${p.c};${s?`--s:${s}px;`:""}${ph?`background-image:url(${ph})`:""}">${n[0]}</span>`}
 const trophy=`<svg class="trophy" viewBox="0 0 200 230" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#b8841f"/><stop offset=".45" stop-color="#ffe39a"/><stop offset="1" stop-color="#c8922a"/></linearGradient></defs><path d="M42 34h116c0 70-22 104-58 108-36-4-58-38-58-108z" fill="url(#g)"/><path d="M100 142c-22-3-38-20-48-46 14 26 32 36 48 36z" fill="#a8741a" opacity=".5"/><path d="M42 44H18c0 36 18 56 40 60l-6-14c-12-4-20-16-21-32h14z" fill="#d9a63a"/><path d="M158 44h24c0 36-18 56-40 60l6-14c12-4 20-16 21-32h-14z" fill="#d9a63a"/><rect x="88" y="140" width="24" height="34" fill="#c8922a"/><rect x="62" y="172" width="76" height="16" rx="4" fill="url(#g)"/><rect x="48" y="186" width="104" height="34" rx="6" fill="#3a0712"/><rect x="62" y="196" width="76" height="14" rx="3" fill="#f4c34d"/><path d="M100 56l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#fff6e6" opacity=".9"/><ellipse cx="72" cy="58" rx="6" ry="20" fill="#fff" opacity=".35"/></svg>`;
 const snd=()=>`<button class="ico" data-a="sound" aria-label="Som">${S.sound?"🔊":"🔇"}</button>`;
+const mineOk=()=>!!S.mine&&S.mine.length===NC+8;
 const done=()=>PEOPLE.filter(p=>S.votes[p.n]).map(p=>p.n);
 function waText(){return "🏆 Meu voto nos Melhores do Ano 2026 tá aqui. É segredo, só a apuração lê:\n"+S.mine}
-function tally(k){const t={};PEOPLE.forEach(p=>t[p.n]=0);for(const n in S.votes){const v=S.votes[n][k];if(v in t)t[v]++}return t}
+function tally(k){const id=ORDER[k],t={};PEOPLE.forEach(p=>t[p.n]=0);for(const n in S.votes){const v=S.votes[n]&&S.votes[n][id];if(v in t)t[v]++}return t}
 
 /* ---------- telas da votação (cada um no seu celular) ---------- */
 const VOTE={
@@ -176,12 +186,12 @@ home(){return `
  <div class="mid fade">
   <div class="spot">${trophy}</div>
   <h1>Melhores do Ano 2026</h1>
-  <p class="sub">20 categorias, 6 concorrentes e um troféu imaginário. Vote em quem merece e mande seu voto pro Thales.</p>
+  <p class="sub">${NC} categorias, 6 concorrentes e um troféu imaginário. Vote em quem merece e mande seu voto pro Thales.</p>
   <div class="chips">${PEOPLE.map(p=>`<div class="chip">${av(p.n)}<span>${p.n}</span></div>`).join("")}</div>
  </div>
  <div class="stack">
-  <button class="btn" data-a="who">${S.mine?"Votar de novo":"Começar a votar"}</button>
-  ${S.mine?`<button class="btn alt" data-a="sent">Ver meu envio</button>`:""}
+  <button class="btn" data-a="who">${mineOk()?"Votar de novo":"Começar a votar"}</button>
+  ${mineOk()?`<button class="btn alt" data-a="sent">Ver meu envio</button>`:""}
  </div>`},
 who(){return `
  <div class="top"><button class="ico" data-a="home" aria-label="Voltar">←</button><span class="t">Quem vai votar?</span><span style="width:44px"></span></div>
@@ -190,7 +200,7 @@ who(){return `
   <p class="sub">Toque no seu nome. Ninguém vai ver o seu voto, só a apuração.</p>
   <div class="grid">${PEOPLE.map(p=>`<button class="pick" data-a="start" data-n="${p.n}">${av(p.n,72)}${p.n}</button>`).join("")}</div>
  </div>`},
-vote(){const c=CATS[S.i],sel=S.draft[S.i];return `
+vote(){const c=CAT(S.i),sel=S.draft[S.i];return `
  <div class="top"><button class="ico" data-a="back" aria-label="Voltar">←</button><span class="t">${S.voter} votando</span><span class="t">${S.i+1}/${NC}</span></div>
  <div class="bar" style="margin:6px 0 4px"><i style="width:${S.i/NC*100}%"></i></div>
  <div class="cat fade"><div class="emo">${c[0]}</div><span class="num">Categoria ${S.i+1}</span><h2>${c[1]}</h2>${c[2]?`<p class="sub">${c[2]}</p>`:""}</div>
@@ -211,11 +221,11 @@ sent(){return `
 
 /* ---------- telas da apuração (só do Thales) ---------- */
 const COUNT={
-home(){const d=done(),left=PEOPLE.filter(p=>!S.votes[p.n]).map(p=>p.n);return `
+home(){const d=done(),left=PEOPLE.filter(p=>!S.votes[p.n]).map(p=>p.n),old=PEOPLE.filter(p=>S.votes[p.n]&&!isFull(S.votes[p.n])).map(p=>p.n);return `
  <div class="top"><span class="t">Apuração · só sua</span>${snd()}</div>
  <div class="cat fade" style="padding-bottom:8px"><div class="spot">${trophy}</div><h1 style="font-size:clamp(34px,9vw,46px)">A urna</h1></div>
- <div class="chips">${PEOPLE.map(p=>`<div class="chip${S.votes[p.n]?" ok":""}">${av(p.n)}<span>${S.votes[p.n]?"votou":p.n}</span></div>`).join("")}</div>
- <p class="small" style="margin:10px 0 14px">${d.length} de ${PEOPLE.length} votos na urna${left.length&&d.length?`. Falta: ${left.join(", ")}`:""}</p>
+ <div class="chips">${PEOPLE.map(p=>{const b=S.votes[p.n],f=isFull(b);return `<div class="chip${f?" ok":b?" old":""}">${av(p.n)}<span>${f?"votou":b?"voto antigo":p.n}</span></div>`}).join("")}</div>
+ <p class="small" style="margin:10px 0 14px">${PEOPLE.filter(p=>isFull(S.votes[p.n])).length} de ${PEOPLE.length} votos completos na urna${left.length&&d.length?`. Falta: ${left.join(", ")}`:""}${old.length?`. Voto antigo, sem as ${NC-OLD} categorias que entraram depois: ${old.join(", ")}`:""}</p>
  <label for="paste" class="small" style="display:block;text-align:left;margin-bottom:6px">Cole aqui as mensagens de voto do WhatsApp (pode colar várias juntas)</label>
  <textarea id="paste" rows="4" placeholder="🏆 Meu voto nos Melhores do Ano 2026…">${S.paste.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</textarea>
  <p class="small" id="pmsg" style="min-height:22px;margin:8px 0">${S.msg}</p>
@@ -232,7 +242,7 @@ intro(){const d=done();return `
   <p class="sub">${d.length} ${d.length>1?"votos":"voto"} na urna. Os envelopes estão lacrados. Vamos conhecer os Melhores do Ano 2026!</p>
  </div>
  <div class="stack"><button class="btn" data-a="go">Abrir o primeiro envelope</button></div>`},
-reveal(){const c=CATS[S.r],t=tally(S.r),max=Math.max(...Object.values(t)),w=PEOPLE.filter(p=>t[p.n]===max&&max>0).map(p=>p.n);return `
+reveal(){const c=CAT(S.r),t=tally(S.r),max=Math.max(...Object.values(t)),w=PEOPLE.filter(p=>t[p.n]===max&&max>0).map(p=>p.n);return `
  <div class="top"><button class="ico" data-a="home" aria-label="Início">←</button><span class="t">Envelope ${S.r+1} de ${NC}</span>${snd()}</div>
  <div class="cat fade"><div class="emo">${c[0]}</div><h2>${c[1]}</h2>${c[2]?`<p class="sub">${c[2]}</p>`:""}</div>
  ${S.opened?`
@@ -245,7 +255,7 @@ reveal(){const c=CATS[S.r],t=tally(S.r),max=Math.max(...Object.values(t)),w=PEOP
   <div class="stack" style="margin-top:16px"><button class="btn" data-a="next">${S.r<NC-1?"Próximo envelope":"Ver o grande campeão"}</button></div>`
  :`<div class="mid" style="justify-content:flex-start"><p class="sub">E o prêmio vai para…</p><div class="env" id="env"></div></div>
   <div class="stack"><button class="btn" data-a="open">Abrir envelope</button></div>`}`},
-final(){const tot={};PEOPLE.forEach(p=>tot[p.n]=[]);CATS.forEach((c,k)=>{const t=tally(k),m=Math.max(...Object.values(t));if(m>0)PEOPLE.forEach(p=>{if(t[p.n]===m)tot[p.n].push(c[1])})});const order=PEOPLE.slice().sort((a,b)=>tot[b.n].length-tot[a.n].length);const top=tot[order[0].n].length;const champs=order.filter(p=>tot[p.n].length===top&&top>0).map(p=>p.n);return `
+final(){const tot={};PEOPLE.forEach(p=>tot[p.n]=[]);ORDER.forEach((id,k)=>{const c=CATS[id],t=tally(k),m=Math.max(...Object.values(t));if(m>0)PEOPLE.forEach(p=>{if(t[p.n]===m)tot[p.n].push(c[1])})});const order=PEOPLE.slice().sort((a,b)=>tot[b.n].length-tot[a.n].length);const top=tot[order[0].n].length;const champs=order.filter(p=>tot[p.n].length===top&&top>0).map(p=>p.n);return `
  <div class="top"><button class="ico" data-a="home" aria-label="Início">←</button><span class="t">Grande final</span><span style="width:44px"></span></div>
  <div class="cat fade"><div class="emo">👑</div><p class="sub">${champs.length>1?"Os campeões de troféus de 2026 são":"O campeão de troféus de 2026 é"}</p><h2>${champs.join(" e ")||"ninguém"}</h2></div>
  <div class="rank fade">${order.map(p=>`<div class="${tot[p.n].length===top&&top>0?"first":""}">${av(p.n)}${p.n}<b>${tot[p.n].length}</b></div>`).join("")}</div>
@@ -257,7 +267,7 @@ const V=MODE==="count"?COUNT:VOTE;
 
 function sheet(){
  if(S.confirm==="reset")return `<div class="sheet"><div><div class="emo">🧹</div><h2 style="font-size:30px">Zerar a urna?</h2><p class="sub">Isso apaga todos os votos colados aqui. Você pode colar as mensagens de novo depois.</p><button class="btn" data-a="resetyes" style="background:#ff8a7a;box-shadow:0 5px 0 #b14b3e">Sim, zerar</button><button class="btn alt" data-a="nope">Cancelar</button></div></div>`;
- if(S.confirm==="count"){const left=PEOPLE.filter(p=>!S.votes[p.n]).map(p=>p.n);return `<div class="sheet"><div><div class="emo">⏳</div><h2 style="font-size:30px">Ainda falta gente</h2><p class="sub">${left.join(", ")} ainda não ${left.length>1?"votaram":"votou"}. Quer abrir a apuração mesmo assim?</p><button class="btn" data-a="countyes">Abrir mesmo assim</button><button class="btn alt" data-a="nope">Esperar</button></div></div>`}
+ if(S.confirm==="count"){const left=PEOPLE.filter(p=>!isFull(S.votes[p.n])).map(p=>p.n);return `<div class="sheet"><div><div class="emo">⏳</div><h2 style="font-size:30px">Ainda falta gente</h2><p class="sub">${left.join(", ")} ainda não ${left.length>1?"mandaram":"mandou"} o voto completo. Quer abrir a apuração mesmo assim?</p><button class="btn" data-a="countyes">Abrir mesmo assim</button><button class="btn alt" data-a="nope">Esperar</button></div></div>`}
  if(S.confirm==="photos")return `<div class="sheet"><div><h2 style="font-size:30px">Fotos da família</h2><p class="sub">Toque em alguém pra pôr uma foto na revelação.</p><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${PEOPLE.map(p=>`<button class="pick" style="min-height:104px;font-size:15px" data-a="photo" data-n="${p.n}">${av(p.n,56)}${p.n}</button>`).join("")}</div><button class="btn alt" data-a="clearph" style="font-size:16px;min-height:50px">Tirar as fotos</button><button class="btn" data-a="nope">Pronto</button></div></div>`;
  return ""}
 
@@ -275,8 +285,8 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||bus
  if(a==="back")return S.i>0?set({i:S.i-1}):set({screen:"who"});
  if(a==="pick"){S.draft[S.i]=n;app.querySelectorAll(".pick").forEach(x=>x.classList.toggle("on",x.dataset.n===n));busy=true;setTimeout(()=>{busy=false;if(S.i<NC-1)set({i:S.i+1});else{set({mine:encode(S.voter,S.draft),screen:"sent",draft:[],i:0,msg:""});fanfare();confetti(120)}},380);return}
  if(a==="copy"){const t=waText();navigator.clipboard?.writeText(t).then(()=>{S.msg="Copiado! Cole no WhatsApp do Thales";render()}).catch(()=>{S.msg="Não deu pra copiar. Segure o código acima pra copiar";render()});return}
- if(a==="read"){const ta=document.getElementById("paste");const {out,bad}=readCodes(ta.value);const names=Object.keys(out);Object.assign(S.votes,out);const msg=names.length?`Entrou na urna: ${names.join(", ")}${bad?`. ${bad} código${bad>1?"s":""} com defeito, peça pra reenviar`:""}`:bad?"O código veio com defeito. Peça pra pessoa reenviar":"Não achei nenhum voto nesse texto";return set({paste:names.length?"":ta.value,msg})}
- if(a==="count"){const left=PEOPLE.filter(p=>!S.votes[p.n]);return left.length?set({confirm:"count"}):set({screen:"intro",r:0,opened:false,confirm:null,msg:""})}
+ if(a==="read"){const ta=document.getElementById("paste");const {out,bad}=readCodes(ta.value);const names=Object.keys(out).filter(v=>merge(S.votes,v,out[v]));const msg=names.length?`Entrou na urna: ${names.join(", ")}${bad?`. ${bad} código${bad>1?"s":""} com defeito, peça pra reenviar`:""}`:bad?"O código veio com defeito. Peça pra pessoa reenviar":"Não achei nenhum voto nesse texto";return set({paste:names.length?"":ta.value,msg})}
+ if(a==="count"){const left=PEOPLE.filter(p=>!isFull(S.votes[p.n]));return left.length?set({confirm:"count"}):set({screen:"intro",r:0,opened:false,confirm:null,msg:""})}
  if(a==="countyes")return set({screen:"intro",r:0,opened:false,confirm:null,msg:""});
  if(a==="go")return set({screen:"reveal",r:0,opened:false});
  if(a==="open"){busy=true;const env=document.getElementById("env");env&&env.classList.add("shake");b.disabled=true;b.textContent="Rufem os tambores…";drum(2.1);setTimeout(()=>{busy=false;S.opened=true;save();render();const t=tally(S.r),m=Math.max(...Object.values(t));if(m>0){fanfare();confetti()}else sad()},reduce?300:2200);return}
@@ -292,10 +302,10 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||bus
 
 photoIn.addEventListener("change",()=>{const f=photoIn.files[0];if(!f||!S.photoFor)return;const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const s=180,cv=document.createElement("canvas");cv.width=cv.height=s;const k=Math.min(img.width,img.height);cv.getContext("2d").drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,0,0,s,s);S.photos[S.photoFor]=cv.toDataURL("image/jpeg",.78);URL.revokeObjectURL(url);save();render()};img.src=url});
 
-function start(d){if(d&&d.screen)Object.assign(S,d);else load();render()}
+function start(d){if(d&&d.screen)Object.assign(S,d);else load();S.votes=upgrade(S.votes);if(S.r>=NC)S.r=0;render()}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
-window.__mda={encode,decode,readCodes};
+window.__mda={encode,decode,readCodes,S,ORDER,CATS};
 }
 </script>
 </body>
