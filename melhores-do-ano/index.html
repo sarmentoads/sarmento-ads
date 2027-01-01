@@ -83,6 +83,22 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .sheet>div{background:var(--card);border-radius:24px;padding:22px;max-width:420px;width:100%;display:grid;gap:14px;text-align:center;box-shadow:inset 0 0 0 2px var(--line)}
 .fade{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stage{position:relative;height:min(66vw,290px);border-radius:20px;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 100%,#5c1223,#14020a 75%);box-shadow:inset 0 0 0 2px var(--line),0 14px 30px rgba(0,0,0,.4);margin-top:4px}
+.stage .floor{position:absolute;left:-10%;right:-10%;bottom:-38%;height:62%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#ffe39a,#c8922a 45%,#6b3d0c 80%);box-shadow:0 -6px 30px rgba(255,210,120,.35)}
+.stage .beam{position:absolute;top:-5%;left:50%;width:90%;height:105%;transform:translateX(-50%);background:linear-gradient(rgba(255,244,205,.6),rgba(255,236,180,.12) 80%,transparent);clip-path:polygon(44% 0,56% 0,92% 100%,8% 100%);animation:beam .7s ease .7s both}
+.stage .riser{position:absolute;left:0;right:0;bottom:26%;display:flex;justify-content:center;align-items:flex-end;gap:14px}
+.stage .star{animation:rise .9s cubic-bezier(.2,1.35,.4,1) 1s both}
+.stage .star .av{box-shadow:0 0 0 4px var(--gold),0 0 40px rgba(255,227,154,.55),0 14px 24px rgba(0,0,0,.5)}
+.stage .cur{position:absolute;top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#8e1530 0 16px,#6d0f24 16px 30px,#a51d3a 30px 40px);box-shadow:inset 0 -30px 40px rgba(0,0,0,.35)}
+.stage .cur.l{left:0;transform:translateX(-100%);animation:curl 1s cubic-bezier(.6,0,.3,1) .15s both}
+.stage .cur.r{right:0;transform:translateX(100%);animation:curr 1s cubic-bezier(.6,0,.3,1) .15s both}
+.plate{text-align:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1) 1.7s both}
+.plate .big{font-size:44px}
+.late{animation:fade .5s ease 2.3s both}
+@keyframes curl{from{transform:none}}
+@keyframes curr{from{transform:none}}
+@keyframes beam{from{opacity:0}}
+@keyframes rise{from{transform:translateY(190%) scale(.6);opacity:0}60%{opacity:1}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -94,6 +110,7 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 <script>
 {
 const MODE="vote";
+const FACES={};
 const PEOPLE=[
  {n:"Anne",c:"#e94f7c"},
  {n:"Gustavo",c:"#2f9be3"},
@@ -123,14 +140,16 @@ const CATS=[
  ["🛋️","Detetive do sofá","Julga as decisões dos personagens"],
  ["🎩","O maior talento escondido",""],
  ["🧭","O maior GPS do mundo",""],
- ["💰","Quem você chamaria pra cuidar do seu dinheiro?",""],
- ["🗂️","Quem é o mais organizado da família?",""],
- ["📑","Quem resolve qualquer burocracia em 5 minutos?",""],
- ["🏐","Quem é o primeiro a topar um jogo na praia?",""],
+ ["💰","Ministro da Economia da família","Você entregaria seu dinheiro na mão sem medo"],
+ ["🗂️","Prêmio Tudo no Lugar","Cada coisa no seu lugar, sempre"],
+ ["📑","Despachante oficial","Resolve qualquer burocracia em 5 minutos"],
+ ["🏐","Craque da areia","O primeiro a topar um jogo na praia"],
  ["😤","Quem leva qualquer brincadeira a sério demais?",""]
 ];
 /* ordem de exibição (ids das categorias). Os ids 0-19 são a ordem antiga */
-const ORDER=[0,1,20,2,3,4,5,21,6,7,8,22,9,10,23,11,12,13,24,14,15,16,17,18,19];
+const ORDER=[0,1,20,2,3,4,5,21,6,7,8,22,9,10,23,11,12,13,14,15,16,17,18,19];
+/* ordem dos votos enviados entre 31/12 20h47 e a retirada da categoria 24 (ainda lidos) */
+const ORDER25=[0,1,20,2,3,4,5,21,6,7,8,22,9,10,23,11,12,13,24,14,15,16,17,18,19];
 const OLD=20;
 const NC=ORDER.length;
 const CAT=k=>CATS[ORDER[k]];
@@ -143,10 +162,10 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---------- código do voto ---------- */
 const AL="K7QX2ZMR9TBW4PLH8VND3GJ5SCF6YEA0U1IO";
 function encode(voter,arr){const vals=[...arr.map(n=>PEOPLE.findIndex(p=>p.n===n)),PEOPLE.findIndex(p=>p.n===voter)];let sum=0;const s=vals.map((v,k)=>{sum+=v*(k+1);return AL[(v+k*11)%36]}).join("");return "MDA26-"+s+AL[sum%36]}
-function decode(code){const s=code.slice(6),n=s.length-2;if(n!==NC&&n!==OLD)return null;const vals=[];let sum=0;for(let k=0;k<=n;k++){const i=AL.indexOf(s[k]);if(i<0)return null;const v=((i-k*11)%36+36)%36;if(v>5)return null;vals.push(v);sum+=v*(k+1)}if(AL[sum%36]!==s[n+1])return null;const ids=n===NC?ORDER:ORDER.filter(x=>x<OLD).sort((a,b)=>a-b);const votes={};ids.forEach((id,k)=>votes[id]=PEOPLE[vals[k]].n);return {voter:PEOPLE[vals[n]].n,votes,full:n===NC}}
+function decode(code){const s=code.slice(6),n=s.length-2;if(n!==NC&&n!==OLD&&n!==ORDER25.length)return null;const vals=[];let sum=0;for(let k=0;k<=n;k++){const i=AL.indexOf(s[k]);if(i<0)return null;const v=((i-k*11)%36+36)%36;if(v>5)return null;vals.push(v);sum+=v*(k+1)}if(AL[sum%36]!==s[n+1])return null;const ids=n===NC?ORDER:n===ORDER25.length?ORDER25:ORDER.filter(x=>x<OLD).sort((a,b)=>a-b);const votes={};ids.forEach((id,k)=>votes[id]=PEOPLE[vals[k]].n);return {voter:PEOPLE[vals[n]].n,votes}}
 const isFull=b=>!!b&&!Array.isArray(b)&&ORDER.every(id=>id in b);
 function merge(into,voter,votes){if(isFull(into[voter])&&!isFull(votes))return false;into[voter]=votes;return true}
-function readCodes(text){const out={};const re=new RegExp("MDA26-(?:["+AL+"]{"+(NC+2)+"}|["+AL+"]{"+(OLD+2)+"})","g");let bad=0;for(const m of (text||"").toUpperCase().match(re)||[]){const d=decode(m);if(d)merge(out,d.voter,d.votes);else bad++}return {out,bad}}
+function readCodes(text){const out={};const re=new RegExp("MDA26-(?:["+AL+"]{"+(ORDER25.length+2)+"}|["+AL+"]{"+(NC+2)+"}|["+AL+"]{"+(OLD+2)+"})","g");let bad=0;for(const m of (text||"").toUpperCase().match(re)||[]){const d=decode(m);if(d)merge(out,d.voter,d.votes);else bad++}return {out,bad}}
 function upgrade(v){const o={};for(const n in v||{}){const b=v[n];if(Array.isArray(b)){const x={};b.forEach((name,k)=>x[k]=name);o[n]=x}else o[n]=b}return o}
 
 let S={screen:"home",votes:{},voter:null,i:0,draft:[],r:0,opened:false,sound:true,photos:{},confirm:null,paste:"",mine:null,msg:""};
@@ -162,6 +181,7 @@ function tone(f,t0,d,type,vol){const a=ctx();if(!a)return;const o=a.createOscill
 function blip(){tone(660,0,.12,"triangle",.14);tone(990,.05,.12,"triangle",.1)}
 function drum(sec){const a=ctx();if(!a)return;const len=Math.floor(a.sampleRate*.05),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*(1-k/len);const n=Math.floor(sec/.055);for(let k=0;k<n;k++){const src=a.createBufferSource(),g=a.createGain(),bp=a.createBiquadFilter();bp.type="bandpass";bp.frequency.value=900;src.buffer=buf;g.gain.value=.12+.5*(k/n);src.connect(bp);bp.connect(g);g.connect(a.destination);src.start(a.currentTime+k*.055)}}
 function fanfare(){[[523,0],[659,.14],[784,.28],[1047,.42]].forEach(([f,t])=>{tone(f,t,.5,"sawtooth",.09);tone(f/2,t,.5,"triangle",.08)});[523,659,784,1047].forEach(f=>tone(f,.62,1.2,"sawtooth",.06))}
+function clap(sec){const a=ctx();if(!a)return;const len=Math.floor(a.sampleRate*.02),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3);const n=Math.floor(sec*38);for(let k=0;k<n;k++){const t=Math.random()*sec,src=a.createBufferSource(),g=a.createGain(),bp=a.createBiquadFilter();bp.type="bandpass";bp.frequency.value=900+Math.random()*1800;bp.Q.value=1.2;src.buffer=buf;g.gain.value=(.25+Math.random()*.35)*Math.max(.15,1-t/sec);src.connect(bp);bp.connect(g);g.connect(a.destination);src.start(a.currentTime+t)}}
 function sad(){tone(392,0,.35,"triangle",.14);tone(370,.3,.35,"triangle",.14);tone(349,.6,.8,"triangle",.14)}
 
 /* ---------- confete ---------- */
@@ -171,10 +191,12 @@ function tick(){const g=fx.getContext("2d");g.clearRect(0,0,fx.width,fx.height);
 
 /* ---------- peças ---------- */
 const P=n=>PEOPLE.find(p=>p.n===n);
-function av(n,s){const p=P(n),ph=S.photos[n];return `<span class="av${ph?" ph":""}" style="--c:${p.c};${s?`--s:${s}px;`:""}${ph?`background-image:url(${ph})`:""}">${n[0]}</span>`}
+function av(n,s){const p=P(n),ph=S.photos[n]||FACES[n];return `<span class="av${ph?" ph":""}" style="--c:${p.c};${s?`--s:${s}px;`:""}${ph?`background-image:url(${ph})`:""}">${n[0]}</span>`}
 const trophy=`<svg class="trophy" viewBox="0 0 200 230" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#b8841f"/><stop offset=".45" stop-color="#ffe39a"/><stop offset="1" stop-color="#c8922a"/></linearGradient></defs><path d="M42 34h116c0 70-22 104-58 108-36-4-58-38-58-108z" fill="url(#g)"/><path d="M100 142c-22-3-38-20-48-46 14 26 32 36 48 36z" fill="#a8741a" opacity=".5"/><path d="M42 44H18c0 36 18 56 40 60l-6-14c-12-4-20-16-21-32h14z" fill="#d9a63a"/><path d="M158 44h24c0 36-18 56-40 60l6-14c12-4 20-16 21-32h-14z" fill="#d9a63a"/><rect x="88" y="140" width="24" height="34" fill="#c8922a"/><rect x="62" y="172" width="76" height="16" rx="4" fill="url(#g)"/><rect x="48" y="186" width="104" height="34" rx="6" fill="#3a0712"/><rect x="62" y="196" width="76" height="14" rx="3" fill="#f4c34d"/><path d="M100 56l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#fff6e6" opacity=".9"/><ellipse cx="72" cy="58" rx="6" ry="20" fill="#fff" opacity=".35"/></svg>`;
+function stage(w){const sz=w.length===1?118:w.length===2?96:76;return `<div class="stage" aria-hidden="true"><i class="beam"></i><i class="floor"></i><div class="riser">${w.map((n,k)=>`<span class="star" style="animation-delay:${1+k*.18}s">${av(n,sz)}</span>`).join("")}</div><i class="cur l"></i><i class="cur r"></i></div>`}
+function plate(w){return w.length===1?`<div class="plate"><p class="small">E o prêmio vai para…</p><div class="big">${w[0]}!</div></div>`:`<div class="plate"><div class="big">Empate!</div><p class="sub">${w.slice(0,-1).join(", ")} e ${w[w.length-1]} dividem o troféu</p></div>`}
 const snd=()=>`<button class="ico" data-a="sound" aria-label="Som">${S.sound?"🔊":"🔇"}</button>`;
-const mineOk=()=>!!S.mine&&S.mine.length===NC+8;
+const mineOk=()=>!!S.mine&&S.mine.length>=NC+8;
 const done=()=>PEOPLE.filter(p=>S.votes[p.n]).map(p=>p.n);
 function waText(){return "🏆 Meu voto nos Melhores do Ano 2026 tá aqui. É segredo, só a apuração lê:\n"+S.mine}
 function tally(k){const id=ORDER[k],t={};PEOPLE.forEach(p=>t[p.n]=0);for(const n in S.votes){const v=S.votes[n]&&S.votes[n][id];if(v in t)t[v]++}return t}
@@ -247,17 +269,15 @@ reveal(){const c=CAT(S.r),t=tally(S.r),max=Math.max(...Object.values(t)),w=PEOPL
  <div class="cat fade"><div class="emo">${c[0]}</div><h2>${c[1]}</h2>${c[2]?`<p class="sub">${c[2]}</p>`:""}</div>
  ${S.opened?`
   <div class="mid" style="justify-content:flex-start;gap:16px">
-   ${w.length===1?`<div class="win"><p class="small">E o prêmio vai para…</p>${av(w[0])}<div class="big" style="font-size:44px">${w[0]}!</div></div>`
-   :w.length?`<div class="win"><p class="big" style="font-size:34px">Empate!</p><div class="wins">${w.map(n=>`<div style="display:grid;gap:6px;justify-items:center;font-weight:900">${av(n)}${n}</div>`).join("")}</div><p class="small">Dividem o troféu</p></div>`
-   :`<p class="sub">Ninguém votou nesta categoria.</p>`}
-   <div class="tally">${PEOPLE.slice().sort((a,b)=>t[b.n]-t[a.n]).map(p=>`<div><span>${p.n}</span><span class="bar"><i style="width:${max?t[p.n]/max*100:0}%"></i></span><b>${t[p.n]}</b></div>`).join("")}</div>
+   ${w.length?stage(w)+plate(w):`<p class="sub">Ninguém votou nesta categoria.</p>`}
+   <div class="tally late">${PEOPLE.slice().sort((a,b)=>t[b.n]-t[a.n]).map(p=>`<div><span>${p.n}</span><span class="bar"><i style="width:${max?t[p.n]/max*100:0}%"></i></span><b>${t[p.n]}</b></div>`).join("")}</div>
   </div>
   <div class="stack" style="margin-top:16px"><button class="btn" data-a="next">${S.r<NC-1?"Próximo envelope":"Ver o grande campeão"}</button></div>`
  :`<div class="mid" style="justify-content:flex-start"><p class="sub">E o prêmio vai para…</p><div class="env" id="env"></div></div>
   <div class="stack"><button class="btn" data-a="open">Abrir envelope</button></div>`}`},
 final(){const tot={};PEOPLE.forEach(p=>tot[p.n]=[]);ORDER.forEach((id,k)=>{const c=CATS[id],t=tally(k),m=Math.max(...Object.values(t));if(m>0)PEOPLE.forEach(p=>{if(t[p.n]===m)tot[p.n].push(c[1])})});const order=PEOPLE.slice().sort((a,b)=>tot[b.n].length-tot[a.n].length);const top=tot[order[0].n].length;const champs=order.filter(p=>tot[p.n].length===top&&top>0).map(p=>p.n);return `
  <div class="top"><button class="ico" data-a="home" aria-label="Início">←</button><span class="t">Grande final</span><span style="width:44px"></span></div>
- <div class="cat fade"><div class="emo">👑</div><p class="sub">${champs.length>1?"Os campeões de troféus de 2026 são":"O campeão de troféus de 2026 é"}</p><h2>${champs.join(" e ")||"ninguém"}</h2></div>
+ <div class="cat fade"><div class="emo">👑</div><p class="sub">${champs.length>1?"Os campeões de troféus de 2026 são":"O campeão de troféus de 2026 é"}</p></div>${champs.length?stage(champs):""}<h2 class="plate" style="margin:14px 0">${champs.join(" e ")||"ninguém"}</h2>
  <div class="rank fade">${order.map(p=>`<div class="${tot[p.n].length===top&&top>0?"first":""}">${av(p.n)}${p.n}<b>${tot[p.n].length}</b></div>`).join("")}</div>
  <p class="small" style="margin:12px 0">Troféus de empate contam pra cada um.</p>
  ${champs.length?`<div class="cats">${champs.flatMap(n=>tot[n]).filter((x,i,a)=>a.indexOf(x)===i).map(x=>`<span>${x}</span>`).join("")}</div>`:""}
@@ -289,8 +309,8 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||bus
  if(a==="count"){const left=PEOPLE.filter(p=>!isFull(S.votes[p.n]));return left.length?set({confirm:"count"}):set({screen:"intro",r:0,opened:false,confirm:null,msg:""})}
  if(a==="countyes")return set({screen:"intro",r:0,opened:false,confirm:null,msg:""});
  if(a==="go")return set({screen:"reveal",r:0,opened:false});
- if(a==="open"){busy=true;const env=document.getElementById("env");env&&env.classList.add("shake");b.disabled=true;b.textContent="Rufem os tambores…";drum(2.1);setTimeout(()=>{busy=false;S.opened=true;save();render();const t=tally(S.r),m=Math.max(...Object.values(t));if(m>0){fanfare();confetti()}else sad()},reduce?300:2200);return}
- if(a==="next"){if(S.r<NC-1)return set({r:S.r+1,opened:false});set({screen:"final"});fanfare();setTimeout(()=>confetti(260),150);return}
+ if(a==="open"){busy=true;const env=document.getElementById("env");env&&env.classList.add("shake");b.disabled=true;b.textContent="Rufem os tambores…";drum(2.1);setTimeout(()=>{busy=false;S.opened=true;save();render();const t=tally(S.r),m=Math.max(...Object.values(t));if(m>0){const d=reduce?0:1;setTimeout(fanfare,900*d);setTimeout(()=>{confetti();clap(3.2)},1700*d)}else sad()},reduce?300:2200);return}
+ if(a==="next"){if(S.r<NC-1)return set({r:S.r+1,opened:false});set({screen:"final"});setTimeout(fanfare,reduce?0:900);setTimeout(()=>{confetti(260);clap(4)},reduce?0:1700);return}
  if(a==="again")return set({screen:"reveal",r:0,opened:false});
  if(a==="reset")return set({confirm:"reset"});
  if(a==="resetyes")return set({votes:{},confirm:null,screen:"home",r:0,opened:false,paste:"",msg:""});
@@ -305,7 +325,7 @@ photoIn.addEventListener("change",()=>{const f=photoIn.files[0];if(!f||!S.photoF
 function start(d){if(d&&d.screen)Object.assign(S,d);else load();S.votes=upgrade(S.votes);if(S.r>=NC)S.r=0;render()}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
-window.__mda={encode,decode,readCodes,S,ORDER,CATS};
+window.__mda={encode,decode,readCodes,S,ORDER,ORDER25,CATS,AL};
 }
 </script>
 </body>
